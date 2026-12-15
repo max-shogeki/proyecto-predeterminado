@@ -26,7 +26,7 @@ El avance es **secuencial y acumulativo**: cada rama `semana-NN` parte de la ram
 | 1 | `semana-01` | Socialización del sílabo e introducción a QA, QC y Testing | [Acta de socialización](docs/semana-01/acta-socializacion.md) e [introducción a QA/QC/Testing](docs/semana-01/introduccion-qa-qc-testing.md) | Completada |
 | 2 | `semana-02` | Fundamentos y diseño de pruebas automatizadas | [Proyecto base Spring Boot y diseño de casos de prueba](docs/semana-02/README.md) | Completada |
 | 3 | `semana-03` | Diseño de pruebas unitarias (caja blanca y cobertura) | [Pruebas de camino básico y reporte de cobertura](docs/semana-03/README.md) | Completada |
-| 4 | `semana-04` | Desarrollo de pruebas unitarias con JUnit | Pruebas unitarias con anotaciones y aserciones JUnit 5 | Pendiente |
+| 4 | `semana-04` | Desarrollo de pruebas unitarias con JUnit | [Pruebas unitarias con anotaciones y aserciones JUnit](docs/semana-04/README.md) | Completada |
 | 5 | `semana-05` | Diseño de pruebas de integración con Postman | Colección Postman de la API | Pendiente |
 | 6 | `semana-06` | Automatización de pruebas de integración con Newman | Ejecución automatizada con Newman y datos CSV | Pendiente |
 | 7 | `semana-07` | Automatización de pruebas funcionales con Selenium IDE | Interfaz web y suite `.side` | Pendiente |
