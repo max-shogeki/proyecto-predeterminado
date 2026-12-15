@@ -1,0 +1,3 @@
+# proyecto-predeterminado
+
+Proyecto predeterminado.
