@@ -1,3 +1,51 @@
-# proyecto-predeterminado
+# Biblio TAPF — Testing y Automatización de Pruebas Funcionales
 
-Proyecto predeterminado.
+Proyecto académico de la unidad didáctica **Testing y Automatización de Pruebas Funcionales** del programa de estudios **Desarrollo de Sistemas de Información** del **IESTP. “Manuel Núñez Butrón” – Juliaca** (periodo lectivo 2026-II).
+
+La aplicación base es **Biblio**, un sistema de biblioteca desarrollado con **Spring Boot 4 / Java 21** que expone una API REST para consultar libros y evaluar préstamos. Sobre esta aplicación se aplican, semana a semana, las técnicas, herramientas y patrones de prueba indicados en el sílabo: JUnit 5, Postman, Newman, Selenium IDE, Selenium WebDriver, Page Object Model, TestNG y pruebas con base de datos.
+
+## Datos del curso
+
+| Campo | Detalle |
+|---|---|
+| Institución | IESTP. “Manuel Núñez Butrón” – Juliaca |
+| Programa de estudios | Desarrollo de Sistemas de Información |
+| Unidad didáctica | Testing y Automatización de Pruebas Funcionales |
+| Módulo formativo | N° 2 – Producción de Sistemas de Información y Desarrollo de Pruebas Integrales de Software |
+| Unidad de competencia | UC3.C5. Programar scripts automatizados de pruebas de software en función de la evaluación en la calidad de software |
+| Créditos / horas | 3 créditos (2TP – 1P) / 80 horas |
+| Periodo lectivo | 2026-II (24/08/2026 – 31/12/2026) |
+| Docente | M.C. Ing. Dayvis Víctor Farfán Gavancho |
+
+## Organización por semanas (16 ramas)
+
+El avance es **secuencial y acumulativo**: cada rama `semana-NN` parte de la rama anterior e incorpora las evidencias de la semana correspondiente. `main` contiene siempre la versión más reciente.
+
+| Semana | Rama | Tema del sílabo | Evidencia principal | Estado |
+|---|---|---|---|---|
+| 1 | `semana-01` | Socialización del sílabo e introducción a QA, QC y Testing | [Acta de socialización](docs/semana-01/acta-socializacion.md) e [introducción a QA/QC/Testing](docs/semana-01/introduccion-qa-qc-testing.md) | Completada |
+| 2 | `semana-02` | Fundamentos y diseño de pruebas automatizadas | Proyecto base Spring Boot y diseño de casos de prueba | Pendiente |
+| 3 | `semana-03` | Diseño de pruebas unitarias (caja blanca y cobertura) | Pruebas de camino básico y reporte de cobertura | Pendiente |
+| 4 | `semana-04` | Desarrollo de pruebas unitarias con JUnit | Pruebas unitarias con anotaciones y aserciones JUnit 5 | Pendiente |
+| 5 | `semana-05` | Diseño de pruebas de integración con Postman | Colección Postman de la API | Pendiente |
+| 6 | `semana-06` | Automatización de pruebas de integración con Newman | Ejecución automatizada con Newman y datos CSV | Pendiente |
+| 7 | `semana-07` | Automatización de pruebas funcionales con Selenium IDE | Interfaz web y suite `.side` | Pendiente |
+| 8 | `semana-08` | Pruebas funcionales con Selenium WebDriver | DriverFactory y pruebas cross-browser | Pendiente |
+| 9 | `semana-09` | Manejo de elementos y localizadores tradicionales | Pruebas con localizadores básicos | Pendiente |
+| 10 | `semana-10` | Interacciones con elementos web | Pruebas de clic, escritura y selección | Pendiente |
+| 11 | `semana-11` | Localizadores avanzados en Selenium WebDriver | Localizadores relativos y clase Select | Pendiente |
+| 12 | `semana-12` | Sincronización y esperas en Selenium WebDriver | Esperas implícitas, explícitas y fluidas | Pendiente |
+| 13 | `semana-13` | Manejo de excepciones en Selenium WebDriver | Pruebas de excepciones y su tratamiento | Pendiente |
+| 14 | `semana-14` | Patrones de diseño en pruebas automatizadas (POM) | Page Object Model implementado | Pendiente |
+| 15 | `semana-15` | Ciclo de vida de pruebas automatizadas con TestNG | Suite TestNG con DataProvider y aislamiento | Pendiente |
+| 16 | `semana-16` | Pruebas automatizadas con base de datos | Repositorio JDBC/H2 y pruebas de integridad | Pendiente |
+
+## Cómo navegar el repositorio
+
+```bash
+git branch -a                 # ver las 16 ramas semanales
+git switch semana-04          # ver el estado del proyecto al terminar la semana 4
+git switch main               # ver la versión final (semana 16)
+```
+
+Cada semana tiene su bitácora en `docs/semana-NN/README.md` con el tema del sílabo, la evidencia desarrollada y los comandos para verificarla.
