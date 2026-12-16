@@ -27,7 +27,7 @@ El avance es **secuencial y acumulativo**: cada rama `semana-NN` parte de la ram
 | 2 | `semana-02` | Fundamentos y diseño de pruebas automatizadas | [Proyecto base Spring Boot y diseño de casos de prueba](docs/semana-02/README.md) | Completada |
 | 3 | `semana-03` | Diseño de pruebas unitarias (caja blanca y cobertura) | [Pruebas de camino básico y reporte de cobertura](docs/semana-03/README.md) | Completada |
 | 4 | `semana-04` | Desarrollo de pruebas unitarias con JUnit | [Pruebas unitarias con anotaciones y aserciones JUnit](docs/semana-04/README.md) | Completada |
-| 5 | `semana-05` | Diseño de pruebas de integración con Postman | Colección Postman de la API | Pendiente |
+| 5 | `semana-05` | Diseño de pruebas de integración con Postman | [Colección Postman de la API](docs/semana-05/README.md) | Completada |
 | 6 | `semana-06` | Automatización de pruebas de integración con Newman | Ejecución automatizada con Newman y datos CSV | Pendiente |
 | 7 | `semana-07` | Automatización de pruebas funcionales con Selenium IDE | Interfaz web y suite `.side` | Pendiente |
 | 8 | `semana-08` | Pruebas funcionales con Selenium WebDriver | DriverFactory y pruebas cross-browser | Pendiente |
