@@ -46,6 +46,20 @@
 			<artifactId>selenium-java</artifactId>
 			<scope>test</scope>
 		</dependency>
+		<!-- Semana 15: TestNG para el ciclo de vida de pruebas automatizadas -->
+		<dependency>
+			<groupId>org.testng</groupId>
+			<artifactId>testng</artifactId>
+			<version>7.10.2</version>
+			<scope>test</scope>
+		</dependency>
+		<!-- Semana 15: alinea el launcher de JUnit Platform con la versión del motor (6.0.3)
+		     para que Surefire siga ejecutando la suite JUnit aunque TestNG esté en el classpath. -->
+		<dependency>
+			<groupId>org.junit.platform</groupId>
+			<artifactId>junit-platform-launcher</artifactId>
+			<scope>test</scope>
+		</dependency>
 	</dependencies>
 
 	<build>
@@ -53,6 +67,19 @@
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+			<!-- Semana 15: se fuerza el proveedor JUnit Platform para la suite habitual.
+			     Las pruebas TestNG se ejecutan desde TestNGSelfTest con el runner de TestNG. -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<dependencies>
+					<dependency>
+						<groupId>org.apache.maven.surefire</groupId>
+						<artifactId>surefire-junit-platform</artifactId>
+						<version>3.5.6</version>
+					</dependency>
+				</dependencies>
 			</plugin>
 			<!-- Semana 3: medición de cobertura de código con JaCoCo -->
 			<plugin>

@@ -37,7 +37,7 @@ El avance es **secuencial y acumulativo**: cada rama `semana-NN` parte de la ram
 | 12 | `semana-12` | Sincronización y esperas en Selenium WebDriver | [Esperas implícitas, explícitas y fluidas](docs/semana-12/README.md) | Completada |
 | 13 | `semana-13` | Manejo de excepciones en Selenium WebDriver | [Pruebas de excepciones y su tratamiento](docs/semana-13/README.md) | Completada |
 | 14 | `semana-14` | Patrones de diseño en pruebas automatizadas (POM) | [Page Object Model implementado](docs/semana-14/README.md) | Completada |
-| 15 | `semana-15` | Ciclo de vida de pruebas automatizadas con TestNG | Suite TestNG con DataProvider y aislamiento | Pendiente |
+| 15 | `semana-15` | Ciclo de vida de pruebas automatizadas con TestNG | [Suite TestNG con DataProvider y aislamiento](docs/semana-15/README.md) | Completada |
 | 16 | `semana-16` | Pruebas automatizadas con base de datos | Repositorio JDBC/H2 y pruebas de integridad | Pendiente |
 
 ## Cómo navegar el repositorio
