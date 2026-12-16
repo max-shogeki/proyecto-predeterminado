@@ -589,6 +589,48 @@
           "response": []
         }
       ]
+    },
+    {
+      "name": "04 — Préstamos parametrizados (CSV)",
+      "description": "Peticiones cuyos parámetros se toman de postman/datos-prestamos.csv al ejecutar con Newman -d. Cada fila del CSV produce una iteración.",
+      "item": [
+        {
+          "name": "API-12 Evaluar préstamo — data-driven ({{caso}})",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const datos = pm.iterationData;",
+                  "pm.test('Caso ' + datos.get('caso') + ' → estado ' + datos.get('esperadoStatus'), function () {",
+                  "    pm.response.to.have.status(Number(datos.get('esperadoStatus')));",
+                  "});",
+                  "pm.test('El cuerpo contiene ' + datos.get('esperadoTexto'), function () {",
+                  "    pm.expect(pm.response.text()).to.include(datos.get('esperadoTexto'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/prestamos/evaluar?idEstudiante={{idEstudiante}}&stock={{stock}}&prestamosActivos={{prestamosActivos}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "prestamos", "evaluar"],
+              "query": [
+                {"key": "idEstudiante", "value": "{{idEstudiante}}"},
+                {"key": "stock", "value": "{{stock}}"},
+                {"key": "prestamosActivos", "value": "{{prestamosActivos}}"}
+              ]
+            },
+            "description": "Petición parametrizada desde CSV. Variables: caso, idEstudiante, stock, prestamosActivos, esperadoStatus, esperadoTexto."
+          },
+          "response": []
+        }
+      ]
     }
   ],
   "variable": [

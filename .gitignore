@@ -31,3 +31,9 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Node / Newman ###
+node_modules/
+newman/reportes/*
+!newman/reportes/.gitkeep
+
