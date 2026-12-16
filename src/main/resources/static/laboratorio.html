@@ -87,6 +87,36 @@
         <iframe id="marco-demo" src="/iframe-demo.html" title="Formulario dentro de un iframe"
                 width="100%" height="230"></iframe>
     </section>
+
+    <section id="bloque-relativos" class="seccion">
+        <h2>Localizadores relativos</h2>
+        <p>La celda <strong>Ancla</strong> sirve de referencia para localizar sus vecinas.</p>
+        <div id="cuadricula-relativa">
+            <div class="celda" id="celda-arriba">Arriba</div>
+            <div class="celda" id="celda-izquierda">Izquierda</div>
+            <div class="celda ancla" id="celda-ancla">Ancla</div>
+            <div class="celda" id="celda-derecha">Derecha</div>
+            <div class="celda" id="celda-abajo">Abajo</div>
+        </div>
+    </section>
+
+    <section id="bloque-select" class="seccion">
+        <h2>Selección con Select</h2>
+        <p>Selecciona uno o varios géneros de interés.</p>
+        <div class="campo">
+            <label for="generos">Géneros de interés</label>
+            <select id="generos" name="generos" multiple size="5">
+                <option value="novela">Novela</option>
+                <option value="poesia">Poesía</option>
+                <option value="ensayo">Ensayo</option>
+                <option value="ciencia-ficcion">Ciencia ficción</option>
+                <option value="historia">Historia</option>
+            </select>
+        </div>
+        <button id="btn-generos" class="boton primario" type="button">Confirmar selección</button>
+        <p id="generos-seleccionados">Sin selección</p>
+        <p id="confirmacion-generos" class="estado" hidden></p>
+    </section>
 </main>
 
 <footer class="pie">

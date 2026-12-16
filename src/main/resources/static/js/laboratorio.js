@@ -68,4 +68,29 @@
     document.getElementById('btn-ventana').addEventListener('click', function () {
         window.open('/ayuda-ventana.html', 'ayudaBiblio', 'width=640,height=480');
     });
+
+    const generos = document.getElementById('generos');
+    const resumenGeneros = document.getElementById('generos-seleccionados');
+    const confirmacionGeneros = document.getElementById('confirmacion-generos');
+
+    function etiquetasSeleccionadas() {
+        return Array.from(generos.selectedOptions).map(function (opcion) {
+            return opcion.text;
+        });
+    }
+
+    generos.addEventListener('change', function () {
+        const etiquetas = etiquetasSeleccionadas();
+        resumenGeneros.textContent = etiquetas.length === 0
+                ? 'Sin selección'
+                : 'Seleccionados: ' + etiquetas.join(', ');
+    });
+
+    document.getElementById('btn-generos').addEventListener('click', function () {
+        const etiquetas = etiquetasSeleccionadas();
+        confirmacionGeneros.hidden = false;
+        confirmacionGeneros.textContent = etiquetas.length === 0
+                ? 'No se seleccionó ningún género'
+                : 'Géneros confirmados: ' + etiquetas.join(', ');
+    });
 })();
