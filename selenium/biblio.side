@@ -1,0 +1,104 @@
+{
+  "id": "biblio-tapf-suite",
+  "version": "2.0",
+  "name": "Biblio TAPF — Pruebas funcionales con Selenium IDE",
+  "url": "http://localhost:8080",
+  "tests": [
+    {
+      "id": "cp-ui-01",
+      "name": "CP-UI-01 Ver catálogo de libros",
+      "commands": [
+        {"id": "c0101", "comment": "Abrir la página principal", "command": "open", "target": "/", "targets": [], "value": ""},
+        {"id": "c0102", "comment": "Esperar el título", "command": "waitForElementVisible", "target": "css=#titulo-principal", "targets": [], "value": "10000"},
+        {"id": "c0103", "comment": "Verificar el título", "command": "assertText", "target": "css=#titulo-principal", "targets": [], "value": "Biblioteca Virtual - IESTP Manuel Núñez Butrón"},
+        {"id": "c0104", "comment": "Ir al catálogo", "command": "click", "target": "css=#nav-catalogo", "targets": [], "value": ""},
+        {"id": "c0105", "comment": "Esperar la tabla cargada desde la API", "command": "waitForElementVisible", "target": "css=#tabla-libros tbody tr:nth-child(1)", "targets": [], "value": "10000"},
+        {"id": "c0106", "comment": "Verificar el total de libros", "command": "assertText", "target": "css=#total-libros", "targets": [], "value": "3"},
+        {"id": "c0107", "comment": "Verificar el primer libro", "command": "assertText", "target": "css=#tabla-libros tbody tr:nth-child(1) td.titulo-libro", "targets": [], "value": "Java desde cero"},
+        {"id": "c0108", "comment": "Verificar el segundo autor", "command": "assertText", "target": "css=#tabla-libros tbody tr:nth-child(2) td.autor-libro", "targets": [], "value": "Ana Torres"}
+      ]
+    },
+    {
+      "id": "cp-ui-02",
+      "name": "CP-UI-02 Buscar libro por título",
+      "commands": [
+        {"id": "c0201", "comment": "Abrir la página", "command": "open", "target": "/", "targets": [], "value": ""},
+        {"id": "c0202", "comment": "Esperar el catálogo", "command": "waitForElementVisible", "target": "css=#tabla-libros tbody tr:nth-child(1)", "targets": [], "value": "10000"},
+        {"id": "c0203", "comment": "Escribir texto de búsqueda", "command": "type", "target": "css=#buscar-libro", "targets": [], "value": "Spring"},
+        {"id": "c0204", "comment": "Ejecutar la búsqueda", "command": "click", "target": "css=#btn-buscar", "targets": [], "value": ""},
+        {"id": "c0205", "comment": "Esperar el resultado", "command": "waitForElementVisible", "target": "css=#tabla-libros tbody tr:nth-child(1)", "targets": [], "value": "5000"},
+        {"id": "c0206", "comment": "Verificar el libro encontrado", "command": "assertText", "target": "css=#tabla-libros tbody tr:nth-child(1) td.titulo-libro", "targets": [], "value": "Spring Boot básico"},
+        {"id": "c0207", "comment": "Buscar un texto sin resultados", "command": "type", "target": "css=#buscar-libro", "targets": [], "value": "ZZZ"},
+        {"id": "c0208", "comment": "Ejecutar la búsqueda sin resultados", "command": "click", "target": "css=#btn-buscar", "targets": [], "value": ""},
+        {"id": "c0209", "comment": "Verificar el mensaje de sin resultados", "command": "waitForElementVisible", "target": "css=#sin-resultados", "targets": [], "value": "5000"},
+        {"id": "c0210", "comment": "Verificar el texto del mensaje", "command": "assertText", "target": "css=#sin-resultados", "targets": [], "value": "No se encontraron libros con ese criterio."}
+      ]
+    },
+    {
+      "id": "cp-ui-03",
+      "name": "CP-UI-03 Evaluar préstamo autorizado",
+      "commands": [
+        {"id": "c0301", "comment": "Abrir la página", "command": "open", "target": "/", "targets": [], "value": ""},
+        {"id": "c0302", "comment": "Ir a la sección de préstamo", "command": "click", "target": "css=#nav-prestamo", "targets": [], "value": ""},
+        {"id": "c0303", "comment": "Seleccionar estudiante activo", "command": "select", "target": "css=#estudiante", "targets": [], "value": "label=Juan Perez (activo)"},
+        {"id": "c0304", "comment": "Indicar el stock", "command": "type", "target": "css=#stock", "targets": [], "value": "2"},
+        {"id": "c0305", "comment": "Indicar préstamos activos", "command": "type", "target": "css=#prestamos-activos", "targets": [], "value": "0"},
+        {"id": "c0306", "comment": "Evaluar el préstamo", "command": "click", "target": "css=#btn-evaluar", "targets": [], "value": ""},
+        {"id": "c0307", "comment": "Esperar el resultado", "command": "waitForElementVisible", "target": "css=#resultado-prestamo", "targets": [], "value": "10000"},
+        {"id": "c0308", "comment": "Verificar el resultado autorizado", "command": "assertText", "target": "css=#resultado-prestamo", "targets": [], "value": "✅ Préstamo AUTORIZADO"}
+      ]
+    },
+    {
+      "id": "cp-ui-04",
+      "name": "CP-UI-04 Denegar préstamo a estudiante inactivo",
+      "commands": [
+        {"id": "c0401", "comment": "Abrir la página", "command": "open", "target": "/", "targets": [], "value": ""},
+        {"id": "c0402", "comment": "Ir a la sección de préstamo", "command": "click", "target": "css=#nav-prestamo", "targets": [], "value": ""},
+        {"id": "c0403", "comment": "Seleccionar estudiante inactivo", "command": "select", "target": "css=#estudiante", "targets": [], "value": "label=Maria Lopez (inactivo)"},
+        {"id": "c0404", "comment": "Indicar el stock", "command": "type", "target": "css=#stock", "targets": [], "value": "1"},
+        {"id": "c0405", "comment": "Indicar préstamos activos", "command": "type", "target": "css=#prestamos-activos", "targets": [], "value": "0"},
+        {"id": "c0406", "comment": "Evaluar el préstamo", "command": "click", "target": "css=#btn-evaluar", "targets": [], "value": ""},
+        {"id": "c0407", "comment": "Esperar el resultado", "command": "waitForElementVisible", "target": "css=#resultado-prestamo", "targets": [], "value": "10000"},
+        {"id": "c0408", "comment": "Verificar el resultado denegado", "command": "assertText", "target": "css=#resultado-prestamo", "targets": [], "value": "❌ Préstamo DENEGADO"}
+      ]
+    },
+    {
+      "id": "cp-ui-05",
+      "name": "CP-UI-05 Abrir y cerrar detalles de un libro",
+      "commands": [
+        {"id": "c0501", "comment": "Abrir la página", "command": "open", "target": "/", "targets": [], "value": ""},
+        {"id": "c0502", "comment": "Esperar el catálogo", "command": "waitForElementVisible", "target": "css=#tabla-libros tbody tr:nth-child(1)", "targets": [], "value": "10000"},
+        {"id": "c0503", "comment": "Abrir detalles del primer libro", "command": "click", "target": "css=#tabla-libros tbody tr:nth-child(1) .boton-detalles", "targets": [], "value": ""},
+        {"id": "c0504", "comment": "Esperar el modal", "command": "waitForElementVisible", "target": "css=#modal-libro", "targets": [], "value": "5000"},
+        {"id": "c0505", "comment": "Verificar el título en el modal", "command": "assertText", "target": "css=#detalle-titulo", "targets": [], "value": "Java desde cero"},
+        {"id": "c0506", "comment": "Cerrar el modal", "command": "click", "target": "css=#cerrar-modal", "targets": [], "value": ""},
+        {"id": "c0507", "comment": "Verificar que el modal se ocultó", "command": "waitForElementNotVisible", "target": "css=#modal-libro", "targets": [], "value": "5000"}
+      ]
+    },
+    {
+      "id": "cp-ui-06",
+      "name": "CP-UI-06 Filtrar libros por categoría",
+      "commands": [
+        {"id": "c0601", "comment": "Abrir la página", "command": "open", "target": "/", "targets": [], "value": ""},
+        {"id": "c0602", "comment": "Esperar el catálogo", "command": "waitForElementVisible", "target": "css=#tabla-libros tbody tr:nth-child(1)", "targets": [], "value": "10000"},
+        {"id": "c0603", "comment": "Seleccionar categoría Desarrollo Web", "command": "select", "target": "css=#filtro-categoria", "targets": [], "value": "label=Desarrollo Web"},
+        {"id": "c0604", "comment": "Aplicar el filtro", "command": "click", "target": "css=#btn-buscar", "targets": [], "value": ""},
+        {"id": "c0605", "comment": "Esperar el resultado", "command": "waitForElementVisible", "target": "css=#tabla-libros tbody tr:nth-child(1)", "targets": [], "value": "5000"},
+        {"id": "c0606", "comment": "Verificar el libro filtrado", "command": "assertText", "target": "css=#tabla-libros tbody tr:nth-child(1) td.titulo-libro", "targets": [], "value": "Spring Boot básico"},
+        {"id": "c0607", "comment": "Verificar que no hay una segunda fila", "command": "assertElementNotPresent", "target": "css=#tabla-libros tbody tr:nth-child(2)", "targets": [], "value": ""}
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "suite-funcional",
+      "name": "Suite funcional Biblio TAPF",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": ["cp-ui-01", "cp-ui-02", "cp-ui-03", "cp-ui-04", "cp-ui-05", "cp-ui-06"]
+    }
+  ],
+  "urls": ["http://localhost:8080"],
+  "plugins": []
+}
