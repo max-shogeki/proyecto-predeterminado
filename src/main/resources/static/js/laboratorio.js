@@ -169,4 +169,15 @@
             }
         }, 600);
     });
+
+    /* Semana 13 — excepciones */
+    const btnOculto = document.getElementById('btn-oculto');
+
+    document.getElementById('btn-mostrar-oculto').addEventListener('click', function () {
+        btnOculto.hidden = false;
+    });
+
+    btnOculto.addEventListener('click', function () {
+        document.getElementById('resultado-oculto').textContent = 'Botón oculto ejecutado';
+    });
 })();
