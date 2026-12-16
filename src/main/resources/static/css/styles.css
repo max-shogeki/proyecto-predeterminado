@@ -707,3 +707,30 @@ select:focus-visible {
 .seccion {
     transition: box-shadow 0.18s ease;
 }
+
+/* Semana 12 — esperas */
+.tarjeta-espera {
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 1rem;
+    background: #f8fafc;
+}
+
+.tarjeta-espera h3 {
+    margin: 0 0 0.5rem;
+    color: var(--azul);
+    font-size: 1rem;
+}
+
+.tarjeta-espera p {
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+}
+
+.tarjeta-espera .boton {
+    margin: 0.25rem 0.35rem 0.25rem 0;
+}
+
+#panel-diferido {
+    margin-top: 0.75rem;
+}

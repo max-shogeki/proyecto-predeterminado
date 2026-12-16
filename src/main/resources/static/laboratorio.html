@@ -117,6 +117,48 @@
         <p id="generos-seleccionados">Sin selección</p>
         <p id="confirmacion-generos" class="estado" hidden></p>
     </section>
+
+    <section id="bloque-esperas" class="seccion">
+        <h2>Sincronización y esperas</h2>
+        <p>Cada tarjeta simula una operación asíncrona con una duración conocida.</p>
+        <div class="lab-grid">
+            <div class="tarjeta-espera">
+                <h3>Carga diferida</h3>
+                <p>El panel se agrega al DOM después de 2 segundos.</p>
+                <button id="btn-diferido" class="boton primario" type="button">Cargar panel</button>
+                <div id="contenedor-diferido"></div>
+            </div>
+
+            <div class="tarjeta-espera">
+                <h3>Cambio de estado</h3>
+                <p>El estado pasa de «Procesando» a «Completado» en 2.5 segundos.</p>
+                <button id="btn-progreso" class="boton primario" type="button">Iniciar proceso</button>
+                <p id="estado-progreso" class="estado">Sin iniciar</p>
+            </div>
+
+            <div class="tarjeta-espera">
+                <h3>Botón habilitado tras espera</h3>
+                <p>La acción se habilita después de 1.5 segundos.</p>
+                <button id="btn-habilitar" class="boton secundario" type="button">Habilitar acción</button>
+                <button id="btn-tardio" class="boton primario" type="button" disabled>Acción tardía</button>
+                <p id="resultado-tardio">Pendiente</p>
+            </div>
+
+            <div class="tarjeta-espera">
+                <h3>Mensaje temporal</h3>
+                <p>El mensaje se oculta automáticamente a los 1.5 segundos.</p>
+                <button id="btn-temporal" class="boton primario" type="button">Mostrar mensaje</button>
+                <p id="mensaje-temporal" class="estado" hidden>Este mensaje desaparece en 1.5 segundos</p>
+            </div>
+
+            <div class="tarjeta-espera">
+                <h3>Contador progresivo</h3>
+                <p>El contador llega a 3 en intervalos de 600 milisegundos.</p>
+                <button id="btn-contador" class="boton primario" type="button">Iniciar contador</button>
+                <p>Valor: <strong id="contador-espera">0</strong></p>
+            </div>
+        </div>
+    </section>
 </main>
 
 <footer class="pie">

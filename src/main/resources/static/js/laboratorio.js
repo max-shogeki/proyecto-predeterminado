@@ -93,4 +93,80 @@
                 ? 'No se seleccionó ningún género'
                 : 'Géneros confirmados: ' + etiquetas.join(', ');
     });
+
+    /* Semana 12 — esperas y sincronización */
+    const btnDiferido = document.getElementById('btn-diferido');
+    const contenedorDiferido = document.getElementById('contenedor-diferido');
+
+    btnDiferido.addEventListener('click', function () {
+        btnDiferido.disabled = true;
+        contenedorDiferido.innerHTML = '';
+
+        window.setTimeout(function () {
+            const panel = document.createElement('div');
+            panel.id = 'panel-diferido';
+            panel.className = 'estado disponible';
+            panel.textContent = 'Panel cargado a los 2 segundos';
+            contenedorDiferido.appendChild(panel);
+            btnDiferido.disabled = false;
+        }, 2000);
+    });
+
+    const btnProgreso = document.getElementById('btn-progreso');
+    const estadoProgreso = document.getElementById('estado-progreso');
+
+    btnProgreso.addEventListener('click', function () {
+        btnProgreso.disabled = true;
+        estadoProgreso.className = 'estado';
+        estadoProgreso.textContent = 'Procesando...';
+
+        window.setTimeout(function () {
+            estadoProgreso.className = 'estado disponible';
+            estadoProgreso.textContent = 'Completado';
+            btnProgreso.disabled = false;
+        }, 2500);
+    });
+
+    const btnHabilitar = document.getElementById('btn-habilitar');
+    const btnTardio = document.getElementById('btn-tardio');
+
+    btnHabilitar.addEventListener('click', function () {
+        btnHabilitar.disabled = true;
+        window.setTimeout(function () {
+            btnTardio.disabled = false;
+            btnHabilitar.disabled = false;
+        }, 1500);
+    });
+
+    btnTardio.addEventListener('click', function () {
+        document.getElementById('resultado-tardio').textContent = 'Acción tardía ejecutada';
+    });
+
+    const btnTemporal = document.getElementById('btn-temporal');
+    const mensajeTemporal = document.getElementById('mensaje-temporal');
+
+    btnTemporal.addEventListener('click', function () {
+        mensajeTemporal.hidden = false;
+        window.setTimeout(function () {
+            mensajeTemporal.hidden = true;
+        }, 1500);
+    });
+
+    const btnContador = document.getElementById('btn-contador');
+    const contadorEspera = document.getElementById('contador-espera');
+
+    btnContador.addEventListener('click', function () {
+        let valor = 0;
+        contadorEspera.textContent = '0';
+        btnContador.disabled = true;
+
+        const intervalo = window.setInterval(function () {
+            valor += 1;
+            contadorEspera.textContent = String(valor);
+            if (valor >= 3) {
+                window.clearInterval(intervalo);
+                btnContador.disabled = false;
+            }
+        }, 600);
+    });
 })();
