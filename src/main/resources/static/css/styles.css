@@ -568,3 +568,30 @@ input:disabled {
     font-weight: 600;
     color: var(--azul);
 }
+
+/* Semana 12 — esperas */
+.tarjeta-espera {
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 1rem;
+    background: #f8fafc;
+}
+
+.tarjeta-espera h3 {
+    margin: 0 0 0.5rem;
+    color: var(--azul);
+    font-size: 1rem;
+}
+
+.tarjeta-espera p {
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+}
+
+.tarjeta-espera .boton {
+    margin: 0.25rem 0.35rem 0.25rem 0;
+}
+
+#panel-diferido {
+    margin-top: 0.75rem;
+}
