@@ -513,3 +513,58 @@ input:disabled {
     border-radius: 10px;
     background: var(--blanco);
 }
+
+/* Semana 11 — localizadores relativos y Select */
+#cuadricula-relativa {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(110px, 1fr));
+    grid-template-areas:
+        ". arriba ."
+        "izquierda ancla derecha"
+        ". abajo .";
+    gap: 0.75rem;
+    max-width: 640px;
+    margin: 1.25rem auto;
+}
+
+.celda {
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    padding: 1.4rem 0.75rem;
+    text-align: center;
+    background: #f8fafc;
+    font-weight: 600;
+    color: var(--azul);
+}
+
+#celda-arriba {
+    grid-area: arriba;
+}
+
+#celda-izquierda {
+    grid-area: izquierda;
+}
+
+#celda-ancla {
+    grid-area: ancla;
+    background: #dbeafe;
+    border-color: var(--azul-claro);
+    color: var(--azul);
+}
+
+#celda-derecha {
+    grid-area: derecha;
+}
+
+#celda-abajo {
+    grid-area: abajo;
+}
+
+#generos {
+    max-width: 320px;
+}
+
+#generos-seleccionados {
+    font-weight: 600;
+    color: var(--azul);
+}
