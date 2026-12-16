@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario en iframe — Biblio</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        body { padding: 1rem; background: #f8fafc; }
+        h2 { margin-top: 0; font-size: 1.1rem; }
+        .campo { margin-bottom: 0.75rem; }
+    </style>
+</head>
+<body>
+<h2 id="titulo-iframe">Formulario dentro del iframe</h2>
+
+<div class="campo">
+    <label for="campo-iframe">Nombre del lector</label>
+    <input id="campo-iframe" name="nombreLector" type="text" placeholder="Escribe tu nombre">
+</div>
+
+<button id="btn-iframe" class="boton primario" type="button">Saludar</button>
+<p id="resultado-iframe" class="estado" hidden></p>
+
+<script>
+    document.getElementById('btn-iframe').addEventListener('click', function () {
+        const nombre = document.getElementById('campo-iframe').value.trim();
+        const resultado = document.getElementById('resultado-iframe');
+        resultado.hidden = false;
+        resultado.textContent = nombre === '' ? 'Hola, lector anónimo' : 'Hola, ' + nombre;
+    });
+</script>
+</body>
+</html>

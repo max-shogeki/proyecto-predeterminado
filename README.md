@@ -32,7 +32,7 @@ El avance es **secuencial y acumulativo**: cada rama `semana-NN` parte de la ram
 | 7 | `semana-07` | Automatización de pruebas funcionales con Selenium IDE | [Interfaz web y suite `.side`](docs/semana-07/README.md) | Completada |
 | 8 | `semana-08` | Pruebas funcionales con Selenium WebDriver | [DriverFactory y pruebas cross-browser](docs/semana-08/README.md) | Completada |
 | 9 | `semana-09` | Manejo de elementos y localizadores tradicionales | [Pruebas con localizadores básicos](docs/semana-09/README.md) | Completada |
-| 10 | `semana-10` | Interacciones con elementos web | Pruebas de clic, escritura y selección | Pendiente |
+| 10 | `semana-10` | Interacciones con elementos web | [Laboratorio y pruebas de interacciones](docs/semana-10/README.md) | Completada |
 | 11 | `semana-11` | Localizadores avanzados en Selenium WebDriver | Localizadores relativos y clase Select | Pendiente |
 | 12 | `semana-12` | Sincronización y esperas en Selenium WebDriver | Esperas implícitas, explícitas y fluidas | Pendiente |
 | 13 | `semana-13` | Manejo de excepciones en Selenium WebDriver | Pruebas de excepciones y su tratamiento | Pendiente |

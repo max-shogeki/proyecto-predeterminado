@@ -531,3 +531,93 @@ select:focus-visible {
 .resultado {
     border-left-width: 5px;
 }
+
+/* Semana 10 — laboratorio de interacciones */
+.lab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.25rem;
+}
+
+.lab-grid .seccion {
+    margin-bottom: 0;
+}
+
+.lab-caja {
+    border: 2px dashed var(--borde);
+    border-radius: 10px;
+    padding: 1.1rem;
+    text-align: center;
+    background: #f8fafc;
+    margin: 0.6rem 0;
+    user-select: none;
+}
+
+#zona-hover {
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+#zona-hover:hover {
+    background: #e8eef5;
+    border-color: var(--azul-claro);
+}
+
+.lab-oculto {
+    display: none;
+    color: var(--exito);
+    font-weight: 600;
+}
+
+#zona-hover:hover + #texto-hover {
+    display: block;
+}
+
+.lab-arrastre {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: stretch;
+}
+
+.lab-arrastre > * {
+    flex: 1 1 240px;
+}
+
+.arrastrable {
+    background: #e8eef5;
+    font-weight: 600;
+    cursor: grab;
+}
+
+.arrastrable.arrastrando {
+    cursor: grabbing;
+    border-color: var(--azul-claro);
+    background: #dbeafe;
+}
+
+.zona-soltar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 84px;
+    color: var(--texto-suave);
+}
+
+.zona-soltar.completada {
+    border-color: var(--exito);
+    background: #e8f7ef;
+    color: var(--exito);
+    font-weight: 600;
+}
+
+.zona-soltar .arrastrable {
+    width: 100%;
+    margin: 0;
+}
+
+#marco-demo {
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    background: var(--blanco);
+}
