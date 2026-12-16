@@ -30,7 +30,7 @@ El avance es **secuencial y acumulativo**: cada rama `semana-NN` parte de la ram
 | 5 | `semana-05` | Diseño de pruebas de integración con Postman | [Colección Postman de la API](docs/semana-05/README.md) | Completada |
 | 6 | `semana-06` | Automatización de pruebas de integración con Newman | [Ejecución automatizada con Newman y datos CSV](docs/semana-06/README.md) | Completada |
 | 7 | `semana-07` | Automatización de pruebas funcionales con Selenium IDE | [Interfaz web y suite `.side`](docs/semana-07/README.md) | Completada |
-| 8 | `semana-08` | Pruebas funcionales con Selenium WebDriver | DriverFactory y pruebas cross-browser | Pendiente |
+| 8 | `semana-08` | Pruebas funcionales con Selenium WebDriver | [DriverFactory y pruebas cross-browser](docs/semana-08/README.md) | Completada |
 | 9 | `semana-09` | Manejo de elementos y localizadores tradicionales | Pruebas con localizadores básicos | Pendiente |
 | 10 | `semana-10` | Interacciones con elementos web | Pruebas de clic, escritura y selección | Pendiente |
 | 11 | `semana-11` | Localizadores avanzados en Selenium WebDriver | Localizadores relativos y clase Select | Pendiente |
