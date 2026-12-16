@@ -38,7 +38,7 @@ El avance es **secuencial y acumulativo**: cada rama `semana-NN` parte de la ram
 | 13 | `semana-13` | Manejo de excepciones en Selenium WebDriver | [Pruebas de excepciones y su tratamiento](docs/semana-13/README.md) | Completada |
 | 14 | `semana-14` | Patrones de diseño en pruebas automatizadas (POM) | [Page Object Model implementado](docs/semana-14/README.md) | Completada |
 | 15 | `semana-15` | Ciclo de vida de pruebas automatizadas con TestNG | [Suite TestNG con DataProvider y aislamiento](docs/semana-15/README.md) | Completada |
-| 16 | `semana-16` | Pruebas automatizadas con base de datos | Repositorio JDBC/H2 y pruebas de integridad | Pendiente |
+| 16 | `semana-16` | Pruebas automatizadas con base de datos | [Repositorio JDBC/H2 y pruebas de integridad](docs/semana-16/README.md) | Completada |
 
 ## Cómo navegar el repositorio
 
@@ -49,3 +49,43 @@ git switch main               # ver la versión final (semana 16)
 ```
 
 Cada semana tiene su bitácora en `docs/semana-NN/README.md` con el tema del sílabo, la evidencia desarrollada y los comandos para verificarla.
+
+## Resumen de la suite
+
+| Herramienta | Evidencia | Resultado |
+|---|---|---|
+| JUnit 5 + JaCoCo | Pruebas unitarias y de integración | 132 pruebas, 0 fallos |
+| Postman / Newman | Colección de API + datos CSV | 17 solicitudes, 198 aserciones por ejecución completa |
+| Selenium IDE | `selenium/biblio.side` | 6 pruebas, 1 suite |
+| Selenium WebDriver | Localizadores, interacciones, esperas, excepciones, POM | Incluidas en las 132 pruebas JUnit |
+| TestNG | `src/test/resources/testng.xml` | 11 invocaciones, 0 fallos |
+| JDBC + H2 | Esquema, integridad y transacciones | 19 pruebas en `BaseDatosTest` |
+
+## Estructura del proyecto
+
+```text
+biblio/
+├── docs/semana-01 … semana-16/       # bitácoras, guías, matrices y rúbricas
+├── postman/                          # colección Postman y datos CSV
+├── newman/                           # scripts de ejecución automatizada
+├── selenium/                         # suite de Selenium IDE (.side)
+├── src/main/java/…/biblio/           # aplicación Spring Boot
+│   ├── controller/  model/  repository/  service/
+│   └── repository/LibroJdbcRepository.java, PrestamoJdbcRepository.java
+├── src/main/resources/
+│   ├── static/                       # interfaz web y laboratorio de pruebas
+│   └── schema.sql, data.sql          # esquema y datos semilla H2
+└── src/test/
+    ├── java/…/biblio/                # JUnit, Selenium, TestNG y base de datos
+    └── resources/                    # testng.xml y scripts SQL de aislamiento
+```
+
+## Comandos principales
+
+```bash
+./mvnw test                                  # suite completa (JUnit + TestNG)
+./mvnw test -Dtest=BaseDatosTest             # pruebas de base de datos
+./mvnw test -Dtest=PageObjectModelTest       # pruebas con Page Object Model
+java -jar target/biblio-0.0.1-SNAPSHOT.jar   # aplicación en http://localhost:8080
+npm run test:api:report                      # Newman con reportes
+```
