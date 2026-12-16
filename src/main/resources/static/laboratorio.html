@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio de interacciones — Biblio TAPF</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header class="cabecera">
+    <div class="marca">
+        <span class="logo" aria-hidden="true">🧪</span>
+        <div>
+            <h1 id="titulo-laboratorio">Laboratorio de interacciones</h1>
+            <p class="subtitulo">Biblio TAPF · Prácticas de Selenium WebDriver</p>
+        </div>
+    </div>
+    <nav class="menu" aria-label="Navegación del laboratorio">
+        <a class="nav-link" href="/">Volver a Biblio</a>
+        <a class="nav-link" href="#bloque-hover">Hover</a>
+        <a class="nav-link" href="#bloque-arrastre">Arrastrar</a>
+        <a class="nav-link" href="#bloque-iframe">Iframe</a>
+    </nav>
+</header>
+
+<main>
+    <p class="descripcion">
+        Página de apoyo para practicar interacciones del DOM: mouse, teclado, arrastrar y soltar,
+        alertas, ventanas e iframes. Cada bloque tiene identificadores estables para las pruebas.
+    </p>
+
+    <div class="lab-grid">
+        <section id="bloque-hover" class="seccion">
+            <h2>Hover</h2>
+            <p>Pasa el mouse sobre la caja para revelar el texto oculto.</p>
+            <div id="zona-hover" class="lab-caja">Pasa el mouse por aquí</div>
+            <p id="texto-hover" class="lab-oculto">Texto revelado al pasar el mouse</p>
+        </section>
+
+        <section id="bloque-doble-clic" class="seccion">
+            <h2>Doble clic</h2>
+            <p>El contador solo aumenta con un doble clic.</p>
+            <button id="btn-doble-clic" class="boton primario" type="button">Doble clic aquí</button>
+            <p>Contador: <strong id="contador-doble-clic">0</strong></p>
+        </section>
+
+        <section id="bloque-contexto" class="seccion">
+            <h2>Clic derecho</h2>
+            <p>El menú contextual del navegador se reemplaza por un mensaje propio.</p>
+            <div id="area-contexto" class="lab-caja">Haz clic derecho en esta zona</div>
+            <p id="mensaje-contexto">Sin interacción</p>
+        </section>
+
+        <section id="bloque-teclado" class="seccion">
+            <h2>Teclado</h2>
+            <label for="campo-enter">Escribe un texto y pulsa Enter</label>
+            <input id="campo-enter" name="campoEnter" type="text" placeholder="Escribe algo">
+            <p id="resultado-enter">Sin enviar</p>
+        </section>
+
+        <section id="bloque-alerta" class="seccion">
+            <h2>Alerta</h2>
+            <p>Abre una alerta nativa del navegador.</p>
+            <button id="btn-alerta" class="boton primario" type="button">Mostrar alerta</button>
+        </section>
+
+        <section id="bloque-ventana" class="seccion">
+            <h2>Ventana nueva</h2>
+            <p>Abre una ventana secundaria con información de ayuda.</p>
+            <button id="btn-ventana" class="boton primario" type="button">Abrir ventana</button>
+        </section>
+    </div>
+
+    <section id="bloque-arrastre" class="seccion">
+        <h2>Arrastrar y soltar</h2>
+        <p>Arrastra la caja hacia la zona de destino.</p>
+        <div class="lab-arrastre">
+            <div id="caja-arrastrable" class="lab-caja arrastrable">Arrástrame</div>
+            <div id="zona-soltar" class="lab-caja zona-soltar">Zona de destino</div>
+        </div>
+        <p id="mensaje-arrastre">Pendiente</p>
+    </section>
+
+    <section id="bloque-iframe" class="seccion">
+        <h2>Iframe</h2>
+        <p>El formulario vive dentro de un marco; Selenium debe cambiar de contexto.</p>
+        <iframe id="marco-demo" src="/iframe-demo.html" title="Formulario dentro de un iframe"
+                width="100%" height="230"></iframe>
+    </section>
+</main>
+
+<footer class="pie">
+    <p>IESTP. “Manuel Núñez Butrón” — Juliaca · Laboratorio de pruebas funcionales</p>
+</footer>
+
+<script src="/js/laboratorio.js"></script>
+</body>
+</html>
