@@ -35,7 +35,7 @@ El avance es **secuencial y acumulativo**: cada rama `semana-NN` parte de la ram
 | 10 | `semana-10` | Interacciones con elementos web | [Laboratorio y pruebas de interacciones](docs/semana-10/README.md) | Completada |
 | 11 | `semana-11` | Localizadores avanzados en Selenium WebDriver | [Localizadores relativos y clase Select](docs/semana-11/README.md) | Completada |
 | 12 | `semana-12` | Sincronización y esperas en Selenium WebDriver | [Esperas implícitas, explícitas y fluidas](docs/semana-12/README.md) | Completada |
-| 13 | `semana-13` | Manejo de excepciones en Selenium WebDriver | Pruebas de excepciones y su tratamiento | Pendiente |
+| 13 | `semana-13` | Manejo de excepciones en Selenium WebDriver | [Pruebas de excepciones y su tratamiento](docs/semana-13/README.md) | Completada |
 | 14 | `semana-14` | Patrones de diseño en pruebas automatizadas (POM) | Page Object Model implementado | Pendiente |
 | 15 | `semana-15` | Ciclo de vida de pruebas automatizadas con TestNG | Suite TestNG con DataProvider y aislamiento | Pendiente |
 | 16 | `semana-16` | Pruebas automatizadas con base de datos | Repositorio JDBC/H2 y pruebas de integridad | Pendiente |
