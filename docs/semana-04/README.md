@@ -13,6 +13,8 @@
 3. **`BiblioApplicationTests`**: prueba de carga del contexto de Spring Boot.
 4. **`pom.xml`**: se alinea JUnit a la versión gestionada por Spring Boot 4.0.8 (JUnit Jupiter 6.0.3), eliminando la dependencia explícita `junit-jupiter-engine 5.12.2` que mezclaba versiones de API y motor.
 5. [Guía de JUnit: anotaciones, aserciones y buenas prácticas](junit-anotaciones-aserciones.md).
+6. [Matriz de pruebas unitarias](matriz-pruebas-unitarias.md): inventario de las 32 ejecuciones, anotaciones, aserciones y trazabilidad.
+7. [Rúbrica de la semana](rubrica.md).
 
 ## Resultado de la ejecución
 
