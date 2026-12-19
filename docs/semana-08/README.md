@@ -14,6 +14,8 @@
 4. **`DriverSmokeTest`**: 3 pruebas de humo sobre la página principal, la tabla de libros y las capacidades del navegador.
 5. **`CrossBrowserTest`**: ejecuta la misma prueba en **Chrome** y **Edge** mediante `@ParameterizedTest`; si un navegador no está instalado, la prueba se omite con `Assumptions`.
 6. [Guía de Selenium WebDriver](selenium-webdriver.md) y [lista de cotejo](lista-cotejo.md).
+7. [Matriz de pruebas con Selenium WebDriver](matriz-webdriver.md): configuración, casos CP-S08-01 a CP-S08-04, resultados y hallazgos.
+8. Capa de interfaz 08 registrada en [evolución de capas](../interfaz/capas.md): acento dorado, elevación y jerarquía de tarjetas.
 
 ## Resultados verificados
 

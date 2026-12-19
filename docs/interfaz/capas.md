@@ -1,0 +1,15 @@
+# Evolución de capas de interfaz — Biblio
+
+El informe modelo describe capas visuales, de accesibilidad y SEO acumulativas por semana. En Biblio la interfaz se incorpora en la semana 7 y cada semana posterior conserva los selectores, textos y flujos usados por las pruebas mientras agrega una capa visible identificada en el pie (`#version-interfaz`).
+
+| Semana | Capa | Aporte visual y de accesibilidad | Evidencia |
+|---|---|---|---|
+| 7 | 07 | Base semántica, metadatos, Open Graph, JSON-LD `WebSite`, enlace de salto, foco visible, movimiento reducido, estilos de impresión | `docs/semana-07/accesibilidad-seo.md` |
+| 8 | 08 | Superficies de tarjetas con acento dorado, elevación y jerarquía de cifras | `styles.css` (`Capa de interfaz 08`) |
+
+## Reglas de mantenimiento
+
+1. No se renombran `id`, clases ni textos verificados por Selenium.
+2. Cada capa se documenta en la semana que la introduce y se agrega a esta tabla.
+3. El pie identifica la capa vigente (`Capa de interfaz NN · Semana NN`).
+4. Al cierre de cada parte se ejecuta la suite completa para confirmar que las capas no rompieron selectores ni visibilidad.

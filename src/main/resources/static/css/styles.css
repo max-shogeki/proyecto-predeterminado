@@ -495,3 +495,20 @@ select:focus-visible {
         break-inside: avoid;
     }
 }
+
+/* Capa de interfaz 08 — superficies, tarjetas y jerarquía visual */
+.tarjeta {
+    border-top: 3px solid var(--dorado);
+    box-shadow: 0 2px 8px rgba(18, 53, 91, 0.08);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tarjeta:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sombra);
+}
+
+.numero {
+    color: var(--azul);
+    font-weight: 700;
+}
