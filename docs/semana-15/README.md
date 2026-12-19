@@ -15,6 +15,7 @@
 5. **`TestNGSelfTest`**: prueba JUnit que inicia el contexto de Spring, publica `biblio.baseUrl` y ejecuta la suite TestNG verificando el ciclo de vida.
 6. [Guía del ciclo de vida en TestNG](ciclo-vida-testng.md).
 7. [Matriz de anotaciones](matriz-anotaciones.md) y [rúbrica](rubrica.md).
+8. Capa de interfaz 15 registrada en [evolución de capas](../interfaz/capas.md): fondo con degradado, profundidad de cabecera y contraste de etiquetas.
 
 ## Anotaciones utilizadas
 
