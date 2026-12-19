@@ -48,7 +48,19 @@ git switch semana-04          # ver el estado del proyecto al terminar la semana
 git switch main               # ver la versión final (semana 16)
 ```
 
-Cada semana tiene su bitácora en `docs/semana-NN/README.md` con el tema del sílabo, la evidencia desarrollada y los comandos para verificarla.
+Cada semana tiene su bitácora en `docs/semana-NN/README.md` con el tema del sílabo, la evidencia desarrollada y los comandos para verificarla. El detalle integrado está en el [informe final](docs/informe-final.md), el [mapa del sílabo](docs/silabo/README.md) y la [evolución de capas de interfaz](docs/interfaz/capas.md).
+
+## Elevación documental y de calidad
+
+Cada rama semanal conserva su commit original y suma un commit de elevación con matriz de trazabilidad, guía y rúbrica o lista de cotejo, además de la capa visual acumulativa desde la semana 7. La rama `respaldo/pre-elevacion` y las etiquetas `old/w01`…`old/w16` preservan el historial anterior.
+
+| Evidencia transversal | Ubicación |
+|---|---|
+| Sílabo, indicadores, partes e instrumentos | [`docs/silabo/README.md`](docs/silabo/README.md) |
+| Informe final de entrega | [`docs/informe-final.md`](docs/informe-final.md) |
+| Capas HTML, accesibilidad, SEO y estilos | [`docs/interfaz/capas.md`](docs/interfaz/capas.md), [`docs/semana-07/accesibilidad-seo.md`](docs/semana-07/accesibilidad-seo.md) |
+| Matrices semanales | `docs/semana-NN/matriz-*.md` |
+| Rúbricas y listas de cotejo | `docs/semana-NN/rubrica.md`, `docs/semana-NN/lista-cotejo.md` |
 
 ## Resumen de la suite
 

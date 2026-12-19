@@ -57,7 +57,7 @@ El sílabo se desarrolla en cuatro partes de cuatro semanas cada una. Al cerrar 
 | Lista de cotejo | 2, 8 | 2 |
 | Rúbrica | 3–7, 9–17 | 13 |
 
-Cada evidencia semanal se guarda en `docs/semana-NN/` junto con su guía, matriz y rúbrica de autoevaluación, de modo que el portafolio sea verificable de forma independiente.
+Cada evidencia semanal se guarda en `docs/semana-NN/` junto con su guía, matriz y rúbrica de autoevaluación, de modo que el portafolio sea verificable de forma independiente. El cierre integrado se resume en el [informe final](../informe-final.md).
 
 ## 5. Organización de ramas
 
