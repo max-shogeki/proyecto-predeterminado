@@ -14,6 +14,8 @@
 4. Colección ampliada con la carpeta **04 — Préstamos parametrizados (CSV)** y la petición `API-12`, que toma sus parámetros del CSV mediante `pm.iterationData`.
 5. [`newman/run-newman.ps1`](../../newman/run-newman.ps1): script que ejecuta Newman y genera reportes JSON, JUnit y, opcionalmente, HTML.
 6. [Documento de automatización con Newman](newman-automatizacion.md).
+7. [Matriz de automatización con Newman](matriz-newman.md): insumos, escenarios CSV, cálculo de iteraciones, peticiones y aserciones.
+8. [Rúbrica de la semana](rubrica.md).
 
 ## Resultados verificados
 
