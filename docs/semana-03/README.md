@@ -11,6 +11,8 @@
 1. `pom.xml`: plugin **JaCoCo 0.8.16** configurado (`prepare-agent` y `report` en la fase `test`).
 2. `src/test/java/pe/edu/iesptecnojuliaca/biblio/PrestamoServiceTest.java`: casos **CP01–CP05** (tomados del proyecto original del archivo `biblio`) que recorren los cuatro caminos independientes de `PrestamoService.puedePrestar` y refuerzan los valores límite, con estructura **Arrange – Act – Assert**.
 3. [Caja blanca y cobertura de código](caja-blanca-cobertura.md): técnica, trazabilidad camino → caso de prueba, configuración de JaCoCo y resultados de cobertura.
+4. [Matriz de caja blanca](matriz-caja-blanca.md): trazabilidad nodo → decisión → caso → cobertura esperada.
+5. [Rúbrica de la semana](rubrica.md).
 
 ## Resultado de la ejecución
 
