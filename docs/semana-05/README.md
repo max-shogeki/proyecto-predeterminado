@@ -15,6 +15,8 @@
 2. **Scripts de prueba** en cada petición: validación de códigos de estado, estructura JSON, tipos de datos, valores esperados y cuerpo de texto.
 3. **Variables de colección** `baseUrl` y `publicApiUrl` para no repetir URLs.
 4. [Documento de pruebas de integración con Postman](pruebas-integracion-postman.md): conceptos, tipos de peticiones, tabla de casos, scripts y ejecución.
+5. [Matriz de pruebas de integración](matriz-integracion-api.md): trazabilidad petición → entrada → aserciones → requisito.
+6. [Rúbrica de la semana](rubrica.md).
 
 ## Verificación realizada
 
