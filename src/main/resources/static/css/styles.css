@@ -790,3 +790,19 @@ select:focus-visible {
 #bloque-excepciones {
     border-left: 4px solid var(--azul-claro);
 }
+
+/* Capa de interfaz 14 — insignias y chips de calidad */
+.etiqueta {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    background: #e8eef5;
+    color: var(--azul);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.subtitulo {
+    letter-spacing: 0.2px;
+}

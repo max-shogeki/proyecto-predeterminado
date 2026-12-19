@@ -11,6 +11,7 @@ El informe modelo describe capas visuales, de accesibilidad y SEO acumulativas p
 | 11 | 11 | Transiciones suaves en enlaces de navegación y secciones, con acento dorado en la sección activa | `styles.css` (`Capa de interfaz 11`) |
 | 12 | 12 | Alertas de éxito/error con fondo semántico, estado vacío diferenciado y elevación de tarjetas de espera | `styles.css` (`Capa de interfaz 12`) |
 | 13 | 13 | Sistema de diseño con radios consistentes (`--radio-sm/md/lg`) y acento en el bloque de excepciones | `styles.css` (`Capa de interfaz 13`) |
+| 14 | 14 | Insignias tipo chip para las etiquetas de las tarjetas y espaciado tipográfico del subtítulo | `styles.css` (`Capa de interfaz 14`) |
 
 ## Reglas de mantenimiento
 

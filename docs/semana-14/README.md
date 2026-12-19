@@ -14,6 +14,7 @@
 4. **`PageObjectModelTest`** (`src/test/java/.../selenium/PageObjectModelTest.java`): 15 pruebas que solo usan métodos de los Page Objects.
 5. [Guía de Page Object Model](page-object-model.md).
 6. [Matriz de Page Objects](matriz-page-objects.md) y [rúbrica](rubrica.md).
+7. Capa de interfaz 14 registrada en [evolución de capas](../interfaz/capas.md): insignias tipo chip en las tarjetas y espaciado del subtítulo.
 
 ## Estructura
 
