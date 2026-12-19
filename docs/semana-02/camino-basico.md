@@ -58,11 +58,11 @@ También se cumple $V(G) = P + 1 = 3 + 1 = 4$, donde $P = 3$ es el número de no
 | Camino | Secuencia | Condición | Caso de prueba |
 |---|---|---|---|
 | P1 | N1 → N2 → N8 | `stock <= 0` | CP01: `puedePrestar(0, true, 0)` → `false` |
-| P2 | N1 → N3 → N4 → N8 | `stock > 0` y lector inactivo | CP03: `puedePrestar(1, false, 0)` → `false` |
-| P3 | N1 → N3 → N5 → N6 → N8 | stock y lector OK, 3 o más préstamos | CP04: `puedePrestar(1, true, 3)` → `false` |
-| P4 | N1 → N3 → N5 → N7 → N8 | todas las condiciones OK | CP06: `puedePrestar(1, true, 0)` → `true` |
+| P2 | N1 → N3 → N4 → N8 | `stock > 0` y lector inactivo | CP02: `puedePrestar(1, false, 0)` → `false` |
+| P3 | N1 → N3 → N5 → N6 → N8 | stock y lector OK, 3 o más préstamos | CP03: `puedePrestar(1, true, 3)` → `false` |
+| P4 | N1 → N3 → N5 → N7 → N8 | todas las condiciones OK | CP04: `puedePrestar(1, true, 0)` → `true` |
 
-Los cuatro caminos independientes cubren el **100 % de las ramas** de `puedePrestar`. Los casos adicionales CP02, CP05, CP07 y CP08 refuerzan los valores límite sin agregar caminos nuevos.
+Los cuatro caminos independientes cubren el **100 % de las ramas** de `puedePrestar`. El caso CP05 (`(1, true, 2)`) refuerza el valor límite superior permitido y CP06–CP08 (semana 4) agregan el caso nominal, condiciones inválidas y la tabla de decisión parametrizada sin agregar caminos nuevos.
 
 ## 5. Segundo método: `evaluarPrestamoPorId`
 
@@ -84,7 +84,7 @@ return puedePrestar(stock, estudiante.isActivo(), prestamosActivos); // N4 + sub
 | Camino | Caso de prueba | Implementado en |
 |---|---|---|
 | P1 | CP01 | Semana 3 (`PrestamoServiceTest`) |
-| P2 | CP03 | Semana 3 (`PrestamoServiceTest`) |
-| P3 | CP04 | Semana 3 (`PrestamoServiceTest`) |
-| P4 | CP06 | Semana 4 (`PrestamoServiceTest`) |
+| P2 | CP02 | Semana 3 (`PrestamoServiceTest`) |
+| P3 | CP03 | Semana 3 (`PrestamoServiceTest`) |
+| P4 | CP04 (límite CP05, nominal CP06) | Semana 3 (`PrestamoServiceTest`) y semana 4 |
 | `evaluarPrestamoPorId` | CP09–CP13 | Semana 4 (`PrestamoServiceTest`) |

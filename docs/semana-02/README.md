@@ -15,8 +15,9 @@
    - `service/`: `LibroService`, `PrestamoService` (reglas de negocio).
    - `controller/`: `HolaController` (`/libros`, `/libros/{id}`), `PrestamoController` (`/api/prestamos/evaluar`).
 2. [Fundamentos y diseño de casos de prueba](fundamentos-diseno-pruebas.md): particiones equivalentes, valores límite, tabla de decisión y casos de prueba para la API y los servicios.
-3. [Método del camino básico](camino-basico.md): grafo de flujo, complejidad ciclomática y caminos independientes de `PrestamoService.puedePrestar`.
-4. [Lista de cotejo de la semana](lista-cotejo.md).
+3. [Matriz de casos de prueba](matriz-casos-prueba.md): trazabilidad requisito → regla → caso → técnica → semana de implementación.
+4. [Método del camino básico](camino-basico.md): grafo de flujo, complejidad ciclomática y caminos independientes de `PrestamoService.puedePrestar`.
+5. [Lista de cotejo de la semana](lista-cotejo.md).
 
 ## Verificación
 

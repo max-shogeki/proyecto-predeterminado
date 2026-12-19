@@ -47,18 +47,18 @@
 
 ## 4. Casos de prueba de `PrestamoService.puedePrestar`
 
-| Caso | stock | lectorActivo | prestamosActivos | Resultado esperado | Cobertura |
+| Caso | stock | lectorActivo | prestamosActivos | Resultado esperado | Regla y técnica |
 |---|---|---|---|---|---|
-| CP01 | 0 | true | 0 | `false` | R1 / valor límite |
-| CP02 | -1 | true | 0 | `false` | R1 / inválido |
-| CP03 | 1 | false | 0 | `false` | R2 |
-| CP04 | 1 | true | 3 | `false` | R3 / valor límite |
-| CP05 | 1 | true | 4 | `false` | R3 / valor límite |
-| CP06 | 1 | true | 0 | `true` | R4 |
-| CP07 | 1 | true | 2 | `true` | R4 / valor límite |
-| CP08 | 5 | true | 1 | `true` | R4 / nominal |
+| CP01 | 0 | true | 0 | `false` | R1 / valor límite (sin stock) |
+| CP02 | 1 | false | 0 | `false` | R2 (lector inactivo) |
+| CP03 | 1 | true | 3 | `false` | R3 / valor límite (tres préstamos) |
+| CP04 | 1 | true | 0 | `true` | R4 (cumple todas las condiciones) |
+| CP05 | 1 | true | 2 | `true` | R4 / valor límite superior permitido |
+| CP06 | 5 | true | 1 | `true` | R4 / valor nominal |
+| CP07 | -1 | true | 0 | `false` | R1 / valor inválido (junto con `1, true, 4` → R3) |
+| CP08 | 0, -1, 1, 5 | true / false | 0, 1, 2, 3, 4 | según tabla de decisión | R1–R4 / tabla parametrizada (10 combinaciones) |
 
-> Los casos CP01–CP05 coinciden con los `CP01` a `CP05` de la clase `PrestamoServiceTest` del archivo original y se implementan en la semana 3. En la semana 4 se completan con CP06–CP08 y pruebas parametrizadas.
+> Los casos CP01–CP05 coinciden con los `CP01` a `CP05` de la clase `PrestamoServiceTest` del archivo original y se implementan en la semana 3. En la semana 4 se completan con CP06–CP08 (caso nominal, condiciones inválidas con `assertAll` y la tabla de decisión parametrizada con `@CsvSource`).
 
 ## 5. Casos de prueba de `PrestamoService.evaluarPrestamoPorId`
 
