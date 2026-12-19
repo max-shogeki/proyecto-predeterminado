@@ -423,3 +423,75 @@ input:disabled {
         min-width: 0;
     }
 }
+
+/* Capa de interfaz 07 — accesibilidad, movimiento reducido e impresión */
+.saltar-contenido {
+    position: absolute;
+    left: 0.75rem;
+    top: -3.5rem;
+    z-index: 100;
+    background: var(--azul);
+    color: var(--blanco);
+    padding: 0.6rem 1rem;
+    border-radius: 0 0 8px 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: top 0.15s ease;
+}
+
+.saltar-contenido:focus {
+    top: 0;
+}
+
+main:focus {
+    outline: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--dorado);
+    outline-offset: 2px;
+}
+
+.version-interfaz {
+    margin: 0.25rem 0 0;
+    font-size: 0.8rem;
+    opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+@media print {
+    body {
+        background: #ffffff;
+        color: #000000;
+    }
+
+    .cabecera .menu,
+    .barra-herramientas,
+    .acciones,
+    .modal,
+    .saltar-contenido,
+    .boton {
+        display: none !important;
+    }
+
+    .seccion {
+        box-shadow: none;
+        border: 1px solid #999999;
+        break-inside: avoid;
+    }
+}

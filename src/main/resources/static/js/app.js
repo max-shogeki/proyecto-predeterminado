@@ -173,16 +173,24 @@
     function marcarNavegacion(evento) {
         document.querySelectorAll('.nav-link').forEach(function (enlace) {
             enlace.classList.remove('activo');
+            enlace.removeAttribute('aria-current');
         });
         evento.currentTarget.classList.add('activo');
+        evento.currentTarget.setAttribute('aria-current', 'page');
     }
 
     document.getElementById('btn-buscar').addEventListener('click', filtrarLibros);
     document.getElementById('btn-limpiar').addEventListener('click', limpiarFiltros);
     document.getElementById('btn-disponibilidad').addEventListener('click', consultarDisponibilidad);
     document.getElementById('btn-ir-catalogo').addEventListener('click', function () {
+        document.querySelectorAll('.nav-link').forEach(function (enlace) {
+            enlace.classList.remove('activo');
+            enlace.removeAttribute('aria-current');
+        });
         document.getElementById('seccion-catalogo').scrollIntoView({ behavior: 'smooth' });
-        document.getElementById('nav-catalogo').classList.add('activo');
+        var enlaceCatalogo = document.getElementById('nav-catalogo');
+        enlaceCatalogo.classList.add('activo');
+        enlaceCatalogo.setAttribute('aria-current', 'page');
     });
 
     document.getElementById('cerrar-modal').addEventListener('click', cerrarDetalle);

@@ -15,6 +15,9 @@
 2. **Proyecto Selenium IDE** [`selenium/biblio.side`](../../selenium/biblio.side) con 6 pruebas funcionales y una suite.
 3. **Evidencia visual** de la interfaz: [evidencia-ui.png](evidencia-ui.png).
 4. [Guía de Selenium IDE](selenium-ide.md): pruebas funcionales, comandos, casos y ejecución.
+5. [Matriz de pruebas funcionales](matriz-pruebas-funcionales.md): suite, comandos, selectores, cobertura y resultados.
+6. [Capas HTML, accesibilidad y SEO — capa 07](accesibilidad-seo.md): metadatos, JSON-LD, enlace de salto, foco visible y estilos de impresión.
+7. [Rúbrica de la semana](rubrica.md).
 
 ## Pruebas funcionales diseñadas
 
