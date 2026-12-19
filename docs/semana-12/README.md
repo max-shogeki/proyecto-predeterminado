@@ -13,6 +13,7 @@
 3. **`EsperasTest`** (`src/test/java/.../selenium/EsperasTest.java`): 9 pruebas de espera implícita, explícita y fluida.
 4. [Guía de sincronización y esperas](esperas-sincronizacion.md).
 5. [Matriz de esperas](matriz-esperas.md) y [rúbrica](rubrica.md).
+6. Capa de interfaz 12 registrada en [evolución de capas](../interfaz/capas.md): alertas semánticas, estado vacío y elevación de tarjetas de espera.
 
 ## Tipos de espera cubiertos
 

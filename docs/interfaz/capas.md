@@ -9,6 +9,7 @@ El informe modelo describe capas visuales, de accesibilidad y SEO acumulativas p
 | 9 | 09 | Encabezado de tabla diferenciado, resaltado de filas y barra lateral en estados/resultados | `styles.css` (`Capa de interfaz 09`) |
 | 10 | 10 | Botones y campos de formulario con radios, bordes y espaciado consistentes | `styles.css` (`Capa de interfaz 10`) |
 | 11 | 11 | Transiciones suaves en enlaces de navegación y secciones, con acento dorado en la sección activa | `styles.css` (`Capa de interfaz 11`) |
+| 12 | 12 | Alertas de éxito/error con fondo semántico, estado vacío diferenciado y elevación de tarjetas de espera | `styles.css` (`Capa de interfaz 12`) |
 
 ## Reglas de mantenimiento
 
