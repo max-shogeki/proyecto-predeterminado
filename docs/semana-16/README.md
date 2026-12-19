@@ -18,6 +18,7 @@
 6. **`BaseDatosTest`** (`src/test/java/.../basedatos/BaseDatosTest.java`): 16 métodos que generan 19 ejecuciones (3 provienen de un `@CsvSource`).
 7. [Guía de pruebas con base de datos](pruebas-base-datos.md).
 8. [Matriz de casos](matriz-base-datos.md) y [rúbrica](rubrica.md).
+9. Capa de interfaz 16 registrada en [evolución de capas](../interfaz/capas.md): pie diferenciado, versión destacada y ajuste responsive.
 
 ## Configuración
 

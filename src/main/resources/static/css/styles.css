@@ -820,3 +820,27 @@ label {
     font-weight: 600;
     color: #334155;
 }
+
+/* Capa de interfaz 16 — cierre visual y ajuste responsive */
+.pie {
+    border-top: 1px solid var(--borde);
+    background: #f8fafc;
+    margin-top: 2rem;
+}
+
+.version-interfaz {
+    color: var(--azul);
+    font-weight: 600;
+    opacity: 1;
+}
+
+@media (max-width: 720px) {
+    .tarjetas {
+        grid-template-columns: 1fr;
+    }
+
+    .tabla {
+        display: block;
+        overflow-x: auto;
+    }
+}
