@@ -512,3 +512,22 @@ select:focus-visible {
     color: var(--azul);
     font-weight: 700;
 }
+
+/* Capa de interfaz 09 — tabla, filas y estados */
+.tabla thead th {
+    background: #eef3f8;
+}
+
+.tabla tbody tr.fila-libro:hover {
+    background: #f1f5f9;
+}
+
+.estado {
+    border-left: 4px solid var(--dorado);
+    padding-left: 0.75rem;
+    border-radius: 6px;
+}
+
+.resultado {
+    border-left-width: 5px;
+}

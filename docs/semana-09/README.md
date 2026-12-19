@@ -14,6 +14,7 @@
 4. [Guía de localizadores y manejo de elementos](localizadores-y-elementos.md).
 5. [Matriz de localizadores](matriz-localizadores.md): elemento → estrategia → prueba que la valida.
 6. [Rúbrica de autoevaluación](rubrica.md).
+7. Capa de interfaz 09 registrada en [evolución de capas](../interfaz/capas.md): encabezado de tabla, resaltado de filas y barra lateral en estados.
 
 ## Estrategias de localización cubiertas
 
