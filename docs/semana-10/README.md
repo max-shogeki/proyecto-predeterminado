@@ -14,6 +14,7 @@
 4. **`InteraccionesTest`** (`src/test/java/.../selenium/InteraccionesTest.java`): 10 pruebas con `Actions`, `Keys`, `Alert`, ventanas, iframes y `JavascriptExecutor`.
 5. [Guía de interacciones con el DOM](interacciones-dom.md).
 6. [Matriz de interacciones](matriz-interacciones.md) y [rúbrica](rubrica.md).
+7. Capa de interfaz 10 registrada en [evolución de capas](../interfaz/capas.md): botones y campos de formulario con radios, bordes y espaciado consistentes.
 
 ## Interacciones implementadas
 

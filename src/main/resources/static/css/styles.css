@@ -621,3 +621,21 @@ select:focus-visible {
     border-radius: 10px;
     background: var(--blanco);
 }
+
+/* Capa de interfaz 10 — controles y formularios consistentes */
+.boton {
+    border-radius: 10px;
+    letter-spacing: 0.15px;
+}
+
+.boton.secundario {
+    border: 1px solid var(--borde);
+}
+
+.campo input,
+.campo select,
+.barra-herramientas input,
+.barra-herramientas select {
+    border-radius: 9px;
+    border-color: #cbd5e1;
+}
