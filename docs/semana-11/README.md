@@ -14,6 +14,7 @@
 4. **`SelectTest`** (`src/test/java/.../selenium/SelectTest.java`): 6 pruebas de listas simples y múltiples.
 5. [Guía de localizadores relativos y Select](localizadores-relativos-select.md).
 6. [Matriz de localizadores avanzados](matriz-localizadores-avanzados.md) y [rúbrica](rubrica.md).
+7. Capa de interfaz 11 registrada en [evolución de capas](../interfaz/capas.md): transiciones suaves y acento en la navegación activa.
 
 ## Localizadores relativos cubiertos
 
