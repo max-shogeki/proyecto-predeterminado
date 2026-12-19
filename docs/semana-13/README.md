@@ -12,6 +12,7 @@
 2. **`ExcepcionesTest`** (`src/test/java/.../selenium/ExcepcionesTest.java`): 10 pruebas que reproducen y manejan las excepciones más frecuentes.
 3. [Guía de manejo de excepciones](manejo-excepciones.md).
 4. [Matriz de excepciones](matriz-excepciones.md) y [rúbrica](rubrica.md).
+5. Capa de interfaz 13 registrada en [evolución de capas](../interfaz/capas.md): sistema de radios consistentes y acento en el bloque de excepciones.
 
 ## Excepciones cubiertas
 

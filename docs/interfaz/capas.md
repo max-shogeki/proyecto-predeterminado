@@ -10,6 +10,7 @@ El informe modelo describe capas visuales, de accesibilidad y SEO acumulativas p
 | 10 | 10 | Botones y campos de formulario con radios, bordes y espaciado consistentes | `styles.css` (`Capa de interfaz 10`) |
 | 11 | 11 | Transiciones suaves en enlaces de navegación y secciones, con acento dorado en la sección activa | `styles.css` (`Capa de interfaz 11`) |
 | 12 | 12 | Alertas de éxito/error con fondo semántico, estado vacío diferenciado y elevación de tarjetas de espera | `styles.css` (`Capa de interfaz 12`) |
+| 13 | 13 | Sistema de diseño con radios consistentes (`--radio-sm/md/lg`) y acento en el bloque de excepciones | `styles.css` (`Capa de interfaz 13`) |
 
 ## Reglas de mantenimiento
 

@@ -763,3 +763,30 @@ select:focus-visible {
     transform: translateY(-2px);
     box-shadow: var(--sombra);
 }
+
+/* Capa de interfaz 13 — sistema de diseño, radios y panel de excepciones */
+:root {
+    --radio-sm: 8px;
+    --radio-md: 12px;
+    --radio-lg: 16px;
+}
+
+.seccion {
+    border-radius: var(--radio-lg);
+}
+
+.tarjeta,
+.tarjeta-espera,
+.lab-caja {
+    border-radius: var(--radio-md);
+}
+
+.boton,
+.campo input,
+.campo select {
+    border-radius: var(--radio-sm);
+}
+
+#bloque-excepciones {
+    border-left: 4px solid var(--azul-claro);
+}
