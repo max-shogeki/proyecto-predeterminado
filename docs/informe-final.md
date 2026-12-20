@@ -44,7 +44,7 @@ El detalle del sílabo y los indicadores está en [el mapa del sílabo](silabo/R
 
 ## 3. Capas de interfaz y accesibilidad
 
-La interfaz web se incorpora en la semana 7 y evoluciona con una capa visible por semana sin renombrar `id`, clases ni textos usados por Selenium:
+La interfaz web se incorpora en la semana 7 y evoluciona con una capa visible por semana sin renombrar `id`, clases ni textos usados por Selenium. La capa 17 amplía la portada con indicadores reales, filtros avanzados, favoritos, tema claro/oscuro, ficha enriquecida, desglose de reglas de préstamo y atajos de teclado; su detalle está en [`docs/interfaz/capa-17.md`](docs/interfaz/capa-17.md).
 
 | Capa | Semana | Aporte |
 |---|---|---|
@@ -58,8 +58,9 @@ La interfaz web se incorpora en la semana 7 y evoluciona con una capa visible po
 | 14 | 14 | Insignias tipo chip y espaciado tipográfico |
 | 15 | 15 | Fondo con degradado, profundidad de cabecera y contraste de etiquetas |
 | 16 | 16 | Pie diferenciado, versión destacada y ajuste responsive |
+| 17 | 17 | Experiencia ampliada: indicadores reales, filtros avanzados, favoritos, tema, ficha enriquecida, desglose de préstamo y atajos |
 
-El pie muestra la capa vigente en `#version-interfaz` (`Capa de interfaz 16 · Semana 16`).
+El pie muestra la capa vigente en `#version-interfaz` (`Capa de interfaz 17 · Semana 17 · Experiencia ampliada`). El detalle de la capa 17 está en [`docs/interfaz/capa-17.md`](interfaz/capa-17.md).
 
 ## 4. Verificación final
 
@@ -73,7 +74,7 @@ Resultado registrado:
 
 ```text
 BaseDatosTest : Tests run: 19, Failures: 0, Errors: 0, Skipped: 0
-Suite JUnit   : Tests run: 132, Failures: 0, Errors: 0, Skipped: 0
+Suite JUnit   : Tests run: 153, Failures: 0, Errors: 0, Skipped: 0
 Suite TestNG  : Total tests run: 11, Passes: 11, Failures: 0, Skips: 0
 BUILD SUCCESS
 ```
@@ -90,7 +91,8 @@ BUILD SUCCESS
 | Semana 14: Page Object Model | 15 | Correctas |
 | Semana 15: puente TestNG | 1 | Correcta |
 | Semana 16: base de datos | 19 | Correctas |
-| **Total JUnit** | **132** | **0 fallos** |
+| Capa 17: catálogo, préstamo detallado y Selenium de la experiencia ampliada | 21 | Correctas |
+| **Total JUnit** | **153** | **0 fallos** |
 | **Suite TestNG (invocaciones)** | **11** | **0 fallos** |
 
 Evidencia de API y Selenium IDE:
@@ -99,8 +101,9 @@ Evidencia de API y Selenium IDE:
 |---|---|---|
 | Postman / Newman | `postman/`, `newman/` | 16 solicitudes (semana 5) y 17 solicitudes con 33 `pm.test` y CSV (semana 6); 198 aserciones en la ejecución completa |
 | Selenium IDE | `selenium/biblio.side` | 6 pruebas, 48 comandos, 1 suite |
-| Selenium WebDriver | Clases `*Test` en `selenium/` y `selenium/pages/` | Incluidas en las 132 pruebas JUnit |
+| Selenium WebDriver | Clases `*Test` en `selenium/` y `selenium/pages/` | Incluidas en las 153 pruebas JUnit |
 | JDBC/H2 | `BaseDatosTest`, `schema.sql`, scripts `@Sql` | 19 ejecuciones |
+| Capa 17 | `MejoraInterfazTest`, `CatalogoServiceTest`, `PrestamoDetalleTest` | 21 ejecuciones nuevas (6 Selenium, 15 unitarias) |
 
 ## 5. Estructura de la entrega
 
@@ -129,4 +132,4 @@ Las 16 ramas `semana-NN` permanecen publicadas y alineadas con el historial elev
 
 ## 7. Conclusión
 
-La aplicación Biblio cuenta con evidencia trazable para las 16 semanas del sílabo: casos, matrices, guías y rúbricas por semana, una suite automatizada de 132 pruebas JUnit más 11 invocaciones TestNG, 10 capas visuales acumulativas sin ruptura de selectores y documentación final verificable. La entrega queda integrada en `main` y respaldada por las ramas semanales.
+La aplicación Biblio cuenta con evidencia trazable para las 16 semanas del sílabo: casos, matrices, guías y rúbricas por semana, una suite automatizada de 153 pruebas JUnit más 11 invocaciones TestNG, 11 capas visuales acumulativas (07–17) sin ruptura de selectores y documentación final verificable. La capa 17 amplía la portada con indicadores reales, filtros avanzados, favoritos, tema oscuro, ficha enriquecida y desglose de reglas de préstamo. La entrega queda integrada en `main` y respaldada por las ramas semanales.

@@ -6,10 +6,27 @@
     <meta name="description" content="Biblio TAPF: catálogo de libros y evaluación de préstamos de la biblioteca del IESTP Manuel Núñez Butrón, Juliaca.">
     <meta name="author" content="IESTP Manuel Núñez Butrón — Juliaca">
     <meta name="theme-color" content="#12355b">
+    <meta name="color-scheme" content="light dark">
     <meta property="og:title" content="Biblio TAPF — Biblioteca Virtual">
     <meta property="og:description" content="Consulta el catálogo y evalúa solicitudes de préstamo en la interfaz de pruebas funcionales de Biblio.">
     <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_PE">
+    <meta name="twitter:card" content="summary">
     <title>Biblio TAPF — Biblioteca Virtual</title>
+    <script>
+        (function () {
+            try {
+                var tema = localStorage.getItem('biblio-tema');
+                if (tema !== 'oscuro' && tema !== 'claro') {
+                    tema = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+                        ? 'oscuro' : 'claro';
+                }
+                document.documentElement.dataset.tema = tema;
+            } catch (e) {
+                document.documentElement.dataset.tema = 'claro';
+            }
+        })();
+    </script>
     <link rel="stylesheet" href="/css/styles.css">
     <script type="application/ld+json">
     {
@@ -39,6 +56,14 @@
             <h1 id="titulo-principal">Biblioteca Virtual - IESTP Manuel Núñez Butrón</h1>
             <p class="subtitulo">Sistema Biblio · Testing y Automatización de Pruebas Funcionales</p>
         </div>
+        <div class="utilidades-cabecera">
+            <span id="estado-api" class="insignia-api" role="status" aria-live="polite">Conectando…</span>
+            <button id="btn-tema" class="boton-tema" type="button"
+                    aria-label="Activar modo oscuro" aria-pressed="false" title="Cambiar entre tema claro y oscuro">
+                <span id="icono-tema" aria-hidden="true">🌙</span>
+                <span id="texto-tema">Modo oscuro</span>
+            </button>
+        </div>
     </div>
     <nav id="menu-principal" class="menu" aria-label="Menú principal">
         <a id="nav-inicio" class="nav-link activo" href="#seccion-inicio" aria-current="page">Inicio</a>
@@ -57,19 +82,47 @@
         </p>
         <div class="tarjetas">
             <article class="tarjeta">
+                <span class="icono-tarjeta" aria-hidden="true">📚</span>
                 <span id="total-libros" class="numero">0</span>
                 <span class="etiqueta">Libros registrados</span>
             </article>
             <article class="tarjeta">
+                <span class="icono-tarjeta" aria-hidden="true">🎓</span>
                 <span id="total-estudiantes" class="numero">3</span>
                 <span class="etiqueta">Estudiantes registrados</span>
             </article>
             <article class="tarjeta">
-                <span class="numero">2</span>
-                <span class="etiqueta">Préstamos permitidos por estudiante</span>
+                <span class="icono-tarjeta" aria-hidden="true">📦</span>
+                <span id="total-ejemplares" class="numero">—</span>
+                <span class="etiqueta">Ejemplares en catálogo</span>
+            </article>
+            <article class="tarjeta">
+                <span class="icono-tarjeta" aria-hidden="true">✅</span>
+                <span id="total-disponibles" class="numero">—</span>
+                <span class="etiqueta">Ejemplares disponibles</span>
+            </article>
+            <article class="tarjeta">
+                <span class="icono-tarjeta" aria-hidden="true">🔁</span>
+                <span id="max-prestamos" class="numero">3</span>
+                <span class="etiqueta">Préstamos activos permitidos</span>
             </article>
         </div>
-        <button id="btn-ir-catalogo" class="boton primario" type="button">Ir al catálogo</button>
+        <div class="acciones acciones-inicio">
+            <button id="btn-ir-catalogo" class="boton primario" type="button">Ir al catálogo</button>
+            <button id="btn-ir-evaluar" class="boton secundario" type="button">Evaluar un préstamo</button>
+            <button id="btn-imprimir" class="boton secundario" type="button">Imprimir catálogo</button>
+        </div>
+
+        <article id="libro-destacado" class="libro-destacado" aria-labelledby="titulo-destacado">
+            <div class="destacado-texto">
+                <p class="sobretitulo">Selección de la biblioteca</p>
+                <h3 id="titulo-destacado">Libro destacado</h3>
+                <p id="destacado-meta" class="meta-destacado">Cargando recomendación…</p>
+                <p id="destacado-resumen" class="resumen-destacado"></p>
+                <div id="destacado-etiquetas" class="etiquetas-libro" aria-label="Etiquetas del libro destacado"></div>
+            </div>
+            <button id="btn-ver-destacado" class="boton secundario" type="button">Ver ficha del destacado</button>
+        </article>
     </section>
 
     <section id="seccion-catalogo" class="seccion" aria-labelledby="titulo-catalogo">
@@ -94,6 +147,38 @@
             <button id="btn-disponibilidad" class="boton secundario" type="button">Ver disponibilidad</button>
         </div>
 
+        <div class="barra-avanzada" role="group" aria-label="Filtros y orden del catálogo">
+            <div class="control-avanzado">
+                <label for="ordenar-libros">Ordenar por</label>
+                <select id="ordenar-libros" name="ordenLibros">
+                    <option value="">Orden original</option>
+                    <option value="titulo-asc">Título (A–Z)</option>
+                    <option value="titulo-desc">Título (Z–A)</option>
+                    <option value="anio-desc">Año (más recientes)</option>
+                    <option value="anio-asc">Año (más antiguos)</option>
+                    <option value="stock-desc">Mayor disponibilidad</option>
+                </select>
+            </div>
+            <div class="control-avanzado">
+                <label for="filtro-anio">Año de publicación</label>
+                <select id="filtro-anio" name="filtroAnio">
+                    <option value="">Todos</option>
+                </select>
+            </div>
+            <button id="btn-solo-disponibles" class="boton-filtro" type="button"
+                    aria-pressed="false" title="Mostrar solo libros con ejemplares disponibles">✅ Solo disponibles</button>
+            <button id="btn-solo-favoritos" class="boton-filtro" type="button"
+                    aria-pressed="false" title="Mostrar solo los libros guardados en favoritos">★ Solo favoritos</button>
+        </div>
+
+        <div class="chips-categorias" role="group" aria-label="Filtros rápidos por categoría">
+            <button class="chip-categoria activo" type="button" data-categoria="" aria-pressed="true">Todas</button>
+            <button class="chip-categoria" type="button" data-categoria="Programación" aria-pressed="false">Programación</button>
+            <button class="chip-categoria" type="button" data-categoria="Desarrollo Web" aria-pressed="false">Desarrollo Web</button>
+            <button class="chip-categoria" type="button" data-categoria="Pruebas de Software" aria-pressed="false">Pruebas de Software</button>
+        </div>
+
+        <p id="resumen-resultados" class="resumen-resultados" role="status" aria-live="polite">Cargando catálogo…</p>
         <p id="estado-disponibilidad" class="estado" role="status" hidden>Consultando disponibilidad...</p>
 
         <div class="tabla-contenedor">
@@ -115,6 +200,33 @@
             </table>
         </div>
         <p id="sin-resultados" hidden>No se encontraron libros con ese criterio.</p>
+        <div id="acciones-vacio" class="acciones-vacio" hidden>
+            <button id="btn-restablecer-vacio" class="boton secundario" type="button">Restablecer filtros</button>
+        </div>
+
+        <div class="paneles-catalogo">
+            <article class="panel-catalogo" aria-labelledby="titulo-distribucion">
+                <h3 id="titulo-distribucion">Distribución por categoría</h3>
+                <div id="lista-categorias" class="lista-categorias">
+                    <p class="texto-tenue">Cargando indicadores…</p>
+                </div>
+            </article>
+            <article id="estado-coleccion" class="panel-catalogo" aria-labelledby="titulo-coleccion">
+                <h3 id="titulo-coleccion">Estado de la colección</h3>
+                <dl class="detalle-libro detalle-resumen">
+                    <dt>Ejemplares</dt>
+                    <dd id="resumen-ejemplares">—</dd>
+                    <dt>Disponibles</dt>
+                    <dd id="resumen-disponibles">—</dd>
+                    <dt>Títulos con stock</dt>
+                    <dd id="resumen-titulos-disponibles">—</dd>
+                    <dt>Rango de años</dt>
+                    <dd id="resumen-anios">—</dd>
+                    <dt>Más reciente</dt>
+                    <dd id="resumen-reciente">—</dd>
+                </dl>
+            </article>
+        </div>
     </section>
 
     <section id="seccion-prestamo" class="seccion" aria-labelledby="titulo-prestamo">
@@ -133,15 +245,18 @@
                     <option value="3">Carlos Ruiz (activo)</option>
                 </select>
             </div>
+            <p id="info-estudiante" class="info-estudiante" aria-live="polite">Selecciona un estudiante para ver su estado.</p>
 
             <div class="fila">
                 <div class="campo">
                     <label for="stock" id="label-stock">Stock disponible</label>
-                    <input id="stock" name="stock" type="number" min="0" value="1" required>
+                    <input id="stock" name="stock" type="number" min="0" value="1" required aria-describedby="ayuda-stock">
+                    <small id="ayuda-stock" class="ayuda-campo">0 significa sin ejemplares; se requiere al menos 1 para prestar.</small>
                 </div>
                 <div class="campo">
                     <label for="prestamos-activos" id="label-prestamos">Préstamos activos</label>
-                    <input id="prestamos-activos" name="prestamosActivos" type="number" min="0" value="0" required>
+                    <input id="prestamos-activos" name="prestamosActivos" type="number" min="0" value="0" required aria-describedby="ayuda-prestamos">
+                    <small id="ayuda-prestamos" class="ayuda-campo">El límite permitido es de 3 préstamos activos por estudiante.</small>
                 </div>
             </div>
 
@@ -157,7 +272,20 @@
             </div>
 
             <div id="resultado-prestamo" class="resultado" role="alert" aria-live="polite" hidden></div>
+            <div id="detalle-evaluacion" class="detalle-evaluacion" aria-live="polite" hidden>
+                <h3>Desglose de la evaluación</h3>
+                <p id="motivo-evaluacion" class="motivo-evaluacion"></p>
+                <ul id="reglas-evaluacion" class="lista-reglas"></ul>
+            </div>
         </form>
+
+        <div class="casos-rapidos" role="group" aria-label="Casos rápidos de evaluación">
+            <span class="etiqueta-casos">Casos rápidos:</span>
+            <button class="chip-caso" type="button" data-estudiante="1" data-stock="2" data-activos="0">Autorizado · Juan</button>
+            <button class="chip-caso" type="button" data-estudiante="2" data-stock="1" data-activos="0">Lector inactivo · María</button>
+            <button class="chip-caso" type="button" data-estudiante="1" data-stock="0" data-activos="0">Sin stock</button>
+            <button class="chip-caso" type="button" data-estudiante="3" data-stock="1" data-activos="3">Límite alcanzado</button>
+        </div>
     </section>
 
     <section id="seccion-ayuda" class="seccion" aria-labelledby="titulo-ayuda">
@@ -169,18 +297,52 @@
             <li>Un préstamo se autoriza solo si el estudiante está activo, hay stock y tiene menos de 3 préstamos.</li>
             <li><a href="/laboratorio.html">Laboratorio de interacciones</a> para practicar eventos de mouse, teclado, alertas, ventanas e iframes.</li>
         </ul>
+
+        <div class="ayuda-extra">
+            <div>
+                <h3>Preguntas frecuentes</h3>
+                <details class="faq">
+                    <summary>¿Cómo guardo un libro en favoritos?</summary>
+                    <p>Pulsa la estrella de la fila del libro o el botón <strong>Guardar en favoritos</strong> dentro de su ficha. Los favoritos quedan guardados en este navegador.</p>
+                </details>
+                <details class="faq">
+                    <summary>¿Cómo ordeno o filtro el catálogo?</summary>
+                    <p>Usa <strong>Ordenar por</strong>, el filtro de <strong>Año</strong> y los botones <strong>Solo disponibles</strong> y <strong>Solo favoritos</strong>. Los filtros se combinan entre sí y con la búsqueda de texto.</p>
+                </details>
+                <details class="faq">
+                    <summary>¿Por qué se deniega un préstamo?</summary>
+                    <p>El desglose de la evaluación muestra cada regla: estudiante registrado y activo, stock mayor que cero y menos de 3 préstamos activos. Si alguna falla, el préstamo se deniega.</p>
+                </details>
+                <details class="faq">
+                    <summary>¿Puedo cambiar el tema de la interfaz?</summary>
+                    <p>Sí. El botón <strong>Modo oscuro</strong> de la cabecera alterna entre tema claro y oscuro y recuerda tu elección.</p>
+                </details>
+            </div>
+            <div>
+                <h3>Atajos de teclado</h3>
+                <ul class="lista-atajos">
+                    <li><kbd>/</kbd> Enfoca el buscador del catálogo.</li>
+                    <li><kbd>Esc</kbd> Cierra la ficha del libro.</li>
+                    <li><kbd>Alt</kbd> + <kbd>1</kbd> Ir a Inicio.</li>
+                    <li><kbd>Alt</kbd> + <kbd>2</kbd> Ir al Catálogo.</li>
+                    <li><kbd>Alt</kbd> + <kbd>3</kbd> Ir a Préstamo.</li>
+                    <li><kbd>Alt</kbd> + <kbd>4</kbd> Ir a Ayuda.</li>
+                </ul>
+            </div>
+        </div>
     </section>
 </main>
 
 <footer class="pie">
     <p>IESTP. “Manuel Núñez Butrón” — Juliaca · Periodo 2026-II</p>
-    <p id="version-interfaz" class="version-interfaz">Capa de interfaz 16 · Semana 16</p>
+    <p id="version-interfaz" class="version-interfaz">Capa de interfaz 17 · Semana 17 · Experiencia ampliada</p>
 </footer>
 
 <div id="modal-libro" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" hidden>
     <div class="modal-contenido">
         <button id="cerrar-modal" class="cerrar" type="button" aria-label="Cerrar detalles">×</button>
         <h3 id="modal-titulo">Detalles del libro</h3>
+        <div id="detalle-etiquetas" class="etiquetas-libro" aria-label="Etiquetas del libro"></div>
         <dl class="detalle-libro">
             <dt>Título</dt>
             <dd id="detalle-titulo"></dd>
@@ -192,10 +354,30 @@
             <dd id="detalle-anio"></dd>
             <dt>Disponibilidad</dt>
             <dd id="detalle-disponibilidad">Disponible para préstamo</dd>
+            <dt>Stock</dt>
+            <dd id="detalle-stock"></dd>
+            <dt>Ubicación</dt>
+            <dd id="detalle-ubicacion"></dd>
+            <dt>Edición</dt>
+            <dd id="detalle-edicion"></dd>
+            <dt>Páginas</dt>
+            <dd id="detalle-paginas"></dd>
+            <dt>Idioma</dt>
+            <dd id="detalle-idioma"></dd>
+            <dt>ISBN</dt>
+            <dd id="detalle-isbn"></dd>
+            <dt>Resumen</dt>
+            <dd id="detalle-resumen"></dd>
         </dl>
-        <button id="btn-cerrar-detalle" class="boton primario" type="button">Cerrar</button>
+        <div class="acciones-modal">
+            <button id="btn-favorito-detalle" class="boton secundario" type="button" aria-pressed="false">☆ Guardar en favoritos</button>
+            <button id="btn-usar-prestamo" class="boton secundario" type="button">Usar en préstamo</button>
+            <button id="btn-cerrar-detalle" class="boton primario" type="button">Cerrar</button>
+        </div>
     </div>
 </div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
 
 <script src="/js/app.js"></script>
 </body>

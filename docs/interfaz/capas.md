@@ -14,6 +14,7 @@ El informe modelo describe capas visuales, de accesibilidad y SEO acumulativas p
 | 14 | 14 | Insignias tipo chip para las etiquetas de las tarjetas y espaciado tipográfico del subtítulo | `styles.css` (`Capa de interfaz 14`) |
 | 15 | 15 | Fondo con degradado suave, sombra de cabecera más profunda y etiquetas de formulario con mayor contraste | `styles.css` (`Capa de interfaz 15`) |
 | 16 | 16 | Cierre visual: pie diferenciado, versión destacada y ajuste responsive de tarjetas y tablas | `styles.css` (`Capa de interfaz 16`) |
+| 17 | 17 | Experiencia ampliada: panel de indicadores reales, filtros avanzados, favoritos, tema claro/oscuro, ficha enriquecida, desglose de reglas de préstamo, atajos de teclado y estados accesibles | `docs/interfaz/capa-17.md` |
 
 ## Reglas de mantenimiento
 

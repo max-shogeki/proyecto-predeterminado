@@ -58,7 +58,7 @@ Cada rama semanal conserva su commit original y suma un commit de elevación con
 |---|---|
 | Sílabo, indicadores, partes e instrumentos | [`docs/silabo/README.md`](docs/silabo/README.md) |
 | Informe final de entrega | [`docs/informe-final.md`](docs/informe-final.md) |
-| Capas HTML, accesibilidad, SEO y estilos | [`docs/interfaz/capas.md`](docs/interfaz/capas.md), [`docs/semana-07/accesibilidad-seo.md`](docs/semana-07/accesibilidad-seo.md) |
+| Capas HTML, accesibilidad, SEO y estilos | [`docs/interfaz/capas.md`](docs/interfaz/capas.md), [`docs/interfaz/capa-17.md`](docs/interfaz/capa-17.md), [`docs/semana-07/accesibilidad-seo.md`](docs/semana-07/accesibilidad-seo.md) |
 | Matrices semanales | `docs/semana-NN/matriz-*.md` |
 | Rúbricas y listas de cotejo | `docs/semana-NN/rubrica.md`, `docs/semana-NN/lista-cotejo.md` |
 
@@ -66,10 +66,10 @@ Cada rama semanal conserva su commit original y suma un commit de elevación con
 
 | Herramienta | Evidencia | Resultado |
 |---|---|---|
-| JUnit 5 + JaCoCo | Pruebas unitarias y de integración | 132 pruebas, 0 fallos |
+| JUnit 5 + JaCoCo | Pruebas unitarias y de integración | 153 pruebas, 0 fallos |
 | Postman / Newman | Colección de API + datos CSV | 17 solicitudes, 198 aserciones por ejecución completa |
 | Selenium IDE | `selenium/biblio.side` | 6 pruebas, 1 suite |
-| Selenium WebDriver | Localizadores, interacciones, esperas, excepciones, POM | Incluidas en las 132 pruebas JUnit |
+| Selenium WebDriver | Localizadores, interacciones, esperas, excepciones, POM y capa 17 | Incluidas en las 153 pruebas JUnit |
 | TestNG | `src/test/resources/testng.xml` | 11 invocaciones, 0 fallos |
 | JDBC + H2 | Esquema, integridad y transacciones | 19 pruebas en `BaseDatosTest` |
 
