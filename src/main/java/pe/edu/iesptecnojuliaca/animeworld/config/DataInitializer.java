@@ -84,8 +84,11 @@ public class DataInitializer implements ApplicationRunner {
     public void run(ApplicationArguments args) {
         Map<String, Genero> mapaGeneros = asegurarGeneros();
         Map<String, Estudio> mapaEstudios = new HashMap<>();
+        List<SeedAnime> catalogo = catalogoSemilla();
         if (animes.count() == 0) {
-            sembrarCatalogo(mapaGeneros, mapaEstudios);
+            sembrarCatalogo(catalogo, mapaGeneros, mapaEstudios);
+        } else {
+            actualizarImagenesCatalogo(catalogo);
         }
 
         Usuario admin = usuarios.findByUsernameIgnoreCase("admin")
@@ -145,8 +148,8 @@ public class DataInitializer implements ApplicationRunner {
         return usuarios.save(usuario);
     }
 
-    private void sembrarCatalogo(Map<String, Genero> mapaGeneros, Map<String, Estudio> mapaEstudios) {
-        List<SeedAnime> catalogo = List.of(
+    private List<SeedAnime> catalogoSemilla() {
+        return List.of(
                 new SeedAnime("fma-brotherhood", "Fullmetal Alchemist: Brotherhood",
                         "Hagane no Renkinjutsushi: Fullmetal Alchemist",
                         "Dos hermanos alquimistas buscan la Piedra Filosofal para recuperar sus cuerpos y descubren una conspiración que amenaza a todo el país.",
@@ -254,14 +257,16 @@ public class DataInitializer implements ApplicationRunner {
                         12, 24, 8.5, 650_000, "Wit Studio", "Japón", 2012,
                         "Comedia", "Acción", "Slice of Life")
         );
+    }
 
+    private void sembrarCatalogo(List<SeedAnime> catalogo, Map<String, Genero> mapaGeneros, Map<String, Estudio> mapaEstudios) {
         for (SeedAnime datos : catalogo) {
             Anime anime = new Anime();
             anime.setTitulo(datos.titulo());
             anime.setTituloOriginal(datos.tituloOriginal());
             anime.setSinopsis(datos.sinopsis());
-            anime.setImagenUrl("/img/portadas/" + datos.slug() + ".svg");
-            anime.setBannerUrl("/img/banners/" + datos.slug() + ".svg");
+            anime.setImagenUrl("/img/portadas/" + datos.slug() + ".jpg");
+            anime.setBannerUrl("/img/banners/" + datos.slug() + ".jpg");
             anime.setAnio(datos.anio());
             anime.setTemporada(datos.temporada());
             anime.setEstado(datos.estado());
@@ -293,10 +298,49 @@ public class DataInitializer implements ApplicationRunner {
                 episodio.setSinopsis("Episodio " + numero + " de " + datos.titulo() + ".");
                 episodio.setDuracionMin(datos.duracion());
                 episodio.setFechaEmision(inicio.plusWeeks(numero - 1L));
-                episodio.setImagenUrl("/img/banners/" + datos.slug() + ".svg");
+                episodio.setImagenUrl("/img/banners/" + datos.slug() + ".jpg");
                 lista.add(episodio);
             }
             episodios.saveAll(lista);
+        }
+    }
+
+    private void actualizarImagenesCatalogo(List<SeedAnime> catalogo) {
+        for (SeedAnime datos : catalogo) {
+            animes.findByTituloIgnoreCase(datos.titulo()).ifPresent(anime -> {
+                String portada = "/img/portadas/" + datos.slug() + ".jpg";
+                String portadaAnterior = "/img/portadas/" + datos.slug() + ".svg";
+                String banner = "/img/banners/" + datos.slug() + ".jpg";
+                String bannerAnterior = "/img/banners/" + datos.slug() + ".svg";
+
+                boolean cambios = false;
+                if (anime.getImagenUrl() == null || anime.getImagenUrl().isBlank()
+                        || anime.getImagenUrl().equals(portadaAnterior)) {
+                    anime.setImagenUrl(portada);
+                    cambios = true;
+                }
+                if (anime.getBannerUrl() == null || anime.getBannerUrl().isBlank()
+                        || anime.getBannerUrl().equals(bannerAnterior)) {
+                    anime.setBannerUrl(banner);
+                    cambios = true;
+                }
+                if (cambios) {
+                    animes.save(anime);
+                }
+
+                List<Episodio> lista = episodios.findByAnimeIdOrderByNumeroAsc(anime.getId());
+                boolean cambiosEpisodios = false;
+                for (Episodio episodio : lista) {
+                    if (episodio.getImagenUrl() == null || episodio.getImagenUrl().isBlank()
+                            || episodio.getImagenUrl().equals(bannerAnterior)) {
+                        episodio.setImagenUrl(banner);
+                        cambiosEpisodios = true;
+                    }
+                }
+                if (cambiosEpisodios) {
+                    episodios.saveAll(lista);
+                }
+            });
         }
     }
 

@@ -68,7 +68,7 @@ spring.sql.init.mode=never
 | `titulo` | VARCHAR(200), NOT NULL, único (`uk_anime_titulo`) | |
 | `titulo_original` | VARCHAR(200) | |
 | `sinopsis` | VARCHAR(2500) | |
-| `imagen_url` / `banner_url` | VARCHAR(500) | Rutas locales a SVG |
+| `imagen_url` / `banner_url` | VARCHAR(500) | Rutas locales a imágenes JPG (con SVG de respaldo) |
 | `anio` | INTEGER, NOT NULL | Índice `idx_anime_anio` |
 | `temporada` | VARCHAR(20), NOT NULL | `INVIERNO`, `PRIMAVERA`, `VERANO`, `OTONO` |
 | `estado` | VARCHAR(20), NOT NULL | `EN_EMISION`, `FINALIZADO` |

@@ -25,7 +25,7 @@ El proyecto corresponde al curso **Testing y Automatización de Pruebas Funciona
 | Framework | Spring Boot 4.0.8 (Spring MVC, Spring Data JPA, Spring Security 7, Validation) |
 | Base de datos | H2 en archivo local (`jdbc:h2:file:./data/animeworld`) |
 | Cliente HTTP externo | `RestClient` de Spring con timeouts configurables |
-| Interfaz | HTML5, CSS3 y JavaScript puro (sin frameworks ni CDN), SVG locales |
+| Interfaz | HTML5, CSS3 y JavaScript puro (sin frameworks ni CDN), imágenes locales (JPG y SVG) |
 | Pruebas | JUnit 5, MockMvc, Spring Security Test, Selenium WebDriver, servidor HTTP falso para Jikan |
 | Cobertura | JaCoCo 0.8.16 (reporte en `target/site/jacoco/`) |
 | Construcción | Maven Wrapper (`mvnw` / `mvnw.cmd`) |
@@ -108,7 +108,7 @@ src/main/resources/
 └── static/          index, explorar, anime, mi-lista, favoritos, login, registro, admin, ayuda
     ├── css/styles.css
     ├── js/          comun.js + módulo por página
-    └── img/         logo, avatar, portadas y banners SVG locales
+    └── img/         logo, avatar, 21 portadas y 21 banners locales
 
 src/test/java/pe/edu/iesptecnojuliaca/animeworld/
 ├── AnimeWorldApiIntegrationTest.java

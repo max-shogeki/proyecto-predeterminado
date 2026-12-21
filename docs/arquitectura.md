@@ -10,7 +10,7 @@ AnimeWorld es una aplicación **Spring Boot 4.0.8** con Java 21 que combina dos 
 La seguridad se aplica como una cadena de filtros de Spring Security delante de todo el tráfico. Las vistas HTML no usan motor de plantillas: son archivos estáticos que leen el estado de sesión con `GET /api/auth/me` y el token CSRF con `GET /api/auth/csrf`.
 
 ```text
-Navegador (HTML/CSS/JS propios, SVG locales)
+Navegador (HTML/CSS/JS propios, imágenes locales)
         │  fetch JSON + cookie de sesión + X-XSRF-TOKEN
         ▼
 Spring Security (sesión, roles, CSRF, entry points JSON)
@@ -64,7 +64,7 @@ El frontend está en `src/main/resources/static/`:
 - **CSS**: `css/styles.css` define tokens (`--fondo`, `--primario`, `--cian`, etc.), componentes (cabecera, botones, tarjetas, modales, toasts, formularios, tablas) y estilos responsivos.
 - **JavaScript**: `js/comun.js` expone `window.AnimeWorld` con el cliente `api()`, gestión de CSRF y sesión (`inicializarComun()`, `inicializarSesion()`), renderizado de tarjetas de anime, toasts, modales, confirmaciones y utilidades. Cada página carga además su propio módulo:
   - `inicio.js`, `explorar.js`, `detalle.js`, `auth.js`, `lista.js`, `favoritos.js`, `admin.js`.
-- **Recursos**: `img/logo.svg`, `img/avatar-default.svg`, 21 portadas y 21 banners SVG locales en `img/portadas/` e `img/banners/`. No hay peticiones a CDNs ni fuentes externas.
+- **Recursos**: `img/logo.svg`, `img/avatar-default.svg`, 21 portadas y 21 banners JPG locales en `img/portadas/` e `img/banners/` (con SVG de respaldo para portadas y banners por defecto). No hay peticiones a CDNs ni fuentes externas en tiempo de ejecución.
 
 Detalles de la interfaz en [interfaz.md](interfaz.md).
 

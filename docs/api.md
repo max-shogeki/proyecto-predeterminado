@@ -174,8 +174,8 @@ Respuesta (`PaginaDto<AnimeResumenDto>`):
       "titulo": "Fullmetal Alchemist: Brotherhood",
       "tituloOriginal": "Hagane no Renkinjutsushi: Fullmetal Alchemist",
       "sinopsis": "Dos hermanos alquimistas...",
-      "imagenUrl": "/img/portadas/fma-brotherhood.svg",
-      "bannerUrl": "/img/banners/fma-brotherhood.svg",
+      "imagenUrl": "/img/portadas/fma-brotherhood.jpg",
+      "bannerUrl": "/img/banners/fma-brotherhood.jpg",
       "anio": 2009,
       "temporada": "VERANO",
       "estado": "FINALIZADO",
@@ -212,8 +212,8 @@ Devuelve `AnimeDetalleDto`:
   "titulo": "Fullmetal Alchemist: Brotherhood",
   "tituloOriginal": "Hagane no Renkinjutsushi: Fullmetal Alchemist",
   "sinopsis": "...",
-  "imagenUrl": "/img/portadas/fma-brotherhood.svg",
-  "bannerUrl": "/img/banners/fma-brotherhood.svg",
+  "imagenUrl": "/img/portadas/fma-brotherhood.jpg",
+  "bannerUrl": "/img/banners/fma-brotherhood.jpg",
   "anio": 2009,
   "temporada": "VERANO",
   "estado": "FINALIZADO",
@@ -227,7 +227,7 @@ Devuelve `AnimeDetalleDto`:
     { "id": 1, "nombre": "Acción", "descripcion": "...", "color": "#ef4444", "icono": "⚔", "totalAnimes": 12 }
   ],
   "listaEpisodios": [
-    { "id": 1, "numero": 1, "titulo": "Episodio 1: El despertar", "sinopsis": "...", "duracionMin": 24, "fechaEmision": "2009-07-05", "imagenUrl": "/img/banners/fma-brotherhood.svg" }
+    { "id": 1, "numero": 1, "titulo": "Episodio 1: El despertar", "sinopsis": "...", "duracionMin": 24, "fechaEmision": "2009-07-05", "imagenUrl": "/img/banners/fma-brotherhood.jpg" }
   ],
   "trailerUrl": null,
   "malId": null,
@@ -458,7 +458,7 @@ Respuesta (`JikanRespuestaDto`):
       "malId": null,
       "titulo": "Naruto Shippuden",
       "tituloIngles": "Naruto Shippuden",
-      "imagenUrl": "/img/portadas/naruto-shippuden.svg",
+      "imagenUrl": "/img/portadas/naruto-shippuden.jpg",
       "sinopsis": "...",
       "anio": 2007,
       "puntuacion": 8.3,

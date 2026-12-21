@@ -16,7 +16,7 @@ La interfaz usa un tema oscuro propio definido en `src/main/resources/static/css
 | `--gradiente` | `135deg, #8b5cf6 → #6366f1 → #22d3ee` | Títulos con degradado y botones primarios |
 | `--radio` / `--sombra` | `18px` / `0 18px 45px rgba(0,0,0,.45)` | Bordes redondeados y profundidad |
 
-El fondo combina degradados radiales violeta/cian sobre negro azulado y una rejilla sutil. No se usan fuentes, iconos ni imágenes externas: la tipografía es la pila del sistema (`Segoe UI`, `system-ui`, etc.) y todos los recursos gráficos son SVG locales en `static/img/` (logo, avatar por defecto, 21 portadas y 21 banners).
+El fondo combina degradados radiales violeta/cian sobre negro azulado y una rejilla sutil. No se usan fuentes, iconos ni imágenes externas en tiempo de ejecución: la tipografía es la pila del sistema (`Segoe UI`, `system-ui`, etc.), el logo y el avatar son SVG locales, y las 21 portadas y 21 banners son imágenes JPG locales en `static/img/portadas/` y `static/img/banners/` (con SVG de respaldo por defecto).
 
 ## Páginas
 
