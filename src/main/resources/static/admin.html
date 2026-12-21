@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Panel de administración de AnimeWorld: gestiona animes, géneros, usuarios y reseñas.">
+    <meta name="theme-color" content="#05070f">
+    <meta name="color-scheme" content="dark">
+    <title>Administración — AnimeWorld</title>
+    <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-pagina="admin">
+<a class="saltar-contenido" href="#contenido-principal">Saltar al contenido principal</a>
+
+<header class="cabecera" id="cabecera">
+    <div class="cabecera-interna">
+        <a class="marca" href="/index.html" aria-label="AnimeWorld, ir al inicio">
+            <img src="/img/logo.svg" alt="" class="marca-logo" width="42" height="42">
+            <span class="marca-texto">Anime<span>World</span></span>
+        </a>
+        <nav class="menu" id="menu-principal" aria-label="Menú principal">
+            <a class="nav-link" href="/index.html" data-nav="inicio">Inicio</a>
+            <a class="nav-link" href="/explorar.html" data-nav="explorar">Explorar</a>
+            <a class="nav-link" href="/mi-lista.html" data-nav="lista">Mi lista</a>
+            <a class="nav-link" href="/favoritos.html" data-nav="favoritos">Favoritos</a>
+            <a class="nav-link nav-admin" href="/admin.html" data-nav="admin" id="nav-admin" hidden>Admin</a>
+        </nav>
+        <div class="zona-usuario" id="zona-usuario"></div>
+        <button class="btn-menu" id="btn-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">☰</button>
+    </div>
+</header>
+
+<main id="contenido-principal" tabindex="-1">
+    <div class="contenedor">
+        <div class="admin-cabecera">
+            <div>
+                <h1 style="font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:0.25rem">Panel de <span class="texto-gradiente">administración</span></h1>
+                <p style="color:var(--texto-suave);margin:0">Gestiona el catálogo, los géneros, las cuentas y la moderación de reseñas de AnimeWorld.</p>
+            </div>
+            <a class="boton secundario" href="/explorar.html">Ver catálogo público</a>
+        </div>
+
+        <div class="estadisticas-grid" id="admin-stats" style="margin-top:0;margin-bottom:1.6rem" aria-label="Estadísticas del sistema"></div>
+
+        <div class="tabs" id="admin-tabs" role="tablist" aria-label="Secciones de administración">
+            <button type="button" class="tab activo" role="tab" data-tab="animes" aria-selected="true">🎬 Animes</button>
+            <button type="button" class="tab" role="tab" data-tab="generos" aria-selected="false">🏷️ Géneros</button>
+            <button type="button" class="tab" role="tab" data-tab="usuarios" aria-selected="false">👥 Usuarios</button>
+            <button type="button" class="tab" role="tab" data-tab="resenas" aria-selected="false">💬 Reseñas</button>
+            <button type="button" class="tab" role="tab" data-tab="jikan" aria-selected="false">🛰️ Jikan</button>
+        </div>
+
+        <section id="panel-animes" class="panel-admin" role="tabpanel" aria-label="Administrar animes">
+            <div class="resultados-cabecera">
+                <div class="campo" style="flex:1;min-width:220px;max-width:420px">
+                    <label for="admin-buscar-anime">Buscar en el catálogo</label>
+                    <input type="search" id="admin-buscar-anime" placeholder="Filtrar por título…" autocomplete="off">
+                </div>
+                <button type="button" class="boton primario" id="btn-nuevo-anime">+ Nuevo anime</button>
+            </div>
+            <div class="tabla-envoltorio">
+                <table class="tabla-admin">
+                    <thead>
+                        <tr>
+                            <th scope="col">Portada</th>
+                            <th scope="col">Título</th>
+                            <th scope="col">Año / Temporada</th>
+                            <th scope="col">Tipo / Estado</th>
+                            <th scope="col">Eps.</th>
+                            <th scope="col">Puntuación</th>
+                            <th scope="col">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-animes"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="panel-generos" class="panel-admin oculto" role="tabpanel" aria-label="Administrar géneros">
+            <div class="admin-grid">
+                <div class="panel">
+                    <h2 id="titulo-form-genero">Nuevo género</h2>
+                    <div id="genero-mensaje" class="mensaje-error oculto" role="alert" style="margin-bottom:0.8rem"></div>
+                    <form id="form-genero" novalidate style="display:flex;flex-direction:column;gap:0.8rem">
+                        <input type="hidden" id="genero-id">
+                        <div class="campo">
+                            <label for="genero-nombre">Nombre</label>
+                            <input type="text" id="genero-nombre" required maxlength="60" placeholder="Ej. Mecha">
+                        </div>
+                        <div class="campo">
+                            <label for="genero-descripcion">Descripción</label>
+                            <textarea id="genero-descripcion" maxlength="300" placeholder="Breve descripción del género"></textarea>
+                        </div>
+                        <div class="form-grid">
+                            <div class="campo">
+                                <label for="genero-color">Color (hex)</label>
+                                <input type="text" id="genero-color" value="#8b5cf6" maxlength="7" placeholder="#8b5cf6">
+                            </div>
+                            <div class="campo">
+                                <label for="genero-icono">Icono</label>
+                                <input type="text" id="genero-icono" maxlength="20" placeholder="🤖">
+                            </div>
+                        </div>
+                        <div style="display:flex;gap:0.5rem">
+                            <button type="submit" class="boton primario pequeno" id="btn-guardar-genero">Crear género</button>
+                            <button type="button" class="boton secundario pequeno oculto" id="btn-cancelar-genero">Cancelar edición</button>
+                        </div>
+                    </form>
+                </div>
+                <div>
+                    <h2 style="font-size:1.15rem;margin-bottom:0.9rem">Géneros registrados</h2>
+                    <div class="lista-admin-generos" id="lista-admin-generos"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="panel-usuarios" class="panel-admin oculto" role="tabpanel" aria-label="Administrar usuarios">
+            <div class="tabla-envoltorio">
+                <table class="tabla-admin">
+                    <thead>
+                        <tr>
+                            <th scope="col">Usuario</th>
+                            <th scope="col">Correo</th>
+                            <th scope="col">Rol</th>
+                            <th scope="col">Estado</th>
+                            <th scope="col">Registro</th>
+                            <th scope="col">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-usuarios"></tbody>
+                </table>
+            </div>
+            <p style="color:var(--texto-tenue);font-size:0.82rem;margin-top:0.8rem">Nota: no puedes cambiar tu propio rol ni desactivar tu propia cuenta. Siempre debe quedar al menos un administrador activo.</p>
+        </section>
+
+        <section id="panel-resenas" class="panel-admin oculto" role="tabpanel" aria-label="Moderar reseñas">
+            <div class="lista-admin-resenas" id="lista-admin-resenas"></div>
+        </section>
+
+        <section id="panel-jikan" class="panel-admin oculto" role="tabpanel" aria-label="Probar integración Jikan">
+            <div class="panel">
+                <h2><span aria-hidden="true">🛰️</span> Búsqueda externa con respaldo local</h2>
+                <p style="color:var(--texto-suave);margin-top:0">Consulta la API de Jikan (MyAnimeList). Si no hay conexión o la API falla, AnimeWorld responde automáticamente con el catálogo local guardado en H2.</p>
+                <form id="form-jikan" style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:flex-end;margin-top:1rem">
+                    <div class="campo" style="flex:1;min-width:220px">
+                        <label for="jikan-q">Título a buscar</label>
+                        <input type="search" id="jikan-q" placeholder="Ej. Naruto" maxlength="100" required>
+                    </div>
+                    <button type="submit" class="boton primario" id="btn-jikan">Consultar Jikan</button>
+                </form>
+                <p id="jikan-estado" style="margin:1rem 0 0;font-size:0.88rem;color:var(--texto-suave)"></p>
+                <div class="lista-admin-resenas" id="jikan-resultados" style="margin-top:1rem"></div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<!-- Modal anime -->
+<div class="modal" id="modal-anime" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="titulo-modal-anime">
+    <div class="modal-contenido">
+        <div class="modal-cabecera">
+            <h2 id="titulo-modal-anime">Nuevo anime</h2>
+            <button type="button" class="modal-cerrar" data-cerrar-modal aria-label="Cerrar">✕</button>
+        </div>
+        <div id="anime-mensaje" class="mensaje-error oculto" role="alert" style="margin-bottom:0.8rem"></div>
+        <form id="form-anime" novalidate>
+            <input type="hidden" id="anime-id">
+            <div class="form-grid">
+                <div class="campo">
+                    <label for="anime-titulo">Título *</label>
+                    <input type="text" id="anime-titulo" required maxlength="200">
+                </div>
+                <div class="campo">
+                    <label for="anime-titulo-original">Título original</label>
+                    <input type="text" id="anime-titulo-original" maxlength="200">
+                </div>
+                <div class="campo campo-ancho">
+                    <label for="anime-sinopsis">Sinopsis *</label>
+                    <textarea id="anime-sinopsis" required maxlength="2500"></textarea>
+                </div>
+                <div class="campo">
+                    <label for="anime-imagen">URL de portada</label>
+                    <input type="text" id="anime-imagen" maxlength="500" placeholder="/img/portadas/default.svg">
+                </div>
+                <div class="campo">
+                    <label for="anime-banner">URL del banner</label>
+                    <input type="text" id="anime-banner" maxlength="500" placeholder="/img/banners/default.svg">
+                </div>
+                <div class="campo">
+                    <label for="anime-anio">Año *</label>
+                    <input type="number" id="anime-anio" required min="1950" max="2100" value="2026">
+                </div>
+                <div class="campo">
+                    <label for="anime-temporada">Temporada *</label>
+                    <select id="anime-temporada">
+                        <option value="INVIERNO">Invierno</option>
+                        <option value="PRIMAVERA">Primavera</option>
+                        <option value="VERANO">Verano</option>
+                        <option value="OTONO" selected>Otoño</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="anime-estado">Estado *</label>
+                    <select id="anime-estado">
+                        <option value="EN_EMISION">En emisión</option>
+                        <option value="FINALIZADO">Finalizado</option>
+                        <option value="PROXIMAMENTE">Próximamente</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="anime-tipo">Tipo *</label>
+                    <select id="anime-tipo">
+                        <option value="TV">Serie TV</option>
+                        <option value="PELICULA">Película</option>
+                        <option value="OVA">OVA</option>
+                        <option value="ONA">ONA</option>
+                        <option value="ESPECIAL">Especial</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="anime-episodios">Episodios *</label>
+                    <input type="number" id="anime-episodios" required min="1" max="5000" value="12">
+                </div>
+                <div class="campo">
+                    <label for="anime-duracion">Duración (min)</label>
+                    <input type="number" id="anime-duracion" min="1" max="300" value="24">
+                </div>
+                <div class="campo">
+                    <label for="anime-puntuacion">Puntuación (0-10)</label>
+                    <input type="number" id="anime-puntuacion" min="0" max="10" step="0.1" value="8.0">
+                </div>
+                <div class="campo">
+                    <label for="anime-popularidad">Popularidad</label>
+                    <input type="number" id="anime-popularidad" min="0" step="1000" value="0">
+                </div>
+                <div class="campo">
+                    <label for="anime-estudio">Estudio</label>
+                    <input type="text" id="anime-estudio" maxlength="100" placeholder="Ej. MAPPA">
+                </div>
+                <div class="campo">
+                    <label for="anime-mal">MAL ID (opcional)</label>
+                    <input type="number" id="anime-mal" min="1" placeholder="Ej. 5114">
+                </div>
+                <div class="campo campo-ancho">
+                    <label for="anime-trailer">URL del tráiler (opcional)</label>
+                    <input type="text" id="anime-trailer" maxlength="500">
+                </div>
+                <div class="campo campo-ancho">
+                    <label>Géneros</label>
+                    <div class="generos-check" id="anime-generos"></div>
+                </div>
+            </div>
+            <div class="modal-acciones">
+                <button type="button" class="boton secundario" data-cerrar-modal>Cancelar</button>
+                <button type="submit" class="boton primario" id="btn-guardar-anime">Guardar anime</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="/js/comun.js" defer></script>
+<script src="/js/admin.js" defer></script>
+</body>
+</html>

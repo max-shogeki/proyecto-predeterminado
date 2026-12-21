@@ -1,7 +1,0 @@
-caso,idEstudiante,stock,prestamosActivos,esperadoStatus,esperadoTexto
-Autorizado básico,1,2,1,200,AUTORIZADO
-Sin stock,1,0,0,400,DENEGADO
-Estudiante inactivo,2,1,0,400,DENEGADO
-Estudiante inexistente,99,1,0,400,DENEGADO
-Límite de préstamos,1,1,3,400,DENEGADO
-Límite permitido (2 préstamos),1,1,2,200,AUTORIZADO

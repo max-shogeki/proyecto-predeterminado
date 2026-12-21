@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mi lista de AnimeWorld: sigue el estado y el progreso de los animes que ves, completaste o tienes pendientes.">
+    <meta name="theme-color" content="#05070f">
+    <meta name="color-scheme" content="dark">
+    <title>Mi lista — AnimeWorld</title>
+    <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-pagina="lista">
+<a class="saltar-contenido" href="#contenido-principal">Saltar al contenido principal</a>
+
+<header class="cabecera" id="cabecera">
+    <div class="cabecera-interna">
+        <a class="marca" href="/index.html" aria-label="AnimeWorld, ir al inicio">
+            <img src="/img/logo.svg" alt="" class="marca-logo" width="42" height="42">
+            <span class="marca-texto">Anime<span>World</span></span>
+        </a>
+        <nav class="menu" id="menu-principal" aria-label="Menú principal">
+            <a class="nav-link" href="/index.html" data-nav="inicio">Inicio</a>
+            <a class="nav-link" href="/explorar.html" data-nav="explorar">Explorar</a>
+            <a class="nav-link" href="/mi-lista.html" data-nav="lista">Mi lista</a>
+            <a class="nav-link" href="/favoritos.html" data-nav="favoritos">Favoritos</a>
+            <a class="nav-link nav-admin" href="/admin.html" data-nav="admin" id="nav-admin" hidden>Admin</a>
+        </nav>
+        <div class="zona-usuario" id="zona-usuario"></div>
+        <button class="btn-menu" id="btn-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">☰</button>
+    </div>
+</header>
+
+<main id="contenido-principal" tabindex="-1">
+    <div class="contenedor">
+        <header class="cabecera-pagina">
+            <h1>Mi <span class="texto-gradiente">lista</span></h1>
+            <p>Organiza lo que estás viendo, lo que ya completaste y lo que tienes pendiente. Actualiza tu progreso y tu puntuación personal en cualquier momento.</p>
+        </header>
+
+        <section class="panel" style="margin-bottom:1.6rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap" aria-label="Mi perfil">
+            <div>
+                <h2 style="margin-bottom:0.25rem"><span aria-hidden="true">👤</span> Perfil de <span id="perfil-nombre-visible">…</span></h2>
+                <p style="margin:0;color:var(--texto-suave);font-size:0.9rem">Actualiza tu nombre visible, biografía y avatar desde aquí.</p>
+            </div>
+            <button type="button" class="boton secundario" id="btn-abrir-perfil">Editar perfil</button>
+        </section>
+
+        <div class="resumen-lista" id="resumen-lista" aria-label="Resumen de mi lista"></div>
+
+        <div class="tabs" id="tabs-estado" role="tablist" aria-label="Filtrar por estado"></div>
+
+        <div class="lista-entradas" id="lista-entradas" aria-live="polite"></div>
+    </div>
+</main>
+
+<footer class="pie">
+    <div class="pie-interno">
+        <div>
+            <a class="marca" href="/index.html" aria-label="AnimeWorld">
+                <img src="/img/logo.svg" alt="" class="marca-logo" width="40" height="40">
+                <span class="marca-texto">Anime<span>World</span></span>
+            </a>
+            <p>Plataforma académica para explorar, seguir y reseñar anime. Construida con Spring Boot 4, Java 21, H2, Spring Security y una interfaz web accesible.</p>
+        </div>
+        <div>
+            <h3>Explorar</h3>
+            <ul>
+                <li><a href="/explorar.html">Catálogo completo</a></li>
+                <li><a href="/explorar.html?estado=EN_EMISION">Animes en emisión</a></li>
+                <li><a href="/explorar.html?orden=puntuacion">Mejor valorados</a></li>
+                <li><a href="/ayuda.html">Ayuda y API</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>Mi cuenta</h3>
+            <ul>
+                <li><a href="/login.html">Iniciar sesión</a></li>
+                <li><a href="/registro.html">Crear cuenta</a></li>
+                <li><a href="/mi-lista.html">Mi lista</a></li>
+                <li><a href="/favoritos.html">Mis favoritos</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="pie-legal">© 2026 AnimeWorld · Proyecto académico del IESTP Manuel Núñez Butrón · Datos de demostración con fines educativos</div>
+</footer>
+
+<div class="modal" id="modal-perfil" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-perfil">
+    <div class="modal-contenido">
+        <div class="modal-cabecera">
+            <h2 id="titulo-modal-perfil">Editar mi perfil</h2>
+            <button type="button" class="modal-cerrar" data-cerrar-modal aria-label="Cerrar">✕</button>
+        </div>
+        <div id="perfil-mensaje" class="mensaje-error oculto" role="alert" style="margin-bottom:0.8rem"></div>
+        <form id="form-perfil" novalidate>
+            <div class="form-grid">
+                <div class="campo">
+                    <label for="perfil-nombre">Nombre visible</label>
+                    <input type="text" id="perfil-nombre" required minlength="2" maxlength="80" placeholder="Tu nombre">
+                </div>
+                <div class="campo">
+                    <label for="perfil-avatar">URL del avatar (opcional)</label>
+                    <input type="text" id="perfil-avatar" maxlength="400" placeholder="/img/avatar-default.svg">
+                </div>
+                <div class="campo campo-ancho">
+                    <label for="perfil-bio">Biografía</label>
+                    <textarea id="perfil-bio" maxlength="400" placeholder="Cuéntanos qué tipo de anime te gusta…"></textarea>
+                </div>
+            </div>
+            <div class="modal-acciones">
+                <button type="button" class="boton secundario" data-cerrar-modal>Cancelar</button>
+                <button type="submit" class="boton primario">Guardar cambios</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="/js/comun.js" defer></script>
+<script src="/js/auth.js" defer></script>
+<script src="/js/lista.js" defer></script>
+</body>
+</html>

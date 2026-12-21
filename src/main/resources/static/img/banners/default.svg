@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="Banner genérico de AnimeWorld">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4c1d95"/><stop offset="0.6" stop-color="#312e81"/><stop offset="1" stop-color="#0e7490"/></linearGradient></defs>
+  <rect width="1200" height="420" fill="url(#bg)"/>
+  <circle cx="960" cy="210" r="170" fill="#ffffff" fill-opacity="0.14"/>
+  <text x="64" y="220" font-family="Segoe UI, Arial, sans-serif" font-size="66" font-weight="800" fill="#ffffff">AnimeWorld</text>
+  <text x="64" y="274" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="600" fill="#c4b5fd">Descubre, guarda y reseña tu anime favorito</text>
+</svg>

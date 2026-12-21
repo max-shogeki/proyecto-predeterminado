@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tus animes favoritos en AnimeWorld: guarda y revisa los títulos que más te gustan.">
+    <meta name="theme-color" content="#05070f">
+    <meta name="color-scheme" content="dark">
+    <title>Mis favoritos — AnimeWorld</title>
+    <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-pagina="favoritos">
+<a class="saltar-contenido" href="#contenido-principal">Saltar al contenido principal</a>
+
+<header class="cabecera" id="cabecera">
+    <div class="cabecera-interna">
+        <a class="marca" href="/index.html" aria-label="AnimeWorld, ir al inicio">
+            <img src="/img/logo.svg" alt="" class="marca-logo" width="42" height="42">
+            <span class="marca-texto">Anime<span>World</span></span>
+        </a>
+        <nav class="menu" id="menu-principal" aria-label="Menú principal">
+            <a class="nav-link" href="/index.html" data-nav="inicio">Inicio</a>
+            <a class="nav-link" href="/explorar.html" data-nav="explorar">Explorar</a>
+            <a class="nav-link" href="/mi-lista.html" data-nav="lista">Mi lista</a>
+            <a class="nav-link" href="/favoritos.html" data-nav="favoritos">Favoritos</a>
+            <a class="nav-link nav-admin" href="/admin.html" data-nav="admin" id="nav-admin" hidden>Admin</a>
+        </nav>
+        <div class="zona-usuario" id="zona-usuario"></div>
+        <button class="btn-menu" id="btn-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">☰</button>
+    </div>
+</header>
+
+<main id="contenido-principal" tabindex="-1">
+    <div class="contenedor">
+        <header class="cabecera-pagina">
+            <h1>Mis <span class="texto-gradiente">favoritos</span></h1>
+            <p id="resumen-favoritos">Los animes que marcaste con ♥ para tenerlos siempre a mano.</p>
+        </header>
+        <div class="grid-animes" id="grid-favoritos" aria-live="polite"></div>
+    </div>
+</main>
+
+<footer class="pie">
+    <div class="pie-interno">
+        <div>
+            <a class="marca" href="/index.html" aria-label="AnimeWorld">
+                <img src="/img/logo.svg" alt="" class="marca-logo" width="40" height="40">
+                <span class="marca-texto">Anime<span>World</span></span>
+            </a>
+            <p>Plataforma académica para explorar, seguir y reseñar anime. Construida con Spring Boot 4, Java 21, H2, Spring Security y una interfaz web accesible.</p>
+        </div>
+        <div>
+            <h3>Explorar</h3>
+            <ul>
+                <li><a href="/explorar.html">Catálogo completo</a></li>
+                <li><a href="/explorar.html?estado=EN_EMISION">Animes en emisión</a></li>
+                <li><a href="/explorar.html?orden=puntuacion">Mejor valorados</a></li>
+                <li><a href="/ayuda.html">Ayuda y API</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>Mi cuenta</h3>
+            <ul>
+                <li><a href="/login.html">Iniciar sesión</a></li>
+                <li><a href="/registro.html">Crear cuenta</a></li>
+                <li><a href="/mi-lista.html">Mi lista</a></li>
+                <li><a href="/favoritos.html">Mis favoritos</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="pie-legal">© 2026 AnimeWorld · Proyecto académico del IESTP Manuel Núñez Butrón · Datos de demostración con fines educativos</div>
+</footer>
+
+<script src="/js/comun.js" defer></script>
+<script src="/js/favoritos.js" defer></script>
+</body>
+</html>

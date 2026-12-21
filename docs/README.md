@@ -1,0 +1,24 @@
+# Documentación de AnimeWorld
+
+Esta carpeta concentra la documentación técnica y funcional de AnimeWorld. Toda la aplicación vive en el paquete `pe.edu.iesptecnojuliaca.animeworld` y se ejecuta con Spring Boot 4 / Java 21 sobre una base H2 persistente.
+
+| Documento | Qué encontrarás |
+|---|---|
+| [arquitectura.md](arquitectura.md) | Organización de paquetes, capas, flujo de una petición, configuración y frontend modular |
+| [api.md](api.md) | Referencia completa de la API REST: autenticación, catálogo, favoritos, lista, reseñas, administración y Jikan |
+| [base-datos.md](base-datos.md) | Entidades, relaciones, restricciones de integridad, datos iniciales y persistencia en archivo |
+| [seguridad.md](seguridad.md) | Spring Security, sesiones, BCrypt, roles, CSRF y reglas de autorización |
+| [jikan.md](jikan.md) | Integración con Jikan: configuración, caché, timeout, respaldo local y pruebas |
+| [interfaz.md](interfaz.md) | Sistema visual oscuro, páginas HTML, módulos JavaScript y accesibilidad |
+| [pruebas.md](pruebas.md) | Estrategia de pruebas, matriz de escenarios, resultados reales y reportes |
+| [guia-ejecucion.md](guia-ejecucion.md) | Cómo ejecutar, empaquetar, probar, abrir la consola H2 y resolver problemas comunes |
+
+## Resumen en una página
+
+- **Arranque**: `.\mvnw.cmd spring-boot:run` (Windows) o `./mvnw spring-boot:run`; por defecto en <http://localhost:8080>.
+- **Base de datos**: H2 en archivo `./data/animeworld.mv.db`, esquema gestionado por Hibernate (`ddl-auto=update`) y datos iniciales cargados por `DataInitializer` (idempotente).
+- **Usuarios semilla**: `admin` / `Admin123!` (rol `ADMIN`) y `demo` / `Demo123!` (rol `USER`).
+- **API**: todas las rutas bajo `/api/**`; las operaciones de escritura requieren sesión iniciada y token CSRF (`X-XSRF-TOKEN`).
+- **Interfaz**: archivos estáticos en `src/main/resources/static/` con CSS y JS propios, sin dependencias externas ni CDN.
+- **Jikan**: `GET /api/jikan/buscar?q=...&limite=...`; si la API externa falla o tarda más que `app.jikan.timeout-seconds`, responde con `fuente: "local"` usando el catálogo H2.
+- **Pruebas**: `.\mvnw.cmd test`; la última ejecución completa reportó **45 pruebas, 0 fallos, 0 errores**.

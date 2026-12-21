@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explora el catálogo completo de AnimeWorld: busca por título y filtra por género, año, estado y tipo de anime.">
+    <meta name="theme-color" content="#05070f">
+    <meta name="color-scheme" content="dark">
+    <title>Explorar catálogo — AnimeWorld</title>
+    <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-pagina="explorar">
+<a class="saltar-contenido" href="#contenido-principal">Saltar al contenido principal</a>
+
+<header class="cabecera" id="cabecera">
+    <div class="cabecera-interna">
+        <a class="marca" href="/index.html" aria-label="AnimeWorld, ir al inicio">
+            <img src="/img/logo.svg" alt="" class="marca-logo" width="42" height="42">
+            <span class="marca-texto">Anime<span>World</span></span>
+        </a>
+        <nav class="menu" id="menu-principal" aria-label="Menú principal">
+            <a class="nav-link" href="/index.html" data-nav="inicio">Inicio</a>
+            <a class="nav-link" href="/explorar.html" data-nav="explorar">Explorar</a>
+            <a class="nav-link" href="/mi-lista.html" data-nav="lista">Mi lista</a>
+            <a class="nav-link" href="/favoritos.html" data-nav="favoritos">Favoritos</a>
+            <a class="nav-link nav-admin" href="/admin.html" data-nav="admin" id="nav-admin" hidden>Admin</a>
+        </nav>
+        <div class="zona-usuario" id="zona-usuario"></div>
+        <button class="btn-menu" id="btn-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">☰</button>
+    </div>
+</header>
+
+<main id="contenido-principal" tabindex="-1">
+    <div class="contenedor">
+        <header class="cabecera-pagina">
+            <h1>Explora el <span class="texto-gradiente">catálogo</span></h1>
+            <p>Busca por título y combina filtros de género, año, estado y formato para encontrar tu próximo anime.</p>
+        </header>
+
+        <div class="layout-explorar">
+            <aside class="panel-filtros" aria-label="Filtros del catálogo">
+                <h2><span aria-hidden="true">🎛️</span> Filtros</h2>
+                <form id="form-filtros" novalidate>
+                    <div class="filtros-campos" style="display:flex;flex-direction:column;gap:0.85rem">
+                        <div class="campo">
+                            <label for="f-q">Buscar por título</label>
+                            <input type="search" id="f-q" name="q" placeholder="Ej. Frieren, One Piece…" autocomplete="off" maxlength="100">
+                        </div>
+                        <div class="campo">
+                            <label for="f-genero">Género</label>
+                            <select id="f-genero" name="genero">
+                                <option value="">Todos los géneros</option>
+                            </select>
+                        </div>
+                        <div class="campo">
+                            <label for="f-estado">Estado</label>
+                            <select id="f-estado" name="estado">
+                                <option value="">Cualquier estado</option>
+                                <option value="EN_EMISION">En emisión</option>
+                                <option value="FINALIZADO">Finalizado</option>
+                                <option value="PROXIMAMENTE">Próximamente</option>
+                            </select>
+                        </div>
+                        <div class="campo">
+                            <label for="f-tipo">Formato</label>
+                            <select id="f-tipo" name="tipo">
+                                <option value="">Todos los formatos</option>
+                                <option value="TV">Serie TV</option>
+                                <option value="PELICULA">Película</option>
+                                <option value="OVA">OVA</option>
+                                <option value="ONA">ONA</option>
+                                <option value="ESPECIAL">Especial</option>
+                            </select>
+                        </div>
+                        <div class="campo">
+                            <label for="f-anio">Año de estreno</label>
+                            <select id="f-anio" name="anio">
+                                <option value="">Cualquier año</option>
+                            </select>
+                        </div>
+                        <div class="campo">
+                            <label for="f-orden">Ordenar por</label>
+                            <select id="f-orden" name="orden">
+                                <option value="popularidad">Más populares</option>
+                                <option value="puntuacion">Mejor valorados</option>
+                                <option value="recientes">Recién agregados</option>
+                                <option value="titulo">Título (A–Z)</option>
+                                <option value="anio">Año más reciente</option>
+                                <option value="episodios">Más episodios</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="filtros-acciones">
+                        <button class="boton primario pequeno" type="submit">Aplicar filtros</button>
+                        <button class="boton secundario pequeno" type="button" id="btn-limpiar">Limpiar</button>
+                    </div>
+                </form>
+            </aside>
+
+            <section aria-label="Resultados del catálogo">
+                <div class="resultados-cabecera">
+                    <p id="resumen-resultados" aria-live="polite">Cargando catálogo…</p>
+                </div>
+                <div class="grid-resultados" id="grid-resultados" aria-live="polite"></div>
+                <nav class="paginacion" id="paginacion" aria-label="Paginación de resultados"></nav>
+            </section>
+        </div>
+    </div>
+</main>
+
+<footer class="pie">
+    <div class="pie-interno">
+        <div>
+            <a class="marca" href="/index.html" aria-label="AnimeWorld">
+                <img src="/img/logo.svg" alt="" class="marca-logo" width="40" height="40">
+                <span class="marca-texto">Anime<span>World</span></span>
+            </a>
+            <p>Plataforma académica para explorar, seguir y reseñar anime. Construida con Spring Boot 4, Java 21, H2, Spring Security y una interfaz web accesible.</p>
+        </div>
+        <div>
+            <h3>Explorar</h3>
+            <ul>
+                <li><a href="/explorar.html">Catálogo completo</a></li>
+                <li><a href="/explorar.html?estado=EN_EMISION">Animes en emisión</a></li>
+                <li><a href="/explorar.html?orden=puntuacion">Mejor valorados</a></li>
+                <li><a href="/ayuda.html">Ayuda y API</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>Mi cuenta</h3>
+            <ul>
+                <li><a href="/login.html">Iniciar sesión</a></li>
+                <li><a href="/registro.html">Crear cuenta</a></li>
+                <li><a href="/mi-lista.html">Mi lista</a></li>
+                <li><a href="/favoritos.html">Mis favoritos</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="pie-legal">© 2026 AnimeWorld · Proyecto académico del IESTP Manuel Núñez Butrón · Datos de demostración con fines educativos</div>
+</footer>
+
+<script src="/js/comun.js" defer></script>
+<script src="/js/explorar.js" defer></script>
+</body>
+</html>

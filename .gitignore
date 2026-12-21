@@ -32,8 +32,9 @@ build/
 ### VS Code ###
 .vscode/
 
-### Node / Newman ###
+### Node
 node_modules/
-newman/reportes/*
-!newman/reportes/.gitkeep
+
+### Base de datos H2 local
+data/
 

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Crea tu cuenta gratuita en AnimeWorld y empieza a guardar favoritos, seguir tu lista y escribir reseñas de anime.">
+    <meta name="theme-color" content="#05070f">
+    <meta name="color-scheme" content="dark">
+    <title>Crear cuenta — AnimeWorld</title>
+    <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-pagina="registro" class="auth-pagina">
+<a class="saltar-contenido" href="#form-registro">Saltar al formulario de registro</a>
+
+<main class="auth-tarjeta">
+    <section class="auth-lateral" aria-label="Presentación de AnimeWorld">
+        <a class="marca" href="/index.html" aria-label="AnimeWorld, ir al inicio">
+            <img src="/img/logo.svg" alt="" class="marca-logo" width="46" height="46">
+            <span class="marca-texto" style="color:#fff">Anime<span style="color:#a5f3fc">World</span></span>
+        </a>
+        <div>
+            <h2>Crea tu cuenta y empieza tu colección</h2>
+            <p>Es gratis. Solo necesitas un nombre, un usuario y un correo para guardar todo tu progreso.</p>
+        </div>
+        <ul class="auth-beneficios">
+            <li>Favoritos ilimitados en tu perfil</li>
+            <li>Lista personal con estados y progreso</li>
+            <li>Reseñas con puntuación para la comunidad</li>
+        </ul>
+    </section>
+
+    <section class="auth-formulario">
+        <div>
+            <h1>Crear cuenta</h1>
+            <p class="subtitulo">Completa tus datos para unirte a AnimeWorld.</p>
+        </div>
+        <div id="registro-mensaje" class="mensaje-error oculto" role="alert"></div>
+        <form id="form-registro" novalidate>
+            <div class="campo" style="margin-bottom:0.8rem">
+                <label for="reg-nombre">Nombre visible</label>
+                <input type="text" id="reg-nombre" name="nombre" autocomplete="name" required minlength="2" maxlength="80" placeholder="Ej. Ana Quispe">
+            </div>
+            <div class="campo" style="margin-bottom:0.8rem">
+                <label for="reg-username">Nombre de usuario</label>
+                <input type="text" id="reg-username" name="username" autocomplete="username" required minlength="3" maxlength="40" pattern="[a-zA-Z0-9_.\-]+" placeholder="ana_otaku">
+                <small style="color:var(--texto-tenue);font-size:0.76rem">Letras, números, punto, guion y guion bajo (3 a 40 caracteres).</small>
+            </div>
+            <div class="campo" style="margin-bottom:0.8rem">
+                <label for="reg-email">Correo electrónico</label>
+                <input type="email" id="reg-email" name="email" autocomplete="email" required maxlength="120" placeholder="ana@correo.com">
+            </div>
+            <div class="form-grid" style="margin-bottom:1rem">
+                <div class="campo">
+                    <label for="reg-password">Contraseña</label>
+                    <input type="password" id="reg-password" name="password" autocomplete="new-password" required minlength="8" maxlength="72" placeholder="Mín. 8 caracteres">
+                </div>
+                <div class="campo">
+                    <label for="reg-password2">Repetir contraseña</label>
+                    <input type="password" id="reg-password2" name="password2" autocomplete="new-password" required minlength="8" maxlength="72" placeholder="Repite la contraseña">
+                </div>
+            </div>
+            <button type="submit" class="boton primario" id="btn-registro">Crear mi cuenta</button>
+        </form>
+        <p class="auth-pie">¿Ya tienes cuenta? <a href="/login.html">Inicia sesión</a></p>
+        <p style="text-align:center;margin:0"><a href="/index.html" style="font-size:0.86rem">← Volver al inicio</a></p>
+    </section>
+</main>
+
+<script src="/js/comun.js" defer></script>
+<script src="/js/auth.js" defer></script>
+</body>
+</html>

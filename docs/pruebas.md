@@ -1,0 +1,186 @@
+# Pruebas de AnimeWorld
+
+## Estrategia
+
+La suite automatizada de AnimeWorld reemplaza por completo a las pruebas del proyecto anterior (Biblio/TestNG). Está organizada en cuatro niveles:
+
+| Nivel | Herramientas | Clases | Pruebas |
+|---|---|---|---:|
+| Unidad | JUnit 5, servidor HTTP falso (`com.sun.net.httpserver`) | `JikanServiceTest`, `ListaServiceTest` | 13 |
+| Integración de API | Spring Boot Test + MockMvc + Spring Security Test | `AnimeWorldApiIntegrationTest` | 13 |
+| Seguridad | Spring Boot Test + MockMvc | `SeguridadIntegrationTest` | 7 |
+| Base de datos | Spring Boot Test + repositorios JPA + H2 en memoria | `BaseDatosIntegrationTest` | 8 |
+| Interfaz (funcional E2E) | Selenium WebDriver + Chrome headless | `AnimeWorldUiSeleniumTest` | 4 |
+| **Total** | | **6 clases** | **45** |
+
+Todas las pruebas usan JUnit 5 (Jupiter); no queda ninguna dependencia ni archivo de TestNG en `src/`. El soporte común está en `src/test/java/pe/edu/iesptecnojuliaca/animeworld/support/PruebasApi.java`: inicia sesión como `demo` o `admin` mediante peticiones reales y genera el token CSRF con `csrfCookie()`.
+
+## Entorno de pruebas
+
+`src/test/resources/application.properties`:
+
+```properties
+spring.application.name=animeworld-test
+spring.datasource.url=jdbc:h2:mem:animeworld-test;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+spring.datasource.username=sa
+spring.datasource.password=
+spring.datasource.driver-class-name=org.h2.Driver
+spring.jpa.hibernate.ddl-auto=create-drop
+spring.jpa.open-in-view=false
+spring.sql.init.mode=never
+spring.h2.console.enabled=false
+app.jikan.base-url=http://localhost:9
+app.jikan.timeout-seconds=1
+app.jikan.cache-minutes=1
+```
+
+- La base de pruebas es H2 en memoria con `create-drop`: no toca `data/animeworld.mv.db`.
+- Jikan apunta a `http://localhost:9` (puerto cerrado), de modo que las pruebas de integración que consultan `/api/jikan/buscar` ejercitan el respaldo local sin depender de Internet.
+- Las pruebas Selenium levantan el contexto en un puerto aleatorio (`@SpringBootTest(webEnvironment = RANDOM_PORT)`) y usan una base en memoria propia (`animeworld-ui`).
+- `DataInitializer` se ejecuta en cada contexto y deja los datos semilla listos para las pruebas.
+
+## Cómo ejecutar
+
+```powershell
+$env:JAVA_HOME='C:\Program Files\Java\jdk-21.0.12.1'
+
+# Suite completa
+.\mvnw.cmd test
+
+# Limpieza + suite completa (recomendado antes de entregar)
+.\mvnw.cmd clean test
+
+# Una clase o un método concreto
+.\mvnw.cmd test "-Dtest=AnimeWorldApiIntegrationTest"
+.\mvnw.cmd test "-Dtest=AnimeWorldUiSeleniumTest#portadaMuestraHeroeTendenciasYExplorarFiltraPorBusqueda"
+```
+
+Requisitos para Selenium: Google Chrome instalado. En el entorno de desarrollo se ejecutó con Chrome 159 y Selenium 4.37 (Selenium Manager resolvió el controlador; en el equipo ya estaba en la caché de Selenium). Las pruebas de interfaz usan `--headless=new`, `--window-size=1440,1000`, `--no-sandbox` y `--disable-dev-shm-usage`.
+
+> No redirigir la salida de Maven a un archivo dentro de `target\` cuando se ejecute `clean test`: Maven intenta borrar `target` y el archivo en uso provoca un fallo. Usar un archivo temporal fuera del proyecto (por ejemplo `$env:TEMP\salida-pruebas.log`).
+
+## Resultado real de la última ejecución
+
+Comando ejecutado el **20/12/2026**:
+
+```powershell
+.\mvnw.cmd clean test
+```
+
+Salida real de Surefire:
+
+```text
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0 -- in pe.edu.iesptecnojuliaca.animeworld.AnimeWorldApiIntegrationTest
+[INFO] Tests run: 4,  Failures: 0, Errors: 0, Skipped: 0 -- in pe.edu.iesptecnojuliaca.animeworld.AnimeWorldUiSeleniumTest
+[INFO] Tests run: 8,  Failures: 0, Errors: 0, Skipped: 0 -- in pe.edu.iesptecnojuliaca.animeworld.BaseDatosIntegrationTest
+[INFO] Tests run: 7,  Failures: 0, Errors: 0, Skipped: 0 -- in pe.edu.iesptecnojuliaca.animeworld.SeguridadIntegrationTest
+[INFO] Tests run: 5,  Failures: 0, Errors: 0, Skipped: 0 -- in pe.edu.iesptecnojuliaca.animeworld.service.JikanServiceTest
+[INFO] Tests run: 8,  Failures: 0, Errors: 0, Skipped: 0 -- in pe.edu.iesptecnojuliaca.animeworld.service.ListaServiceTest
+[INFO] Tests run: 45, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+```
+
+Reportes generados:
+
+- Surefire: `target/surefire-reports/` (archivos `.txt` y `.xml` por clase).
+- Cobertura JaCoCo: `target/site/jacoco/index.html` y `target/jacoco.exec` (el plugin `jacoco-maven-plugin` 0.8.16 se ejecuta en `prepare-agent` y `report` durante la fase `test`).
+
+## Matriz de pruebas
+
+### 1. `AnimeWorldApiIntegrationTest` — integración de API (13)
+
+| Prueba | Qué valida |
+|---|---|
+| `portadaPublicaDevuelveSeccionesYEstadisticasDelCatalogo` | `/api/animes/inicio` devuelve destacado, populares, mejor valorados, temporada, recientes, géneros y estadísticas coherentes con la semilla |
+| `listadoPublicoPaginaOrdenaYExponeFiltrosDisponibles` | `/api/animes` pagina, ordena y `/api/animes/filtros` expone años, estados y tipos |
+| `busquedaYFiltrosCombinadosDevuelvenResultadosCoherentes` | Búsqueda `q` + filtros de género/estado/tipo/año; orden inválido y parámetro de enum inválido responden `409` |
+| `detalleDevuelveEpisodiosResenasSimilaresYEstadoAnonimo` | `/api/animes/{id}` devuelve episodios, reseñas, similares, promedios y campos de sesión anónima; id inexistente `404` |
+| `registroCreaUsuarioConPasswordCifradoYDejaSesionIniciada` | Registro `201`, sesión iniciada, contraseña cifrada en BD y visible en `/api/auth/me` |
+| `registroInvalidoYDuplicadosDevuelvenErroresClaros` | Validaciones `400` con `errores` y duplicados de username/email `409` |
+| `loginInvalidoDevuelve401YPerfilSeActualizaConSesion` | Login incorrecto `401`, actualización de perfil con sesión y sin sesión `401` |
+| `favoritosAlternaYListaLosAnimesDelUsuario` | `POST` alterna favorito, `GET` lista los favoritos del usuario y `totalFavoritos` refleja el conteo global |
+| `listaPersonalGuardaActualizaCompletaYQuitaSeguimiento` | `PUT` crea/actualiza, `COMPLETADO` sin progreso completa episodios, `PENDIENTE` reinicia a 0, límites de progreso, `DELETE` quita |
+| `resenasSeCreanActualizanPorUsuarioYSeEliminanSoloLasPropias` | Upsert de reseña, actualización, propiedad (`propia`), eliminación propia y `404` al borrar la de otro usuario |
+| `administradorGestionaGenerosYAnimesConReglasDeIntegridad` | CRUD admin de géneros y animes, rechazo de duplicados y de borrar género con animes (`409`) |
+| `administradorGestionaUsuariosYModeraResenas` | Listado de usuarios, cambio de rol/estado, protección del último admin, moderación de reseñas (`404` si ya no existe) |
+| `jikanConRespaldoLocalRespondeSinPerderElCatalogo` | `/api/jikan/buscar` con Jikan inaccesible devuelve `fuente: "local"` y resultados del catálogo |
+
+### 2. `SeguridadIntegrationTest` — seguridad (7)
+
+| Prueba | Qué valida |
+|---|---|
+| `recursosPublicosYPaginasEstaticasSonAccesiblesSinSesion` | Rutas públicas y recursos estáticos `200`; `/mi-lista.html`, `/favoritos.html` y `/admin.html` redirigen a `/login.html` sin sesión |
+| `laApiPrivadaSinSesionResponde401EnJson` | `/api/favoritos`, `/api/lista` y `PUT /api/auth/perfil` sin sesión devuelven `401` JSON (incluye token CSRF en el PUT para llegar al entry point) |
+| `csrfEsObligatorioParaOperacionesDeEscritura` | `GET /api/auth/csrf` emite cookie y token; login y `POST /api/favoritos` sin CSRF devuelven `403`; con CSRF llega al servicio (`404` con anime inexistente) |
+| `usuarioNormalNoPuedeAccederAlPanelDeAdministracion` | Un `USER` recibe `403` en `/api/admin/usuarios`, `/api/admin/resenas`, `POST /api/admin/generos` y `DELETE /api/admin/animes/1` |
+| `administradorAccedeAlPanelYLaSesionSeMantieneEntrePeticiones` | El rol `ADMIN` accede a endpoints y páginas protegidas y la sesión persiste entre peticiones |
+| `loginPorEmailYLogoutFuncionanConCsrf` | Login con correo, logout con CSRF y `/api/auth/me` posterior como anónimo |
+| `elTokenCsrfDelEndpointCoincideConLaCookieEmitida` | El token devuelto por `/api/auth/csrf` coincide con la cookie `XSRF-TOKEN` emitida |
+
+### 3. `BaseDatosIntegrationTest` — base de datos (8)
+
+| Prueba | Qué valida |
+|---|---|
+| `elEsquemaSeCreaYSembraElCatalogoYLaActividadDemo` | Tablas creadas y semilla completa: 14 géneros, 21 animes, 13 estudios, 2 usuarios, 4 reseñas, 3 favoritos y 6 entradas de lista |
+| `lasContrasenasSeAlmacenanCifradasConBcrypt` | Los hashes empiezan por `$2` (BCrypt), no son texto plano y `matches` verifica las contraseñas demo |
+| `lasRelacionesEntreEntidadesSeRecuperanCorrectamente` | Relaciones anime-estudio, anime-géneros, anime-episodios, reseña-usuario/anime, favoritos y lista |
+| `elInicializadorEsIdempotenteYNoDuplicaDatos` | Ejecutar `DataInitializer` dos veces no duplica filas ni restablece datos |
+| `noSePuedenDuplicarNombresDeUsuario` | Restricción única de username/email a nivel de base |
+| `noSePuedeRepetirUnFavoritoParaElMismoUsuarioYAnime` | Restricción única de favoritos |
+| `noSePuedeRepetirUnaResenaDelMismoUsuarioParaElMismoAnime` | Restricción única de reseñas |
+| `eliminarUnAnimeLimpiaSuActividadRelacionada` | `AnimeService.eliminar` borra reseñas, favoritos, entradas de lista y episodios asociados sin dejar huérfanos |
+
+### 4. `JikanServiceTest` — unidad (5)
+
+| Prueba | Qué valida |
+|---|---|
+| `parseaLaRespuestaDeJikanYExtraeCamposPrincipales` | Mapeo completo de la respuesta de Jikan al DTO propio |
+| `reutilizaLaCacheEnConsultasRepetidasDentroDelTtl` | La caché evita llamadas repetidas al servidor falso dentro del TTL |
+| `usaElCatalogoLocalCuandoJikanRespondeConError` | Respuesta HTTP de error del servidor falso → respaldo local |
+| `ignoraConsultasDemasiadoCortasSinLlamarAlServidor` | `q` de menos de 2 caracteres devuelve lista vacía sin llamar al servidor |
+| `usaRespaldoLocalSiLaRespuestaNoEsJsonValido` | Respuesta no JSON → respaldo local |
+
+El servidor falso se levanta con `com.sun.net.httpserver.HttpServer` en un puerto efímero, cuenta las peticiones recibidas y responde según la prueba.
+
+### 5. `ListaServiceTest` — unidad (8)
+
+Usa repositorios simulados (Mockito) y prueba las reglas de `ListaService` sin levantar Spring:
+
+| Prueba | Qué valida |
+|---|---|
+| `completadoSinProgresoExplicitoMarcaTodosLosEpisodios` | `COMPLETADO` sin `progreso` asigna el total de episodios del anime |
+| `pendienteSinProgresoExplicitoReiniciaElProgresoACero` | `PENDIENTE` sin `progreso` deja el progreso en 0 |
+| `elProgresoSeLimitaAlRangoValido` (4 casos parametrizados) | Valores por debajo de 0, por encima del total y dentro del rango se ajustan a `0..episodios` |
+| `conservaLaPuntuacionPersonalPreviaCuandoLaActualizacionNoLaIndica` | Si no se envía `puntuacionPersonal`, se mantiene la anterior |
+| `eliminarUnAnimeQueNoEstaEnLaListaInformaRecursoNoEncontrado` | Lanza `RecursoNoEncontradoException` si la entrada no existe |
+
+### 6. `AnimeWorldUiSeleniumTest` — interfaz (4)
+
+Ejecutan Chrome headless contra un servidor real en puerto aleatorio. Esperan explícitamente con `WebDriverWait` y hacen scroll instantáneo antes de pulsar botones (el sitio usa `scroll-behavior: smooth`).
+
+| Prueba | Flujo verificado |
+|---|---|
+| `portadaMuestraHeroeTendenciasYExplorarFiltraPorBusqueda` | Portada muestra hero, tendencias y estadísticas; en Explorar se busca "Frieren" y se muestra el resultado con su enlace a la ficha |
+| `registroFavoritoYMiListaFuncionanDeExtremoAExtremo` | Registro de un usuario nuevo desde la UI, búsqueda de "Chainsaw Man", apertura de la ficha, marcado de favorito, aparición en `/favoritos.html`, lista vacía en Mi lista, alta de seguimiento (`VIENDO`, progreso 3, nota 9) y edición posterior a `COMPLETADO` desde la propia lista |
+| `demoIniciaSesionConsultaSuListaResenaYEditaSuPerfil` | Login con `demo` (botón de credenciales demo), lista con 6 entradas y pestañas por estado (filtro `COMPLETADO` deja 2), edición de perfil desde el modal, y ficha de Frieren con su reseña propia, seguimiento `COMPLETADO`, similares y al menos 12 episodios |
+| `administradorAccedeAlPanelGestionaTabsYPruebaElRespaldoLocalDeJikan` | Login como `admin`, enlace `Admin` visible, panel con 6 indicadores y 21 animes en la tabla, pestaña de géneros con 14 filas, apertura y cierre del modal de nuevo anime, y pestaña Jikan con búsqueda "Frieren" que muestra el respaldo local |
+
+## Verificación manual de extremo a extremo con el JAR
+
+Además de la suite automatizada, la aplicación empaquetada (`.\mvnw.cmd -q -DskipTests package`) se arrancó con la base persistente real (`data/animeworld.mv.db`) en el puerto 8091 y se comprobó con un script de humo:
+
+- Arranque correcto y estadísticas iniciales: 21 animes, 14 géneros, 2 usuarios, 4 reseñas, 3 favoritos, 9 animes en emisión.
+- Login real como `admin` (`rol=ADMIN`); acceso sin sesión a `/api/admin/usuarios` → `401`.
+- CRUD de género (crear y editar), CRUD de anime (crear, editar, buscar, eliminar) y borrado del género temporal → correctos.
+- Login como `demo`; alternar favorito (`true/1` → `false/0`), guardar/listar/eliminar una entrada de lista, crear una reseña, ver el detalle actualizado y eliminarla, y actualizar el perfil → correctos.
+- `/api/jikan/buscar?q=naruto&limite=3` sin salida a Internet → `disponible=false`, `fuente=local`, resultado local `Naruto Shippuden` tras el timeout.
+- Páginas públicas (`/`, `index`, `explorar`, `anime`, `login`, `registro`, `ayuda`) y recursos (`css`, `js`, `img`) → `200`; `/mi-lista.html`, `/favoritos.html` y `/admin.html` sin sesión → `302` a `/login.html`.
+
+## Notas sobre el mantenimiento de las pruebas
+
+- **CSRF en MockMvc**: usar siempre `PruebasApi.csrfCookie()` (cookie + cabecera obtenidas de `GET /api/auth/csrf`) en lugar de `SecurityMockMvcRequestPostProcessors.csrf()`. Este último reemplaza el repositorio CSRF compartido por el filtro y provoca que las peticiones siguientes del mismo contexto no encuentren el token correcto.
+- **Tipos numéricos en JsonPath**: `jsonPath("$.campo")` puede devolver `Integer`, `Long` o `Double` según el valor; el helper y las pruebas comparan con `Number`/`intValue()`/`longValue()` para evitar fallos por tipo.
+- **`totalFavoritos`**: en `FavoritoEstadoDto` y en el detalle es el conteo global de favoritos del anime, no el total de favoritos del usuario.
+- **Selenium y scroll suave**: el helper `hacerClic` desplaza instantáneamente el elemento al centro antes de hacer clic; esperar solo `elementToBeClickable` puede pulsar mientras la página sigue desplazándose.
+- **CSS `[hidden]`**: la regla `[hidden] { display: none !important; }` garantiza que el enlace `Admin` permanezca oculto para invitados aunque otros estilos definan `display`.
+- **Pruebas de UI y datos**: cada prueba de interfaz usa su propia base en memoria y un usuario nuevo o la cuenta demo, por lo que el orden de ejecución no afecta los resultados.

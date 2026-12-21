@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" role="img" aria-label="Portada de Frieren: Temporada 2">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4c1d95"/>
+      <stop offset="0.55" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.72" cy="0.22" r="0.75">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.36"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sombra" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#05070f" stop-opacity="0"/>
+      <stop offset="0.55" stop-color="#05070f" stop-opacity="0.82"/>
+      <stop offset="1" stop-color="#05070f" stop-opacity="0.97"/>
+    </linearGradient>
+    <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse">
+      <path d="M34 0H0V34" fill="none" stroke="#ffffff" stroke-opacity="0.07"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="600" fill="url(#bg)"/>
+  <rect width="400" height="600" fill="url(#grid)"/>
+  <circle cx="290" cy="150" r="190" fill="url(#glow)"/>
+  <g transform="translate(200 232)">
+    <rect x="-92" y="-92" width="184" height="184" rx="28" transform="rotate(45)" fill="none" stroke="#ffffff" stroke-opacity="0.3" stroke-width="18"/>
+    <rect x="-58" y="-58" width="116" height="116" rx="20" transform="rotate(45)" fill="#06b6d4" fill-opacity="0.88"/>
+    <circle r="34" fill="#ffffff" fill-opacity="0.92"/>
+    <circle cx="118" cy="-118" r="14" fill="#ffffff" fill-opacity="0.5"/>
+  </g>
+  <rect y="300" width="400" height="300" fill="url(#sombra)"/>
+  <text x="28" y="44" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="3" fill="#ffffff" fill-opacity="0.72">ANIMEWORLD</text>
+  <text x="372" y="46" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#fbbf24">★ 8.9</text>
+
+  <text x="28" y="488" font-family="Segoe UI, Arial, sans-serif" font-size="36" font-weight="800" fill="#ffffff">Frieren:</text>
+  <text x="28" y="534" font-family="Segoe UI, Arial, sans-serif" font-size="36" font-weight="800" fill="#ffffff">Temporada 2</text>
+  <text x="28" y="570" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#ffffff" fill-opacity="0.62">2026 · Catálogo AnimeWorld</text>
+</svg>

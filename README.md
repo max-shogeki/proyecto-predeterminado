@@ -1,103 +1,139 @@
-# Biblio TAPF — Testing y Automatización de Pruebas Funcionales
+# AnimeWorld
 
-Proyecto académico de la unidad didáctica **Testing y Automatización de Pruebas Funcionales** del programa de estudios **Desarrollo de Sistemas de Información** del **IESTP. “Manuel Núñez Butrón” – Juliaca** (periodo lectivo 2026-II).
+Plataforma web completa para descubrir, seguir y reseñar anime. AnimeWorld reúne un catálogo con búsqueda y filtros, fichas detalladas con episodios y animes similares, cuentas de usuario con sesiones y roles, favoritos, lista personal con progreso, reseñas, panel de administración e integración con la API externa de Jikan (MyAnimeList) con caché y respaldo local.
 
-La aplicación base es **Biblio**, un sistema de biblioteca desarrollado con **Spring Boot 4 / Java 21** que expone una API REST para consultar libros y evaluar préstamos. Sobre esta aplicación se aplican, semana a semana, las técnicas, herramientas y patrones de prueba indicados en el sílabo: JUnit 5, Postman, Newman, Selenium IDE, Selenium WebDriver, Page Object Model, TestNG y pruebas con base de datos.
+El proyecto corresponde al curso **Testing y Automatización de Pruebas Funcionales** del programa de estudios **Desarrollo de Sistemas de Información** del **IESTP. "Manuel Núñez Butrón" – Juliaca** (periodo lectivo 2026-II). La aplicación fue construida con Spring Boot 4 / Java 21 y su interfaz web es propia, en español, con identidad visual oscura (negro azulado, violetas y cian).
 
-## Datos del curso
+## Funcionalidades
 
-| Campo | Detalle |
+- **Portada dinámica**: anime destacado, tendencias, mejor valorados, temporada actual, recientes, géneros y estadísticas reales del catálogo.
+- **Explorar**: búsqueda por título, título original o sinopsis; filtros por género, estado, tipo, año; ordenamiento; paginación.
+- **Ficha de anime**: sinopsis, estudio, géneros, episodios, promedio de reseñas, animes similares, tráiler y acciones de favorito/lista.
+- **Cuentas**: registro, inicio de sesión con usuario o correo, cierre de sesión, edición de perfil (nombre, biografía y avatar).
+- **Favoritos**: alternar favorito desde la ficha y listar los animes favoritos del usuario.
+- **Mi lista**: seguimiento por estado (`VIENDO`, `COMPLETADO`, `PENDIENTE`, `EN_PAUSA`), progreso de episodios y puntuación personal.
+- **Reseñas**: una reseña por usuario y anime (puntuación de 1 a 10 y comentario), edición propia, eliminación propia y moderación por administradores.
+- **Administración**: CRUD de animes y géneros, gestión de usuarios (rol y estado) y moderación de reseñas, con reglas de integridad.
+- **Jikan (MyAnimeList)**: búsqueda externa con timeout, caché en memoria y respaldo automático en el catálogo local cuando la API no está disponible.
+- **Seguridad**: Spring Security con sesiones, contraseñas cifradas con BCrypt, roles `USER`/`ADMIN` y protección CSRF por cookie.
+
+## Tecnologías
+
+| Capa | Tecnología |
 |---|---|
-| Institución | IESTP. “Manuel Núñez Butrón” – Juliaca |
-| Programa de estudios | Desarrollo de Sistemas de Información |
-| Unidad didáctica | Testing y Automatización de Pruebas Funcionales |
-| Módulo formativo | N° 2 – Producción de Sistemas de Información y Desarrollo de Pruebas Integrales de Software |
-| Unidad de competencia | UC3.C5. Programar scripts automatizados de pruebas de software en función de la evaluación en la calidad de software |
-| Créditos / horas | 3 créditos (2TP – 1P) / 80 horas |
-| Periodo lectivo | 2026-II (24/08/2026 – 31/12/2026) |
-| Docente | M.C. Ing. Dayvis Víctor Farfán Gavancho |
+| Lenguaje | Java 21 |
+| Framework | Spring Boot 4.0.8 (Spring MVC, Spring Data JPA, Spring Security 7, Validation) |
+| Base de datos | H2 en archivo local (`jdbc:h2:file:./data/animeworld`) |
+| Cliente HTTP externo | `RestClient` de Spring con timeouts configurables |
+| Interfaz | HTML5, CSS3 y JavaScript puro (sin frameworks ni CDN), SVG locales |
+| Pruebas | JUnit 5, MockMvc, Spring Security Test, Selenium WebDriver, servidor HTTP falso para Jikan |
+| Cobertura | JaCoCo 0.8.16 (reporte en `target/site/jacoco/`) |
+| Construcción | Maven Wrapper (`mvnw` / `mvnw.cmd`) |
 
-## Organización por semanas (16 ramas)
+## Inicio rápido
 
-El avance es **secuencial y acumulativo**: cada rama `semana-NN` parte de la rama anterior e incorpora las evidencias de la semana correspondiente. `main` contiene siempre la versión más reciente.
+Requisitos:
 
-| Semana | Rama | Tema del sílabo | Evidencia principal | Estado |
-|---|---|---|---|---|
-| 1 | `semana-01` | Socialización del sílabo e introducción a QA, QC y Testing | [Acta de socialización](docs/semana-01/acta-socializacion.md) e [introducción a QA/QC/Testing](docs/semana-01/introduccion-qa-qc-testing.md) | Completada |
-| 2 | `semana-02` | Fundamentos y diseño de pruebas automatizadas | [Proyecto base Spring Boot y diseño de casos de prueba](docs/semana-02/README.md) | Completada |
-| 3 | `semana-03` | Diseño de pruebas unitarias (caja blanca y cobertura) | [Pruebas de camino básico y reporte de cobertura](docs/semana-03/README.md) | Completada |
-| 4 | `semana-04` | Desarrollo de pruebas unitarias con JUnit | [Pruebas unitarias con anotaciones y aserciones JUnit](docs/semana-04/README.md) | Completada |
-| 5 | `semana-05` | Diseño de pruebas de integración con Postman | [Colección Postman de la API](docs/semana-05/README.md) | Completada |
-| 6 | `semana-06` | Automatización de pruebas de integración con Newman | [Ejecución automatizada con Newman y datos CSV](docs/semana-06/README.md) | Completada |
-| 7 | `semana-07` | Automatización de pruebas funcionales con Selenium IDE | [Interfaz web y suite `.side`](docs/semana-07/README.md) | Completada |
-| 8 | `semana-08` | Pruebas funcionales con Selenium WebDriver | [DriverFactory y pruebas cross-browser](docs/semana-08/README.md) | Completada |
-| 9 | `semana-09` | Manejo de elementos y localizadores tradicionales | [Pruebas con localizadores básicos](docs/semana-09/README.md) | Completada |
-| 10 | `semana-10` | Interacciones con elementos web | [Laboratorio y pruebas de interacciones](docs/semana-10/README.md) | Completada |
-| 11 | `semana-11` | Localizadores avanzados en Selenium WebDriver | [Localizadores relativos y clase Select](docs/semana-11/README.md) | Completada |
-| 12 | `semana-12` | Sincronización y esperas en Selenium WebDriver | [Esperas implícitas, explícitas y fluidas](docs/semana-12/README.md) | Completada |
-| 13 | `semana-13` | Manejo de excepciones en Selenium WebDriver | [Pruebas de excepciones y su tratamiento](docs/semana-13/README.md) | Completada |
-| 14 | `semana-14` | Patrones de diseño en pruebas automatizadas (POM) | [Page Object Model implementado](docs/semana-14/README.md) | Completada |
-| 15 | `semana-15` | Ciclo de vida de pruebas automatizadas con TestNG | [Suite TestNG con DataProvider y aislamiento](docs/semana-15/README.md) | Completada |
-| 16 | `semana-16` | Pruebas automatizadas con base de datos | [Repositorio JDBC/H2 y pruebas de integridad](docs/semana-16/README.md) | Completada |
+- **JDK 21** con `JAVA_HOME` apuntando a la instalación (por ejemplo `C:\Program Files\Java\jdk-21.0.12.1`).
+- No hace falta instalar Maven ni Node.js: el wrapper de Maven está incluido.
+- Para las pruebas de interfaz, **Google Chrome** instalado (Selenium Manager resuelve el controlador).
 
-## Cómo navegar el repositorio
+En Windows (PowerShell):
 
-```bash
-git branch -a                 # ver las 16 ramas semanales
-git switch semana-04          # ver el estado del proyecto al terminar la semana 4
-git switch main               # ver la versión final (semana 16)
+```powershell
+$env:JAVA_HOME='C:\Program Files\Java\jdk-21.0.12.1'
+.\mvnw.cmd spring-boot:run
 ```
 
-Cada semana tiene su bitácora en `docs/semana-NN/README.md` con el tema del sílabo, la evidencia desarrollada y los comandos para verificarla. El detalle integrado está en el [informe final](docs/informe-final.md), el [mapa del sílabo](docs/silabo/README.md) y la [evolución de capas de interfaz](docs/interfaz/capas.md).
+En Linux o macOS:
 
-## Elevación documental y de calidad
+```bash
+./mvnw spring-boot:run
+```
 
-Cada rama semanal conserva su commit original y suma un commit de elevación con matriz de trazabilidad, guía y rúbrica o lista de cotejo, además de la capa visual acumulativa desde la semana 7. La rama `respaldo/pre-elevacion` y las etiquetas `old/w01`…`old/w16` preservan el historial anterior.
+Abrir <http://localhost:8080>. La base de datos se crea automáticamente en `data/animeworld.mv.db` y se siembra de forma idempotente al arrancar.
 
-| Evidencia transversal | Ubicación |
-|---|---|
-| Sílabo, indicadores, partes e instrumentos | [`docs/silabo/README.md`](docs/silabo/README.md) |
-| Informe final de entrega | [`docs/informe-final.md`](docs/informe-final.md) |
-| Capas HTML, accesibilidad, SEO y estilos | [`docs/interfaz/capas.md`](docs/interfaz/capas.md), [`docs/interfaz/capa-17.md`](docs/interfaz/capa-17.md), [`docs/semana-07/accesibilidad-seo.md`](docs/semana-07/accesibilidad-seo.md) |
-| Matrices semanales | `docs/semana-NN/matriz-*.md` |
-| Rúbricas y listas de cotejo | `docs/semana-NN/rubrica.md`, `docs/semana-NN/lista-cotejo.md` |
+### Usuarios de demostración
 
-## Resumen de la suite
+| Rol | Usuario | Correo | Contraseña |
+|---|---|---|---|
+| Administrador | `admin` | `admin@animeworld.pe` | `Admin123!` |
+| Usuario | `demo` | `demo@animeworld.pe` | `Demo123!` |
 
-| Herramienta | Evidencia | Resultado |
-|---|---|---|
-| JUnit 5 + JaCoCo | Pruebas unitarias y de integración | 153 pruebas, 0 fallos |
-| Postman / Newman | Colección de API + datos CSV | 17 solicitudes, 198 aserciones por ejecución completa |
-| Selenium IDE | `selenium/biblio.side` | 6 pruebas, 1 suite |
-| Selenium WebDriver | Localizadores, interacciones, esperas, excepciones, POM y capa 17 | Incluidas en las 153 pruebas JUnit |
-| TestNG | `src/test/resources/testng.xml` | 11 invocaciones, 0 fallos |
-| JDBC + H2 | Esquema, integridad y transacciones | 19 pruebas en `BaseDatosTest` |
+El usuario `demo` tiene favoritos, entradas en su lista y reseñas de ejemplo. El administrador también puede iniciar sesión con correo o usuario.
+
+### Empaquetar y ejecutar el JAR
+
+```powershell
+.\mvnw.cmd -DskipTests package
+java -jar target\animeworld-1.0.0.jar
+```
+
+## Pruebas
+
+```powershell
+.\mvnw.cmd test
+```
+
+La suite usa una base H2 en memoria, reinicia el esquema en cada contexto y configura Jikan contra un puerto inaccesible para que las pruebas de integración sean deterministas. Resultado de la última ejecución completa (`mvnw.cmd clean test`, 20/12/2026):
+
+| Clase de prueba | Pruebas | Tipo |
+|---|---:|---|
+| `AnimeWorldApiIntegrationTest` | 13 | Integración de API con MockMvc |
+| `AnimeWorldUiSeleniumTest` | 4 | Funcional de interfaz con Selenium WebDriver y Chrome |
+| `BaseDatosIntegrationTest` | 8 | Esquema, siembra, restricciones e idempotencia |
+| `SeguridadIntegrationTest` | 7 | Autenticación, autorización y CSRF |
+| `JikanServiceTest` | 5 | Unidad con servidor HTTP falso (caché, error, respaldo) |
+| `ListaServiceTest` | 8 | Unidad de reglas de progreso y puntuación de la lista |
+| **Total** | **45** | **0 fallos, 0 errores, 0 omitidas — BUILD SUCCESS** |
+
+El detalle de escenarios y cómo interpretar los reportes está en [docs/pruebas.md](docs/pruebas.md).
 
 ## Estructura del proyecto
 
 ```text
-biblio/
-├── docs/semana-01 … semana-16/       # bitácoras, guías, matrices y rúbricas
-├── postman/                          # colección Postman y datos CSV
-├── newman/                           # scripts de ejecución automatizada
-├── selenium/                         # suite de Selenium IDE (.side)
-├── src/main/java/…/biblio/           # aplicación Spring Boot
-│   ├── controller/  model/  repository/  service/
-│   └── repository/LibroJdbcRepository.java, PrestamoJdbcRepository.java
-├── src/main/resources/
-│   ├── static/                       # interfaz web y laboratorio de pruebas
-│   └── schema.sql, data.sql          # esquema y datos semilla H2
-└── src/test/
-    ├── java/…/biblio/                # JUnit, Selenium, TestNG y base de datos
-    └── resources/                    # testng.xml y scripts SQL de aislamiento
+src/main/java/pe/edu/iesptecnojuliaca/animeworld/
+├── AnimeWorldApplication.java
+├── config/          DataInitializer (siembra idempotente)
+├── controller/      Anime, Auth, Favorito, Genero, Jikan, Lista, Resena, Admin
+├── dto/             Records de entrada/salida de la API
+├── exception/       RecursoNoEncontrado, ReglaNegocio y GlobalExceptionHandler
+├── model/           Entidades JPA y enums del dominio
+├── repository/      Repositorios Spring Data JPA
+├── security/        SecurityConfig y UsuarioDetailsService
+└── service/         Lógica de negocio y cliente Jikan
+
+src/main/resources/
+├── application.properties
+└── static/          index, explorar, anime, mi-lista, favoritos, login, registro, admin, ayuda
+    ├── css/styles.css
+    ├── js/          comun.js + módulo por página
+    └── img/         logo, avatar, portadas y banners SVG locales
+
+src/test/java/pe/edu/iesptecnojuliaca/animeworld/
+├── AnimeWorldApiIntegrationTest.java
+├── AnimeWorldUiSeleniumTest.java
+├── BaseDatosIntegrationTest.java
+├── SeguridadIntegrationTest.java
+├── service/JikanServiceTest.java
+├── service/ListaServiceTest.java
+└── support/PruebasApi.java
 ```
 
-## Comandos principales
+## Documentación
 
-```bash
-./mvnw test                                  # suite completa (JUnit + TestNG)
-./mvnw test -Dtest=BaseDatosTest             # pruebas de base de datos
-./mvnw test -Dtest=PageObjectModelTest       # pruebas con Page Object Model
-java -jar target/biblio-0.0.1-SNAPSHOT.jar   # aplicación en http://localhost:8080
-npm run test:api:report                      # Newman con reportes
-```
+| Documento | Contenido |
+|---|---|
+| [docs/README.md](docs/README.md) | Índice de la documentación |
+| [docs/arquitectura.md](docs/arquitectura.md) | Visión general, capas, flujo de peticiones y frontend |
+| [docs/api.md](docs/api.md) | Referencia de todos los endpoints, DTOs, códigos y ejemplos |
+| [docs/base-datos.md](docs/base-datos.md) | Modelo entidad-relación, restricciones, siembra y persistencia |
+| [docs/seguridad.md](docs/seguridad.md) | Sesiones, BCrypt, roles, CSRF y reglas de negocio |
+| [docs/jikan.md](docs/jikan.md) | Integración externa, timeout, caché y respaldo local |
+| [docs/interfaz.md](docs/interfaz.md) | Identidad visual, páginas, módulos JS y accesibilidad |
+| [docs/pruebas.md](docs/pruebas.md) | Estrategia y matriz de pruebas, resultados reales y reportes |
+| [docs/guia-ejecucion.md](docs/guia-ejecucion.md) | Ejecución, configuración, consola H2 y solución de problemas |
+
+## Propósito académico
+
+El código se distribuye con fines académicos. Las ramas `semana-01` a `semana-16` y los respaldos conservan el histórico de evidencias del curso; `main` contiene la versión vigente de AnimeWorld.

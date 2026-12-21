@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Inicia sesión en AnimeWorld para gestionar tu lista, favoritos y reseñas de anime.">
+    <meta name="theme-color" content="#05070f">
+    <meta name="color-scheme" content="dark">
+    <title>Iniciar sesión — AnimeWorld</title>
+    <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-pagina="login" class="auth-pagina">
+<a class="saltar-contenido" href="#form-login">Saltar al formulario de inicio de sesión</a>
+
+<main class="auth-tarjeta">
+    <section class="auth-lateral" aria-label="Presentación de AnimeWorld">
+        <a class="marca" href="/index.html" aria-label="AnimeWorld, ir al inicio">
+            <img src="/img/logo.svg" alt="" class="marca-logo" width="46" height="46">
+            <span class="marca-texto" style="color:#fff">Anime<span style="color:#a5f3fc">World</span></span>
+        </a>
+        <div>
+            <h2>Tu universo de anime, siempre a mano</h2>
+            <p>Vuelve a tu lista, actualiza tu progreso y comparte reseñas con la comunidad.</p>
+        </div>
+        <ul class="auth-beneficios">
+            <li>Guarda tus animes favoritos con un clic</li>
+            <li>Sigue tu progreso episodio a episodio</li>
+            <li>Puntúa y escribe reseñas de cada título</li>
+        </ul>
+    </section>
+
+    <section class="auth-formulario">
+        <div>
+            <h1>Iniciar sesión</h1>
+            <p class="subtitulo">Ingresa con tu usuario o correo electrónico.</p>
+        </div>
+        <div id="login-mensaje" class="mensaje-error oculto" role="alert"></div>
+        <form id="form-login" novalidate>
+            <div class="campo" style="margin-bottom:0.9rem">
+                <label for="login-usuario">Usuario o correo</label>
+                <input type="text" id="login-usuario" name="usernameOrEmail" autocomplete="username" required maxlength="120" placeholder="demo o demo@animeworld.pe">
+            </div>
+            <div class="campo" style="margin-bottom:1rem">
+                <label for="login-password">Contraseña</label>
+                <input type="password" id="login-password" name="password" autocomplete="current-password" required maxlength="72" placeholder="Tu contraseña">
+            </div>
+            <button type="submit" class="boton primario" id="btn-login">Entrar a AnimeWorld</button>
+        </form>
+        <p class="auth-pie">¿No tienes cuenta? <a href="/registro.html">Regístrate gratis</a></p>
+        <div class="credenciales-demo">
+            <strong>Cuentas de demostración</strong><br>
+            Usuario: <code>demo</code> · Contraseña: <code>Demo123!</code><br>
+            Admin: <code>admin</code> · Contraseña: <code>Admin123!</code>
+            <div style="display:flex;gap:0.5rem;margin-top:0.6rem;flex-wrap:wrap">
+                <button type="button" class="boton secundario pequeno" id="btn-demo">Rellenar demo</button>
+                <button type="button" class="boton secundario pequeno" id="btn-demo-admin">Rellenar admin</button>
+            </div>
+        </div>
+        <p style="text-align:center;margin:0"><a href="/index.html" style="font-size:0.86rem">← Volver al inicio</a></p>
+    </section>
+</main>
+
+<script src="/js/comun.js" defer></script>
+<script src="/js/auth.js" defer></script>
+</body>
+</html>
