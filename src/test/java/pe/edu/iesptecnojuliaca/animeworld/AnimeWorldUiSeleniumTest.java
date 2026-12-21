@@ -106,7 +106,7 @@ class AnimeWorldUiSeleniumTest {
         assertFalse(driver.findElement(By.cssSelector("#hero-contenido .hero-titulo")).getText().isBlank());
         esperarCantidadMinima(By.cssSelector("#grid-populares .tarjeta-anime"), 6);
         assertTrue(contar(By.cssSelector("#grid-mejor-valorados .tarjeta-anime, #grid-valorados .tarjeta-anime")) >= 1);
-        assertEquals(14, contar(By.cssSelector("#grid-generos .chip-genero")));
+        assertEquals(15, contar(By.cssSelector("#grid-generos .chip-genero")));
         esperarCantidadMinima(By.cssSelector("#grid-temporada .tarjeta-anime"), 1);
         assertFalse(driver.findElement(By.id("nav-admin")).isDisplayed(),
                 "El enlace de administración debe estar oculto para invitados");
@@ -251,12 +251,12 @@ class AnimeWorldUiSeleniumTest {
         hacerClic(By.id("nav-admin"));
         espera.until(ExpectedConditions.urlContains("/admin.html"));
         esperarCantidadMinima(By.cssSelector("#admin-stats .stat"), 6);
-        esperarCantidadMinima(By.cssSelector("#tbody-animes tr"), 21);
-        assertEquals("14", driver.findElements(By.cssSelector("#admin-stats .stat-numero")).get(1).getText());
+        esperarCantidadMinima(By.cssSelector("#tbody-animes tr"), 125);
+        assertEquals("15", driver.findElements(By.cssSelector("#admin-stats .stat-numero")).get(1).getText());
 
         hacerClic(By.cssSelector("#admin-tabs [data-tab='generos']"));
         espera.until(ExpectedConditions.visibilityOfElementLocated(By.id("panel-generos")));
-        esperarCantidadMinima(By.cssSelector("#lista-admin-generos .genero-fila"), 14);
+        esperarCantidadMinima(By.cssSelector("#lista-admin-generos .genero-fila"), 15);
 
         hacerClic(By.cssSelector("#admin-tabs [data-tab='animes']"));
         espera.until(ExpectedConditions.visibilityOfElementLocated(By.id("panel-animes")));

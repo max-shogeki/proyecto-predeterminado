@@ -7,6 +7,7 @@ El proyecto corresponde al curso **Testing y Automatización de Pruebas Funciona
 ## Funcionalidades
 
 - **Portada dinámica**: anime destacado, tendencias, mejor valorados, temporada actual, recientes, géneros y estadísticas reales del catálogo.
+- **Catálogo**: 125 animes organizados en 15 géneros (los 120 títulos de la lista en 15 categorías × 8 y 5 estrenos de temporada 2026), con portadas y banners JPG locales.
 - **Explorar**: búsqueda por título, título original o sinopsis; filtros por género, estado, tipo, año; ordenamiento; paginación.
 - **Ficha de anime**: sinopsis, estudio, géneros, episodios, promedio de reseñas, animes similares, tráiler y acciones de favorito/lista.
 - **Cuentas**: registro, inicio de sesión con usuario o correo, cierre de sesión, edición de perfil (nombre, biografía y avatar).
@@ -75,7 +76,7 @@ java -jar target\animeworld-1.0.0.jar
 .\mvnw.cmd test
 ```
 
-La suite usa una base H2 en memoria, reinicia el esquema en cada contexto y configura Jikan contra un puerto inaccesible para que las pruebas de integración sean deterministas. Resultado de la última ejecución completa (`mvnw.cmd clean test`, 20/12/2026):
+La suite usa una base H2 en memoria, reinicia el esquema en cada contexto y configura Jikan contra un puerto inaccesible para que las pruebas de integración sean deterministas. Resultado de la última ejecución completa (`mvnw.cmd clean test`, 21/12/2026):
 
 | Clase de prueba | Pruebas | Tipo |
 |---|---:|---|
@@ -108,7 +109,7 @@ src/main/resources/
 └── static/          index, explorar, anime, mi-lista, favoritos, login, registro, admin, ayuda
     ├── css/styles.css
     ├── js/          comun.js + módulo por página
-    └── img/         logo, avatar, 21 portadas y 21 banners locales
+    └── img/         logo, avatar, 125 portadas y 125 banners locales
 
 src/test/java/pe/edu/iesptecnojuliaca/animeworld/
 ├── AnimeWorldApiIntegrationTest.java

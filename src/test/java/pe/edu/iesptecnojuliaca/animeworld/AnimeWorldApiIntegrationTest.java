@@ -54,11 +54,11 @@ class AnimeWorldApiIntegrationTest {
                 .andExpect(jsonPath("$.mejorValorados", hasSize(greaterThanOrEqualTo(1))))
                 .andExpect(jsonPath("$.temporada", hasSize(greaterThanOrEqualTo(1))))
                 .andExpect(jsonPath("$.recientes", hasSize(greaterThanOrEqualTo(1))))
-                .andExpect(jsonPath("$.generos", hasSize(14)))
-                .andExpect(jsonPath("$.estadisticas.totalAnimes", is(21)))
-                .andExpect(jsonPath("$.estadisticas.totalGeneros", is(14)))
+                .andExpect(jsonPath("$.generos", hasSize(15)))
+                .andExpect(jsonPath("$.estadisticas.totalAnimes", is(125)))
+                .andExpect(jsonPath("$.estadisticas.totalGeneros", is(15)))
                 .andExpect(jsonPath("$.estadisticas.totalUsuarios", is(2)))
-                .andExpect(jsonPath("$.estadisticas.animesEnEmision", is(9)))
+                .andExpect(jsonPath("$.estadisticas.animesEnEmision", is(10)))
                 .andExpect(jsonPath("$.estadisticas.totalResenas", is(4)))
                 .andExpect(jsonPath("$.estadisticas.totalFavoritos", is(3)));
     }
@@ -70,8 +70,8 @@ class AnimeWorldApiIntegrationTest {
                         .param("pagina", "0"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.contenido", hasSize(5)))
-                .andExpect(jsonPath("$.totalElementos", is(21)))
-                .andExpect(jsonPath("$.totalPaginas", is(5)))
+                .andExpect(jsonPath("$.totalElementos", is(125)))
+                .andExpect(jsonPath("$.totalPaginas", is(25)))
                 .andExpect(jsonPath("$.primera", is(true)))
                 .andExpect(jsonPath("$.ultima", is(false)))
                 .andReturn();
@@ -111,14 +111,14 @@ class AnimeWorldApiIntegrationTest {
 
         mockMvc.perform(get("/api/animes").param("estado", "EN_EMISION").param("tamano", "48"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.totalElementos", is(9)))
+                .andExpect(jsonPath("$.totalElementos", is(10)))
                 .andExpect(jsonPath("$.contenido[*].estado", everyItem(is("EN_EMISION"))));
 
         long generoDeportes = PruebasApi.idGeneroPorNombre(mockMvc, "Deportes");
         mockMvc.perform(get("/api/animes").param("genero", String.valueOf(generoDeportes)).param("tamano", "48"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.totalElementos", is(1)))
-                .andExpect(jsonPath("$.contenido[0].titulo", is("Haikyuu!!")));
+                .andExpect(jsonPath("$.totalElementos", is(9)))
+                .andExpect(jsonPath("$.contenido[*].titulo", hasItem("Haikyuu!!")));
 
         mockMvc.perform(get("/api/animes").param("tipo", "PELICULA").param("tamano", "48"))
                 .andExpect(status().isOk())

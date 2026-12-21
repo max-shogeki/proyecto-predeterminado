@@ -193,8 +193,8 @@ Respuesta (`PaginaDto<AnimeResumenDto>`):
   ],
   "pagina": 0,
   "tamano": 12,
-  "totalElementos": 21,
-  "totalPaginas": 2,
+  "totalElementos": 125,
+  "totalPaginas": 11,
   "primera": true,
   "ultima": false
 }
@@ -270,13 +270,13 @@ Notas:
 
 ```json
 {
-  "totalAnimes": 21,
-  "totalGeneros": 14,
+  "totalAnimes": 125,
+  "totalGeneros": 15,
   "totalUsuarios": 2,
   "totalResenas": 4,
   "totalFavoritos": 3,
-  "animesEnEmision": 9,
-  "totalEpisodios": 2245
+  "animesEnEmision": 10,
+  "totalEpisodios": 5136
 }
 ```
 

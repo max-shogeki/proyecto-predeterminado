@@ -65,10 +65,10 @@ class BaseDatosIntegrationTest {
     @Test
     void elEsquemaSeCreaYSembraElCatalogoYLaActividadDemo() {
         assertEquals(2, usuarios.count());
-        assertEquals(14, generos.count());
-        assertEquals(13, estudios.count(), "Debe haber 13 estudios distintos sembrados");
-        assertEquals(21, animes.count());
-        assertTrue(episodios.count() >= 200, "Debe haber episodios sembrados");
+        assertEquals(15, generos.count());
+        assertEquals(53, estudios.count(), "Debe haber 53 estudios distintos sembrados");
+        assertEquals(125, animes.count());
+        assertTrue(episodios.count() >= 1000, "Debe haber episodios sembrados");
         assertEquals(3, favoritos.count());
         assertEquals(6, listas.count());
         assertEquals(4, resenas.count());

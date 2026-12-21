@@ -130,10 +130,10 @@ Restricción única `uk_episodio_numero (anime_id, numero)`: no se repite un nú
 
 | Dato | Cantidad / detalle |
 |---|---|
-| Géneros | 14: Acción, Aventura, Comedia, Drama, Fantasía, Ciencia Ficción, Misterio, Romance, Slice of Life, Sobrenatural, Terror, Psicológico, Deportes, Música |
-| Estudios | 13 (Bones, Wit Studio, Madhouse, MAPPA, ufotable, Studio Ghibli, Toei Animation, Pierrot, White Fox, Sunrise, CoMix Wave Films, Studio Bind, Production I.G) |
-| Animes | 21 títulos con sinopsis, año, temporada, estado, tipo, puntuación, popularidad, estudio y géneros; incluye títulos en emisión de 2026 |
-| Episodios | Hasta 12 episodios por anime (`min(episodios, 12)`), con títulos, fechas y banners |
+| Géneros | 15: Acción, Aventura, Comedia, Drama, Fantasía, Ciencia Ficción, Misterio, Romance, Slice of Life, Sobrenatural, Terror, Psicológico, Deportes, Isekai, Escolar |
+| Estudios | 53 (los 13 originales y 40 nuevos como Studio M2, Tezuka Productions, A-1 Pictures, CloverWorks, J.C.Staff, TMS Entertainment, Kyoto Animation, David Production, Shaft, Trigger y Science SARU, entre otros) |
+| Animes | 125 títulos (120 de la lista del usuario en 15 categorías × 8 y 5 estrenos de temporada 2026) con sinopsis en español, año, temporada, estado, tipo, puntuación, popularidad, estudio, géneros, portada y banner JPG locales |
+| Episodios | Hasta 12 episodios por anime (`min(episodios, 12)`): 1,416 episodios sembrados con títulos, fechas y banners |
 | Usuarios | `admin` (`ADMIN`, contraseña `Admin123!`) y `demo` (`USER`, contraseña `Demo123!`), contraseñas con BCrypt |
 | Favoritos demo | 3: Fullmetal Alchemist: Brotherhood, Frieren y Steins;Gate |
 | Lista demo | 6 entradas: One Piece y Demon Slayer en `VIENDO`, Frieren y Attack on Titan en `COMPLETADO`, Chainsaw Man en `PENDIENTE`, Jujutsu Kaisen en `EN_PAUSA`, algunas con puntuación personal |
@@ -141,8 +141,8 @@ Restricción única `uk_episodio_numero (anime_id, numero)`: no se repite un nú
 
 ### Idempotencia
 
-- Los géneros se buscan por nombre antes de crear; si ya existen se reutilizan.
-- El catálogo (estudios, animes, episodios) solo se siembra si `animes.count() == 0`.
+- Los géneros se buscan por nombre antes de crear; si ya existen se reutilizan. Se añaden Isekai y Escolar y se elimina Música si no tiene animes.
+- El catálogo se sincroniza por título: se insertan solo los animes, estudios y episodios que falten y se añaden a los animes existentes los géneros y las rutas JPG de portada/banner pendientes, sin duplicar títulos.
 - Los usuarios `admin` y `demo` solo se crean si no existen por username.
 - La actividad demo (favoritos, lista y reseñas) solo se crea si las tres tablas están vacías a la vez.
 

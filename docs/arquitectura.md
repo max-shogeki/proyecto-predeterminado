@@ -64,7 +64,7 @@ El frontend está en `src/main/resources/static/`:
 - **CSS**: `css/styles.css` define tokens (`--fondo`, `--primario`, `--cian`, etc.), componentes (cabecera, botones, tarjetas, modales, toasts, formularios, tablas) y estilos responsivos.
 - **JavaScript**: `js/comun.js` expone `window.AnimeWorld` con el cliente `api()`, gestión de CSRF y sesión (`inicializarComun()`, `inicializarSesion()`), renderizado de tarjetas de anime, toasts, modales, confirmaciones y utilidades. Cada página carga además su propio módulo:
   - `inicio.js`, `explorar.js`, `detalle.js`, `auth.js`, `lista.js`, `favoritos.js`, `admin.js`.
-- **Recursos**: `img/logo.svg`, `img/avatar-default.svg`, 21 portadas y 21 banners JPG locales en `img/portadas/` e `img/banners/` (con SVG de respaldo para portadas y banners por defecto). No hay peticiones a CDNs ni fuentes externas en tiempo de ejecución.
+- **Recursos**: `img/logo.svg`, `img/avatar-default.svg`, 125 portadas y 125 banners JPG locales en `img/portadas/` e `img/banners/` (con SVG de respaldo para portadas y banners por defecto). No hay peticiones a CDNs ni fuentes externas en tiempo de ejecución.
 
 Detalles de la interfaz en [interfaz.md](interfaz.md).
 
@@ -93,8 +93,8 @@ En pruebas, `src/test/resources/application.properties` sustituye la base por `j
 
 `DataInitializer` implementa `ApplicationRunner` y se ejecuta en cada arranque:
 
-1. Asegura los **14 géneros** base (los crea si faltan, por nombre sin distinguir mayúsculas).
-2. Solo si `animes.count() == 0`, siembra el **catálogo de 21 animes** con estudios, géneros y episodios (hasta 12 episodios por anime).
+1. Asegura los **15 géneros** base (los crea si faltan por nombre sin distinguir mayúsculas, añade Isekai y Escolar, y elimina Música si quedó sin animes).
+2. Siembra de forma idempotente el **catálogo de 125 animes** (120 títulos organizados en 15 categorías × 8 y 5 estrenos de temporada 2026): inserta solo los títulos que faltan, crea sus estudios y episodios (hasta 12 por anime) y sincroniza en los animes existentes los géneros y las rutas JPG de portada y banner pendientes, sin duplicar datos del usuario.
 3. Asegura los usuarios `admin` y `demo` con contraseñas cifradas con BCrypt.
 4. Solo si no hay favoritos, entradas de lista ni reseñas, crea la actividad demo (3 favoritos, 6 entradas de lista y 4 reseñas entre `demo` y `admin`).
 

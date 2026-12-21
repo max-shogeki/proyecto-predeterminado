@@ -30,7 +30,7 @@ En Linux/macOS:
 ```
 
 - URL: <http://localhost:8080>
-- La primera vez se crea `data/animeworld.mv.db` y se siembra el catálogo. Los arranques siguientes conservan los datos.
+- La primera vez se crea `data/animeworld.mv.db` y se siembra el catálogo. Los arranques siguientes conservan los datos y, si el catálogo creció, `DataInitializer` inserta solo los títulos, géneros e imágenes que falten sin duplicar los existentes.
 - Para detener: `Ctrl + C` en la consola.
 
 ### Desde IntelliJ IDEA

@@ -37,8 +37,10 @@ import java.util.Map;
 
 /**
  * Carga inicial idempotente de AnimeWorld.
- * Solo inserta datos cuando las tablas están vacías, de modo que la base H2
- * persistente conserva los cambios del usuario entre reinicios.
+ * Asegura géneros, usuarios y actividad demo, e inserta solo los animes,
+ * estudios y episodios que falten; además sincroniza en los animes existentes
+ * los géneros y las rutas JPG de portada/banner pendientes, de modo que la base
+ * H2 persistente conserva los cambios del usuario entre reinicios.
  */
 @Component
 public class DataInitializer implements ApplicationRunner {
@@ -85,11 +87,8 @@ public class DataInitializer implements ApplicationRunner {
         Map<String, Genero> mapaGeneros = asegurarGeneros();
         Map<String, Estudio> mapaEstudios = new HashMap<>();
         List<SeedAnime> catalogo = catalogoSemilla();
-        if (animes.count() == 0) {
-            sembrarCatalogo(catalogo, mapaGeneros, mapaEstudios);
-        } else {
-            actualizarImagenesCatalogo(catalogo);
-        }
+        sembrarCatalogo(catalogo, mapaGeneros, mapaEstudios);
+        actualizarCatalogo(catalogo, mapaGeneros);
 
         Usuario admin = usuarios.findByUsernameIgnoreCase("admin")
                 .orElseGet(() -> crearUsuario("Administrador AnimeWorld", "admin",
@@ -118,7 +117,8 @@ public class DataInitializer implements ApplicationRunner {
                 new Genero("Terror", "Tensión, miedo y amenazas inquietantes.", "#64748b", "💀"),
                 new Genero("Psicológico", "Conflictos mentales, dilemas y giros inesperados.", "#14b8a6", "🧠"),
                 new Genero("Deportes", "Superación, trabajo en equipo y competencia.", "#22c55e", "⚽"),
-                new Genero("Música", "Ritmo, pasión y historias alrededor del escenario.", "#38bdf8", "🎵")
+                new Genero("Isekai", "Mundos paralelos, reencarnaciones y segundas oportunidades.", "#a78bfa", "🌌"),
+                new Genero("Escolar", "Vida estudiantil, clubes y amistades que marcan una etapa.", "#60a5fa", "🏫")
         );
         Map<String, Genero> mapa = new HashMap<>();
         for (Genero genero : base) {
@@ -126,6 +126,11 @@ public class DataInitializer implements ApplicationRunner {
                     .orElseGet(() -> generos.save(genero));
             mapa.put(guardado.getNombre(), guardado);
         }
+        generos.findByNombreIgnoreCase("Música").ifPresent(genero -> {
+            if (genero.getAnimes().isEmpty()) {
+                generos.delete(genero);
+            }
+        });
         return mapa;
     }
 
@@ -149,7 +154,7 @@ public class DataInitializer implements ApplicationRunner {
     }
 
     private List<SeedAnime> catalogoSemilla() {
-        return List.of(
+        List<SeedAnime> catalogo = new ArrayList<>(List.of(
                 new SeedAnime("fma-brotherhood", "Fullmetal Alchemist: Brotherhood",
                         "Hagane no Renkinjutsushi: Fullmetal Alchemist",
                         "Dos hermanos alquimistas buscan la Piedra Filosofal para recuperar sus cuerpos y descubren una conspiración que amenaza a todo el país.",
@@ -235,7 +240,7 @@ public class DataInitializer implements ApplicationRunner {
                         "Un hombre reencarna en un mundo de magia y decide vivir esta segunda oportunidad sin arrepentimientos, formándose como mago desde niño.",
                         2021, Temporada.INVIERNO, EstadoAnime.FINALIZADO, TipoAnime.TV,
                         23, 24, 8.3, 700_000, "Studio Bind", "Japón", 2018,
-                        "Fantasía", "Aventura", "Drama"),
+                        "Isekai", "Fantasía", "Aventura", "Drama"),
                 new SeedAnime("haikyuu", "Haikyuu!!", "Haikyuu!!",
                         "Shoyo Hinata, un estudiante de baja estatura, se une al equipo de voleibol de su preparatoria para demostrar que puede volar.",
                         2014, Temporada.PRIMAVERA, EstadoAnime.FINALIZADO, TipoAnime.TV,
@@ -256,11 +261,16 @@ public class DataInitializer implements ApplicationRunner {
                         2026, Temporada.OTONO, EstadoAnime.EN_EMISION, TipoAnime.TV,
                         12, 24, 8.5, 650_000, "Wit Studio", "Japón", 2012,
                         "Comedia", "Acción", "Slice of Life")
-        );
+        ));
+        catalogo.addAll(CatalogoAmpliado.lista());
+        return catalogo;
     }
 
     private void sembrarCatalogo(List<SeedAnime> catalogo, Map<String, Genero> mapaGeneros, Map<String, Estudio> mapaEstudios) {
         for (SeedAnime datos : catalogo) {
+            if (animes.findByTituloIgnoreCase(datos.titulo()).isPresent()) {
+                continue;
+            }
             Anime anime = new Anime();
             anime.setTitulo(datos.titulo());
             anime.setTituloOriginal(datos.tituloOriginal());
@@ -305,7 +315,7 @@ public class DataInitializer implements ApplicationRunner {
         }
     }
 
-    private void actualizarImagenesCatalogo(List<SeedAnime> catalogo) {
+    private void actualizarCatalogo(List<SeedAnime> catalogo, Map<String, Genero> mapaGeneros) {
         for (SeedAnime datos : catalogo) {
             animes.findByTituloIgnoreCase(datos.titulo()).ifPresent(anime -> {
                 String portada = "/img/portadas/" + datos.slug() + ".jpg";
@@ -323,6 +333,15 @@ public class DataInitializer implements ApplicationRunner {
                         || anime.getBannerUrl().equals(bannerAnterior)) {
                     anime.setBannerUrl(banner);
                     cambios = true;
+                }
+                if (anime.getGeneros() == null) {
+                    anime.setGeneros(new HashSet<>());
+                }
+                for (String nombreGenero : datos.generos()) {
+                    Genero genero = mapaGeneros.get(nombreGenero);
+                    if (genero != null && anime.getGeneros().add(genero)) {
+                        cambios = true;
+                    }
                 }
                 if (cambios) {
                     animes.save(anime);
@@ -413,25 +432,5 @@ public class DataInitializer implements ApplicationRunner {
             case VERANO -> 7;
             case OTONO -> 10;
         };
-    }
-
-    private record SeedAnime(
-            String slug,
-            String titulo,
-            String tituloOriginal,
-            String sinopsis,
-            int anio,
-            Temporada temporada,
-            EstadoAnime estado,
-            TipoAnime tipo,
-            int episodios,
-            int duracion,
-            double puntuacion,
-            long popularidad,
-            String estudio,
-            String paisEstudio,
-            int fundacionEstudio,
-            String... generos
-    ) {
     }
 }

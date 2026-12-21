@@ -61,7 +61,7 @@ Requisitos para Selenium: Google Chrome instalado. En el entorno de desarrollo s
 
 ## Resultado real de la última ejecución
 
-Comando ejecutado el **20/12/2026**:
+Comando ejecutado el **21/12/2026**:
 
 ```powershell
 .\mvnw.cmd clean test
@@ -121,7 +121,7 @@ Reportes generados:
 
 | Prueba | Qué valida |
 |---|---|
-| `elEsquemaSeCreaYSembraElCatalogoYLaActividadDemo` | Tablas creadas y semilla completa: 14 géneros, 21 animes, 13 estudios, 2 usuarios, 4 reseñas, 3 favoritos y 6 entradas de lista |
+| `elEsquemaSeCreaYSembraElCatalogoYLaActividadDemo` | Tablas creadas y semilla completa: 15 géneros, 125 animes, 53 estudios, 1,416 episodios, 2 usuarios, 4 reseñas, 3 favoritos y 6 entradas de lista |
 | `lasContrasenasSeAlmacenanCifradasConBcrypt` | Los hashes empiezan por `$2` (BCrypt), no son texto plano y `matches` verifica las contraseñas demo |
 | `lasRelacionesEntreEntidadesSeRecuperanCorrectamente` | Relaciones anime-estudio, anime-géneros, anime-episodios, reseña-usuario/anime, favoritos y lista |
 | `elInicializadorEsIdempotenteYNoDuplicaDatos` | Ejecutar `DataInitializer` dos veces no duplica filas ni restablece datos |
@@ -163,18 +163,15 @@ Ejecutan Chrome headless contra un servidor real en puerto aleatorio. Esperan ex
 | `portadaMuestraHeroeTendenciasYExplorarFiltraPorBusqueda` | Portada muestra hero, tendencias y estadísticas; en Explorar se busca "Frieren" y se muestra el resultado con su enlace a la ficha |
 | `registroFavoritoYMiListaFuncionanDeExtremoAExtremo` | Registro de un usuario nuevo desde la UI, búsqueda de "Chainsaw Man", apertura de la ficha, marcado de favorito, aparición en `/favoritos.html`, lista vacía en Mi lista, alta de seguimiento (`VIENDO`, progreso 3, nota 9) y edición posterior a `COMPLETADO` desde la propia lista |
 | `demoIniciaSesionConsultaSuListaResenaYEditaSuPerfil` | Login con `demo` (botón de credenciales demo), lista con 6 entradas y pestañas por estado (filtro `COMPLETADO` deja 2), edición de perfil desde el modal, y ficha de Frieren con su reseña propia, seguimiento `COMPLETADO`, similares y al menos 12 episodios |
-| `administradorAccedeAlPanelGestionaTabsYPruebaElRespaldoLocalDeJikan` | Login como `admin`, enlace `Admin` visible, panel con 6 indicadores y 21 animes en la tabla, pestaña de géneros con 14 filas, apertura y cierre del modal de nuevo anime, y pestaña Jikan con búsqueda "Frieren" que muestra el respaldo local |
+| `administradorAccedeAlPanelGestionaTabsYPruebaElRespaldoLocalDeJikan` | Login como `admin`, enlace `Admin` visible, panel con 6 indicadores y 125 animes en la tabla, pestaña de géneros con 15 filas, apertura y cierre del modal de nuevo anime, y pestaña Jikan con búsqueda "Frieren" que muestra el respaldo local |
 
 ## Verificación manual de extremo a extremo con el JAR
 
-Además de la suite automatizada, la aplicación empaquetada (`.\mvnw.cmd -q -DskipTests package`) se arrancó con la base persistente real (`data/animeworld.mv.db`) en el puerto 8091 y se comprobó con un script de humo:
+Además de la suite automatizada, la aplicación empaquetada (`.\mvnw.cmd -q -DskipTests package`) se arrancó con la base persistente real (`data/animeworld.mv.db`) en el puerto 8093 y se comprobó con un script de humo:
 
-- Arranque correcto y estadísticas iniciales: 21 animes, 14 géneros, 2 usuarios, 4 reseñas, 3 favoritos, 9 animes en emisión.
-- Login real como `admin` (`rol=ADMIN`); acceso sin sesión a `/api/admin/usuarios` → `401`.
-- CRUD de género (crear y editar), CRUD de anime (crear, editar, buscar, eliminar) y borrado del género temporal → correctos.
-- Login como `demo`; alternar favorito (`true/1` → `false/0`), guardar/listar/eliminar una entrada de lista, crear una reseña, ver el detalle actualizado y eliminarla, y actualizar el perfil → correctos.
-- `/api/jikan/buscar?q=naruto&limite=3` sin salida a Internet → `disponible=false`, `fuente=local`, resultado local `Naruto Shippuden` tras el timeout.
-- Páginas públicas (`/`, `index`, `explorar`, `anime`, `login`, `registro`, `ayuda`) y recursos (`css`, `js`, `img`) → `200`; `/mi-lista.html`, `/favoritos.html` y `/admin.html` sin sesión → `302` a `/login.html`.
+- Arranque correcto y estadísticas: 125 animes, 15 géneros, 2 usuarios, 4 reseñas, 3 favoritos y 10 animes en emisión.
+- Catálogo e imágenes: la API devolvió los 125 animes, los 125 con portada y banner JPG locales (0 rutas inválidas y 0 archivos faltantes); Deportes devolvió 9 títulos y la ficha de Pluto mostró sus 5 géneros, 8 episodios y sus JPG accesibles por HTTP.
+- Verificación funcional previa sobre el JAR: login real como `admin` (`rol=ADMIN`) y `401` sin sesión en `/api/admin/usuarios`; CRUD de género y de anime; alternar favorito, guardar/listar/eliminar una entrada de lista, crear/eliminar una reseña y actualizar el perfil con `demo`; `/api/jikan/buscar?q=naruto&limite=3` sin Internet respondió `disponible=false` y `fuente=local` con `Naruto Shippuden`; páginas públicas y recursos `200`, y `/mi-lista.html`, `/favoritos.html` y `/admin.html` sin sesión `302` a `/login.html`.
 
 ## Notas sobre el mantenimiento de las pruebas
 
