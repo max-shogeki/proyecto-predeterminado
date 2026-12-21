@@ -33,6 +33,13 @@ En Linux/macOS:
 - La primera vez se crea `data/animeworld.mv.db` y se siembra el catálogo. Los arranques siguientes conservan los datos.
 - Para detener: `Ctrl + C` en la consola.
 
+### Desde IntelliJ IDEA
+
+1. Abrir la carpeta raíz del proyecto (o el archivo `pom.xml`) con **File → Open**.
+2. Esperar a que IntelliJ importe el proyecto Maven y descargue las dependencias. El módulo debe llamarse `animeworld`.
+3. En la configuración de ejecución elegir **AnimeWorldApplication** (clase principal `pe.edu.iesptecnojuliaca.animeworld.AnimeWorldApplication`) y pulsar **Run**.
+4. Si el proyecto ya estaba abierto con una configuración antigua y muestra un error de clase principal no encontrada, cerrar IntelliJ, eliminar la carpeta local `.idea` (no se versiona) y volver a abrir la carpeta raíz para que Maven se reimporte desde cero.
+
 ### Cambiar el puerto
 
 ```powershell
@@ -164,6 +171,7 @@ La referencia completa con cuerpos, reglas y códigos está en [api.md](api.md).
 | `403` en una operación de escritura | Falta la cabecera `X-XSRF-TOKEN` o la cookie `XSRF-TOKEN` | Obtener el token con `GET /api/auth/csrf` y enviarlo en la cabecera `X-XSRF-TOKEN` |
 | `401` en `/api/lista` o `/api/favoritos` | No hay sesión iniciada | Hacer login con `POST /api/auth/login` manteniendo la cookie `JSESSIONID` |
 | El enlace `Admin` no aparece en la cabecera | El usuario tiene rol `USER` o no hay sesión | Iniciar sesión con `admin` (el enlace solo se muestra a `ADMIN`) |
+| IntelliJ muestra `Could not find or load main class` de una clase antigua | Configuración local de ejecución obsoleta | Cerrar IntelliJ, eliminar la carpeta local `.idea`, reabrir la raíz del proyecto y ejecutar `AnimeWorldApplication` |
 | `mvnw` no se ejecuta en Linux/macOS | Falta permiso de ejecución | `chmod +x mvnw` |
 
 ## 11. Limpieza antes de entregar

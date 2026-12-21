@@ -2,7 +2,7 @@
 
 ## Estrategia
 
-La suite automatizada de AnimeWorld reemplaza por completo a las pruebas del proyecto anterior (Biblio/TestNG). Está organizada en cuatro niveles:
+La suite automatizada de AnimeWorld está organizada en cuatro niveles:
 
 | Nivel | Herramientas | Clases | Pruebas |
 |---|---|---|---:|
@@ -13,7 +13,7 @@ La suite automatizada de AnimeWorld reemplaza por completo a las pruebas del pro
 | Interfaz (funcional E2E) | Selenium WebDriver + Chrome headless | `AnimeWorldUiSeleniumTest` | 4 |
 | **Total** | | **6 clases** | **45** |
 
-Todas las pruebas usan JUnit 5 (Jupiter); no queda ninguna dependencia ni archivo de TestNG en `src/`. El soporte común está en `src/test/java/pe/edu/iesptecnojuliaca/animeworld/support/PruebasApi.java`: inicia sesión como `demo` o `admin` mediante peticiones reales y genera el token CSRF con `csrfCookie()`.
+Todas las pruebas usan JUnit 5 (Jupiter). El soporte común está en `src/test/java/pe/edu/iesptecnojuliaca/animeworld/support/PruebasApi.java`: inicia sesión como `demo` o `admin` mediante peticiones reales y genera el token CSRF con `csrfCookie()`.
 
 ## Entorno de pruebas
 
