@@ -35,10 +35,15 @@ public class AnimeController {
             @RequestParam(required = false) String estado,
             @RequestParam(required = false) String tipo,
             @RequestParam(required = false) Integer anio,
+            @RequestParam(required = false) String temporada,
+            @RequestParam(required = false) Long estudio,
+            @RequestParam(required = false) Double puntuacionMin,
+            @RequestParam(required = false) Long popularidadMin,
             @RequestParam(required = false, defaultValue = "popularidad") String orden,
             @RequestParam(required = false, defaultValue = "0") int pagina,
             @RequestParam(required = false, defaultValue = "12") int tamano) {
-        return animeService.buscar(q, genero, estado, tipo, anio, orden, pagina, tamano, usuarioActual());
+        return animeService.buscar(q, genero, estado, tipo, anio, temporada, estudio,
+                puntuacionMin, popularidadMin, orden, pagina, tamano, usuarioActual());
     }
 
     @GetMapping("/inicio")

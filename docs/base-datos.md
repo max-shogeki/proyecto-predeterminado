@@ -80,6 +80,7 @@ spring.sql.init.mode=never
 | `estudio_id` | BIGINT, FK a `estudios` | Puede ser nulo |
 | `trailer_url` | VARCHAR(500) | |
 | `mal_id` | BIGINT, único (`uk_anime_mal_id`) | Identificador de MyAnimeList |
+| `ficha_json` | CLOB (`@Lob`) | Ficha ampliada en JSON: títulos alternativos, fechas, demografía, clasificación, autores, etiquetas, personajes, temporadas, galería, curiosidades, premios y relaciones |
 | `fecha_creacion` | TIMESTAMP, NOT NULL | Usado para "recientes" |
 
 ### `generos`
@@ -130,10 +131,11 @@ Restricción única `uk_episodio_numero (anime_id, numero)`: no se repite un nú
 
 | Dato | Cantidad / detalle |
 |---|---|
-| Géneros | 15: Acción, Aventura, Comedia, Drama, Fantasía, Ciencia Ficción, Misterio, Romance, Slice of Life, Sobrenatural, Terror, Psicológico, Deportes, Isekai, Escolar |
+| Géneros | 18: Acción, Aventura, Comedia, Drama, Fantasía, Ciencia Ficción, Misterio, Romance, Slice of Life, Sobrenatural, Terror, Psicológico, Deportes, Isekai, Escolar, Histórico, Musical y Mecha |
 | Estudios | 53 (los 13 originales y 40 nuevos como Studio M2, Tezuka Productions, A-1 Pictures, CloverWorks, J.C.Staff, TMS Entertainment, Kyoto Animation, David Production, Shaft, Trigger y Science SARU, entre otros) |
 | Animes | 125 títulos (120 de la lista del usuario en 15 categorías × 8 y 5 estrenos de temporada 2026) con sinopsis en español, año, temporada, estado, tipo, puntuación, popularidad, estudio, géneros, portada y banner JPG locales |
-| Episodios | Hasta 12 episodios por anime (`min(episodios, 12)`): 1,416 episodios sembrados con títulos, fechas y banners |
+| Ficha ampliada | Recurso local `src/main/resources/datos/fichas.json` (2.78 MB) con los 125 animes: 1,000 personajes, 1,284 elementos de galería, 615 relaciones, 175 premios, curiosidades, etiquetas, temporadas y datos técnicos reales de AniList, MyAnimeList y Kitsu |
+| Episodios | 3,110 episodios reales sincronizados desde Kitsu y AniList (hasta 100 por anime, con título, sinopsis, fecha, duración y miniatura local en los primeros 8) |
 | Usuarios | `admin` (`ADMIN`, contraseña `Admin123!`) y `demo` (`USER`, contraseña `Demo123!`), contraseñas con BCrypt |
 | Favoritos demo | 3: Fullmetal Alchemist: Brotherhood, Frieren y Steins;Gate |
 | Lista demo | 6 entradas: One Piece y Demon Slayer en `VIENDO`, Frieren y Attack on Titan en `COMPLETADO`, Chainsaw Man en `PENDIENTE`, Jujutsu Kaisen en `EN_PAUSA`, algunas con puntuación personal |
@@ -141,8 +143,9 @@ Restricción única `uk_episodio_numero (anime_id, numero)`: no se repite un nú
 
 ### Idempotencia
 
-- Los géneros se buscan por nombre antes de crear; si ya existen se reutilizan. Se añaden Isekai y Escolar y se elimina Música si no tiene animes.
-- El catálogo se sincroniza por título: se insertan solo los animes, estudios y episodios que falten y se añaden a los animes existentes los géneros y las rutas JPG de portada/banner pendientes, sin duplicar títulos.
+- Los géneros se buscan por nombre antes de crear; si ya existen se reutilizan. Se añaden Histórico, Musical y Mecha (junto con Isekai y Escolar de versiones previas) y se elimina Música si no tiene animes.
+- El catálogo se sincroniza por título: se insertan solo los animes, estudios y episodios que falten y se añaden a los animes existentes los géneros, las rutas JPG de portada/banner y la ficha ampliada pendientes, sin duplicar títulos. Los géneros nuevos se asignan a los animes existentes según `generosNuevos` del dataset.
+- Los episodios se sincronizan por número dentro de cada anime (upsert de título, sinopsis, duración, fecha e imagen; se eliminan los sobrantes) para reflejar los episodios reales sin duplicados.
 - Los usuarios `admin` y `demo` solo se crean si no existen por username.
 - La actividad demo (favoritos, lista y reseñas) solo se crea si las tres tablas están vacías a la vez.
 

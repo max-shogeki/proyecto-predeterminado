@@ -65,7 +65,7 @@ class BaseDatosIntegrationTest {
     @Test
     void elEsquemaSeCreaYSembraElCatalogoYLaActividadDemo() {
         assertEquals(2, usuarios.count());
-        assertEquals(15, generos.count());
+        assertEquals(18, generos.count());
         assertEquals(53, estudios.count(), "Debe haber 53 estudios distintos sembrados");
         assertEquals(125, animes.count());
         assertTrue(episodios.count() >= 1000, "Debe haber episodios sembrados");
@@ -102,7 +102,7 @@ class BaseDatosIntegrationTest {
         Anime frieren = animes.findByTituloIgnoreCase("Frieren: Beyond Journey's End").orElseThrow();
         assertEquals("Madhouse", frieren.getEstudio().getNombre());
         assertEquals(4, frieren.getGeneros().size());
-        assertEquals(12, episodios.findByAnimeIdOrderByNumeroAsc(frieren.getId()).size());
+        assertEquals(28, episodios.findByAnimeIdOrderByNumeroAsc(frieren.getId()).size());
         assertEquals("OTONO", frieren.getTemporada().name());
 
         Usuario demo = usuarios.findByUsernameIgnoreCase("demo").orElseThrow();

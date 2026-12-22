@@ -130,7 +130,7 @@ Validaciones: `nombre` 2–80; `username` 3–40 con patrón `[a-zA-Z0-9_.-]+`; 
 | `GET` | `/api/animes/inicio` | Datos de la portada en una sola llamada |
 | `GET` | `/api/animes/temporada` | Animes de la temporada actual (o en emisión si no hay) |
 | `GET` | `/api/animes/estadisticas` | Contadores globales del catálogo |
-| `GET` | `/api/animes/filtros` | Valores disponibles para filtros (`anios`, `estados`, `tipos`) |
+| `GET` | `/api/animes/filtros` | Valores disponibles para filtros (`anios`, `estados`, `tipos`, `temporadas`, `estudios`, `puntuacionMaxima`, `popularidadMaxima`) |
 | `GET` | `/api/generos` | Géneros con su total de animes |
 
 Todas son públicas. Si la petición incluye la cookie de sesión, los campos `favorito`, `estadoLista` y `progreso` se completan para el usuario autenticado.
@@ -146,6 +146,10 @@ Parámetros de consulta (todos opcionales):
 | `estado` | enum | — | `EN_EMISION` o `FINALIZADO` |
 | `tipo` | enum | — | `TV`, `PELICULA`, `OVA`, `ONA` |
 | `anio` | entero | — | Año exacto de estreno |
+| `temporada` | enum | — | `INVIERNO`, `PRIMAVERA`, `VERANO` u `OTONO` |
+| `estudio` | id numérico | — | Filtra por id de estudio (ver `/api/animes/filtros`) |
+| `puntuacionMin` | decimal | — | Puntuación mínima (por ejemplo `9` o `8.5`) |
+| `popularidadMin` | entero | — | Popularidad mínima (por ejemplo `900000`) |
 | `orden` | texto | `popularidad` | Ver tabla de órdenes |
 | `pagina` | entero | `0` | Base 0; los valores negativos se normalizan a 0 |
 | `tamano` | entero | `12` | Se limita al rango 1–48 |
@@ -162,7 +166,7 @@ Parámetros de consulta (todos opcionales):
 | `recientes` | `reciente` | `fechaCreacion` descendente |
 | `relevancia` | vacío | Igual que `popularidad` |
 
-Un `estado`, `tipo` u `orden` no reconocido devuelve `409` con `{"mensaje":"..."}`.
+Un `estado`, `tipo`, `temporada` u `orden` no reconocido devuelve `409` con `{"mensaje":"..."}`. Todos los filtros son combinables entre sí y con la búsqueda `q`.
 
 Respuesta (`PaginaDto<AnimeResumenDto>`):
 
@@ -251,7 +255,50 @@ Devuelve `AnimeDetalleDto`:
       "propia": true
     }
   ],
-  "similares": [ /* AnimeResumenDto */ ]
+  "similares": [ /* AnimeResumenDto */ ],
+  "tituloJapones": "Hagane no Renkinjutsushi: Fullmetal Alchemist",
+  "tituloIngles": "Fullmetal Alchemist: Brotherhood",
+  "sinonimos": ["..."],
+  "fechaEstreno": "2009-04-05",
+  "fechaFin": "2010-07-04",
+  "demografia": "Shounen",
+  "clasificacion": "R - 17+ (violence & profanity)",
+  "fuente": "Manga",
+  "duracionTexto": "24 min. per ep.",
+  "emision": "Sundays at 17:00 (JST)",
+  "productoras": ["Aniplex", "Bones"],
+  "licenciantes": ["Aniplex of America"],
+  "autores": ["Hiromu Arakawa (Original Story)"],
+  "openings": [],
+  "endings": [],
+  "fondo": "...",
+  "rankingMal": 3,
+  "miembrosMal": 3600000,
+  "favoritosMal": 200000,
+  "puntuacionMal": 9.1,
+  "etiquetas": ["Military", "Alchemy", "Philosophy"],
+  "personajes": [
+    { "id": 11, "nombre": "Edward Elric", "nombreJapones": "エドワード・エルリック", "imagenUrl": "/img/personajes/fma-brotherhood/11.jpg", "descripcion": "...", "personalidad": null, "papel": "Principal", "actorVoz": "Romi Park", "favoritos": 50000 }
+  ],
+  "temporadas": [
+    { "numero": 1, "titulo": "Fullmetal Alchemist: Brotherhood", "tituloJapones": "...", "anio": 2009, "formato": "TV", "episodios": 64, "estado": "Finalizado", "relacion": "Principal", "sinopsis": "...", "imagenUrl": "/img/portadas/fma-brotherhood.jpg", "animeId": 1, "malId": 5114 }
+  ],
+  "galeria": [
+    { "id": "mal-1", "url": "/img/galeria/fma-brotherhood/mal-1.jpg", "titulo": "Ilustración oficial #1", "descripcion": "..." }
+  ],
+  "curiosidades": ["..."],
+  "premios": [
+    { "nombre": "Top #1 (TV) de todos los tiempos", "descripcion": "...", "fuente": "AniList", "posicion": 1, "anio": null }
+  ],
+  "relaciones": [ /* RelacionDto */ ],
+  "adaptaciones": [ /* RelacionDto */ ],
+  "manga": [ /* RelacionDto */ ],
+  "franquicia": [ /* RelacionDto */ ],
+  "peliculas": [ /* RelacionDto */ ],
+  "ovas": [ /* RelacionDto */ ],
+  "especiales": [ /* RelacionDto */ ],
+  "secuelas": [ /* RelacionDto */ ],
+  "recomendaciones": [ /* AnimeResumenDto */ ]
 }
 ```
 
@@ -259,19 +306,21 @@ Notas:
 
 - `totalFavoritos` es el número de usuarios que tienen ese anime como favorito (conteo global del anime, no del usuario).
 - `promedioResenas` es el promedio redondeado a un decimal; es `null` si no hay reseñas.
-- `similares` devuelve hasta 6 animes que comparten el género de menor id del anime.
-- `listaEpisodios` se ordena por número ascendente.
+- `similares` devuelve hasta 6 animes que comparten el género de menor id del anime; `recomendaciones` combina las recomendaciones reales de AniList/MyAnimeList y los animes similares del catálogo.
+- `listaEpisodios` se ordena por número ascendente e incluye los episodios reales sincronizados desde Kitsu/AniList (hasta 100 por anime).
+- La ficha ampliada se almacena como JSON local en `fichas_json` y se sirve sin consultar servicios externos en tiempo de ejecución. Las imágenes de `galeria`, `personajes` y episodios son rutas locales bajo `/img/`.
+- `personalidad` queda en `null` cuando la fuente no ofrece ese dato: no se inventa información.
 
 ### `GET /api/animes/inicio`
 
-`InicioDto`: `{destacado, populares, mejorValorados, temporada, recientes, generos, estadisticas}`. `destacado` es el anime más popular; `temporada` usa la estación y el año actuales y, si no hay coincidencias, los animes `EN_EMISION`.
+`InicioDto`: `{destacado, populares, mejorValorados, temporada, recientes, generos, estadisticas, hero, tendencias, proximosEstrenos, recomendados, popularesHistoricos, generosDestacados}`. `destacado` es el anime más popular; `hero` alimenta el carrusel principal; `temporada` usa la estación y el año actuales y, si no hay coincidencias, los animes `EN_EMISION`; `generosDestacados` incluye los 18 géneros con sus animes más representativos.
 
 ### `GET /api/animes/estadisticas`
 
 ```json
 {
   "totalAnimes": 125,
-  "totalGeneros": 15,
+  "totalGeneros": 18,
   "totalUsuarios": 2,
   "totalResenas": 4,
   "totalFavoritos": 3,
@@ -346,6 +395,7 @@ Respuesta (`EntradaListaDto`):
 
 | Método | Ruta | Acceso | Descripción |
 |---|---|---|---|
+| `GET` | `/api/resenas/recientes` | Público | Últimas reseñas de toda la comunidad (`ResenaAdminDto` con `animeTitulo`, `usuarioNombre`, `puntuacion`, `comentario`, `fecha`) |
 | `GET` | `/api/resenas/anime/{animeId}` | Público | Reseñas del anime, más recientes primero; `propia` indica si es del usuario de la sesión |
 | `POST` | `/api/resenas/anime/{animeId}` | Sesión + CSRF | Crea o actualiza la reseña del usuario actual para ese anime (una por usuario y anime) |
 | `DELETE` | `/api/resenas/anime/{animeId}` | Sesión + CSRF | Elimina la reseña propia; `404` si no existe |
@@ -478,10 +528,10 @@ Respuesta (`JikanRespuestaDto`):
 
 | Patrón | Invitado | `USER` | `ADMIN` |
 |---|---|---|---|
-| `/`, páginas públicas (`index`, `explorar`, `anime`, `ayuda`, `login`, `registro`), `/css/**`, `/js/**`, `/img/**` | Sí | Sí | Sí |
-| `/mi-lista.html`, `/favoritos.html` | Redirige a `/login.html` | Sí | Sí |
+| `/`, páginas públicas (`index`, `explorar`, `anime`, `comunidad`, `ayuda`, `login`, `registro`), `/css/**`, `/js/**`, `/img/**` | Sí | Sí | Sí |
+| `/mi-lista.html`, `/favoritos.html`, `/perfil.html` | Redirige a `/login.html` | Sí | Sí |
 | `/admin.html` | Redirige a `/login.html` | Redirige a `/index.html` | Sí |
-| `GET /api/auth/me`, `/api/auth/csrf`, `/api/animes/**`, `/api/generos/**`, `/api/resenas/anime/**` (solo GET), `/api/jikan/**` | Sí | Sí | Sí |
+| `GET /api/auth/me`, `/api/auth/csrf`, `/api/animes/**`, `/api/generos/**`, `/api/resenas/anime/**`, `/api/resenas/recientes` (solo GET), `/api/jikan/**` | Sí | Sí | Sí |
 | `POST /api/auth/registro`, `/api/auth/login` | Sí | Sí | Sí |
 | `PUT /api/auth/perfil`, `/api/auth/logout`, `/api/lista/**`, `/api/favoritos/**`, `POST/DELETE /api/resenas/anime/**` | `401` JSON | Sí | Sí |
 | `/api/admin/**` | `401` JSON | `403` JSON | Sí |

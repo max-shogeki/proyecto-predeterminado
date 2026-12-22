@@ -60,11 +60,11 @@ Ejemplo: `PUT /api/lista/12` con sesión iniciada.
 
 El frontend está en `src/main/resources/static/`:
 
-- **Páginas**: `index.html` (portada), `explorar.html`, `anime.html` (detalle por `?id=`), `mi-lista.html`, `favoritos.html`, `login.html`, `registro.html`, `admin.html` y `ayuda.html`.
-- **CSS**: `css/styles.css` define tokens (`--fondo`, `--primario`, `--cian`, etc.), componentes (cabecera, botones, tarjetas, modales, toasts, formularios, tablas) y estilos responsivos.
-- **JavaScript**: `js/comun.js` expone `window.AnimeWorld` con el cliente `api()`, gestión de CSRF y sesión (`inicializarComun()`, `inicializarSesion()`), renderizado de tarjetas de anime, toasts, modales, confirmaciones y utilidades. Cada página carga además su propio módulo:
-  - `inicio.js`, `explorar.js`, `detalle.js`, `auth.js`, `lista.js`, `favoritos.js`, `admin.js`.
-- **Recursos**: `img/logo.svg`, `img/avatar-default.svg`, 125 portadas y 125 banners JPG locales en `img/portadas/` e `img/banners/` (con SVG de respaldo para portadas y banners por defecto). No hay peticiones a CDNs ni fuentes externas en tiempo de ejecución.
+- **Páginas**: `index.html` (portada), `explorar.html`, `anime.html` (detalle por `?id=`), `comunidad.html`, `perfil.html`, `mi-lista.html`, `favoritos.html`, `login.html`, `registro.html`, `admin.html` y `ayuda.html`.
+- **CSS**: `css/styles.css` define tokens (`--fondo`, `--primario`, `--cian`, etc.), componentes (cabecera, botones, tarjetas, modales, toasts, formularios, tablas), animaciones (carrusel hero, partículas, scroll reveal, brillo, glassmorphism, lightbox) y estilos responsivos.
+- **JavaScript**: `js/comun.js` expone `window.AnimeWorld` con el cliente `api()`, gestión de CSRF y sesión (`inicializarComun()`, `inicializarSesion()`), renderizado de tarjetas de anime, toasts, modales, confirmaciones, utilidades, `revelarAlScroll()` e `iniciarParticulas()`. Cada página carga además su propio módulo:
+  - `inicio.js`, `explorar.js`, `detalle.js`, `perfil.js`, `comunidad.js`, `auth.js`, `lista.js`, `favoritos.js`, `admin.js`.
+- **Recursos**: `img/logo.svg`, `img/avatar-default.svg`, 125 portadas y 125 banners JPG locales en `img/portadas/` e `img/banners/` (con SVG de respaldo), 1,000 retratos en `img/personajes/`, 657 ilustraciones en `img/galeria/` y 753 miniaturas en `img/episodios/`. La ficha ampliada y los episodios reales se cargan desde `datos/fichas.json`. No hay peticiones a CDNs ni fuentes externas en tiempo de ejecución.
 
 Detalles de la interfaz en [interfaz.md](interfaz.md).
 
@@ -93,9 +93,10 @@ En pruebas, `src/test/resources/application.properties` sustituye la base por `j
 
 `DataInitializer` implementa `ApplicationRunner` y se ejecuta en cada arranque:
 
-1. Asegura los **15 géneros** base (los crea si faltan por nombre sin distinguir mayúsculas, añade Isekai y Escolar, y elimina Música si quedó sin animes).
-2. Siembra de forma idempotente el **catálogo de 125 animes** (120 títulos organizados en 15 categorías × 8 y 5 estrenos de temporada 2026): inserta solo los títulos que faltan, crea sus estudios y episodios (hasta 12 por anime) y sincroniza en los animes existentes los géneros y las rutas JPG de portada y banner pendientes, sin duplicar datos del usuario.
-3. Asegura los usuarios `admin` y `demo` con contraseñas cifradas con BCrypt.
-4. Solo si no hay favoritos, entradas de lista ni reseñas, crea la actividad demo (3 favoritos, 6 entradas de lista y 4 reseñas entre `demo` y `admin`).
+1. Asegura los **18 géneros** base (los crea si faltan por nombre sin distinguir mayúsculas; incluye Histórico, Musical y Mecha además de Isekai y Escolar, y elimina Música si quedó sin animes).
+2. Siembra de forma idempotente el **catálogo de 125 animes**: inserta solo los títulos que faltan, crea sus estudios y sincroniza en los animes existentes los géneros, las rutas JPG de portada y banner y la ficha ampliada pendientes, sin duplicar datos del usuario.
+3. Carga `datos/fichas.json` (recurso local generado con datos reales de AniList, MyAnimeList y Kitsu): aplica la ficha ampliada a cada anime y sincroniza sus episodios reales por número (upsert de título, sinopsis, fecha, duración e imagen; elimina sobrantes).
+4. Asegura los usuarios `admin` y `demo` con contraseñas cifradas con BCrypt.
+5. Solo si no hay favoritos, entradas de lista ni reseñas, crea la actividad demo (3 favoritos, 6 entradas de lista y 4 reseñas entre `demo` y `admin`).
 
 Por eso los cambios hechos desde la aplicación sobreviven a los reinicios y un reinicio no duplica datos ni restablece contraseñas. Más detalle en [base-datos.md](base-datos.md).

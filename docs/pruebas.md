@@ -7,11 +7,11 @@ La suite automatizada de AnimeWorld está organizada en cuatro niveles:
 | Nivel | Herramientas | Clases | Pruebas |
 |---|---|---|---:|
 | Unidad | JUnit 5, servidor HTTP falso (`com.sun.net.httpserver`) | `JikanServiceTest`, `ListaServiceTest` | 13 |
-| Integración de API | Spring Boot Test + MockMvc + Spring Security Test | `AnimeWorldApiIntegrationTest` | 13 |
+| Integración de API | Spring Boot Test + MockMvc + Spring Security Test | `AnimeWorldApiIntegrationTest` | 17 |
 | Seguridad | Spring Boot Test + MockMvc | `SeguridadIntegrationTest` | 7 |
 | Base de datos | Spring Boot Test + repositorios JPA + H2 en memoria | `BaseDatosIntegrationTest` | 8 |
 | Interfaz (funcional E2E) | Selenium WebDriver + Chrome headless | `AnimeWorldUiSeleniumTest` | 4 |
-| **Total** | | **6 clases** | **45** |
+| **Total** | | **6 clases** | **49** |
 
 Todas las pruebas usan JUnit 5 (Jupiter). El soporte común está en `src/test/java/pe/edu/iesptecnojuliaca/animeworld/support/PruebasApi.java`: inicia sesión como `demo` o `admin` mediante peticiones reales y genera el token CSRF con `csrfCookie()`.
 
@@ -70,13 +70,13 @@ Comando ejecutado el **21/12/2026**:
 Salida real de Surefire:
 
 ```text
-[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0 -- in pe.edu.iesptecnojuliaca.animeworld.AnimeWorldApiIntegrationTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0 -- in pe.edu.iesptecnojuliaca.animeworld.AnimeWorldApiIntegrationTest
 [INFO] Tests run: 4,  Failures: 0, Errors: 0, Skipped: 0 -- in pe.edu.iesptecnojuliaca.animeworld.AnimeWorldUiSeleniumTest
 [INFO] Tests run: 8,  Failures: 0, Errors: 0, Skipped: 0 -- in pe.edu.iesptecnojuliaca.animeworld.BaseDatosIntegrationTest
 [INFO] Tests run: 7,  Failures: 0, Errors: 0, Skipped: 0 -- in pe.edu.iesptecnojuliaca.animeworld.SeguridadIntegrationTest
 [INFO] Tests run: 5,  Failures: 0, Errors: 0, Skipped: 0 -- in pe.edu.iesptecnojuliaca.animeworld.service.JikanServiceTest
 [INFO] Tests run: 8,  Failures: 0, Errors: 0, Skipped: 0 -- in pe.edu.iesptecnojuliaca.animeworld.service.ListaServiceTest
-[INFO] Tests run: 45, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 49, Failures: 0, Errors: 0, Skipped: 0
 [INFO] BUILD SUCCESS
 ```
 
@@ -87,12 +87,12 @@ Reportes generados:
 
 ## Matriz de pruebas
 
-### 1. `AnimeWorldApiIntegrationTest` — integración de API (13)
+### 1. `AnimeWorldApiIntegrationTest` — integración de API (17)
 
 | Prueba | Qué valida |
 |---|---|
-| `portadaPublicaDevuelveSeccionesYEstadisticasDelCatalogo` | `/api/animes/inicio` devuelve destacado, populares, mejor valorados, temporada, recientes, géneros y estadísticas coherentes con la semilla |
-| `listadoPublicoPaginaOrdenaYExponeFiltrosDisponibles` | `/api/animes` pagina, ordena y `/api/animes/filtros` expone años, estados y tipos |
+| `portadaPublicaDevuelveSeccionesYEstadisticasDelCatalogo` | `/api/animes/inicio` devuelve destacado, populares, mejor valorados, temporada, recientes, géneros y estadísticas coherentes con la semilla (18 géneros) |
+| `listadoPublicoPaginaOrdenaYExponeFiltrosDisponibles` | `/api/animes` pagina, ordena y `/api/animes/filtros` expone años, estados, tipos, temporadas, estudios y máximos |
 | `busquedaYFiltrosCombinadosDevuelvenResultadosCoherentes` | Búsqueda `q` + filtros de género/estado/tipo/año; orden inválido y parámetro de enum inválido responden `409` |
 | `detalleDevuelveEpisodiosResenasSimilaresYEstadoAnonimo` | `/api/animes/{id}` devuelve episodios, reseñas, similares, promedios y campos de sesión anónima; id inexistente `404` |
 | `registroCreaUsuarioConPasswordCifradoYDejaSesionIniciada` | Registro `201`, sesión iniciada, contraseña cifrada en BD y visible en `/api/auth/me` |
@@ -101,6 +101,10 @@ Reportes generados:
 | `favoritosAlternaYListaLosAnimesDelUsuario` | `POST` alterna favorito, `GET` lista los favoritos del usuario y `totalFavoritos` refleja el conteo global |
 | `listaPersonalGuardaActualizaCompletaYQuitaSeguimiento` | `PUT` crea/actualiza, `COMPLETADO` sin progreso completa episodios, `PENDIENTE` reinicia a 0, límites de progreso, `DELETE` quita |
 | `resenasSeCreanActualizanPorUsuarioYSeEliminanSoloLasPropias` | Upsert de reseña, actualización, propiedad (`propia`), eliminación propia y `404` al borrar la de otro usuario |
+| `portadaAmpliadaExponeHeroSeccionesYGenerosDestacados` | `/api/animes/inicio` incluye `hero`, `tendencias`, `proximosEstrenos`, `recomendados`, `popularesHistoricos` y los 18 géneros con animes representativos |
+| `detalleExponeFichaCompletaConGaleriaLocalSinDuplicados` | La ficha devuelve personajes, temporadas, galería local sin repetidas, curiosidades, premios, relaciones y episodios reales (28 de Frieren) |
+| `filtrosAvanzadosSeCombinanConGenerosNuevos` | Filtros por temporada, estudio, puntuación mínima y popularidad mínima; géneros nuevos Mecha (2), Musical (4) e Histórico (11); temporada inválida `409` |
+| `resenasRecientesSonPublicasParaLaComunidad` | `GET /api/resenas/recientes` es público y devuelve las 4 reseñas demo con anime y usuario |
 | `administradorGestionaGenerosYAnimesConReglasDeIntegridad` | CRUD admin de géneros y animes, rechazo de duplicados y de borrar género con animes (`409`) |
 | `administradorGestionaUsuariosYModeraResenas` | Listado de usuarios, cambio de rol/estado, protección del último admin, moderación de reseñas (`404` si ya no existe) |
 | `jikanConRespaldoLocalRespondeSinPerderElCatalogo` | `/api/jikan/buscar` con Jikan inaccesible devuelve `fuente: "local"` y resultados del catálogo |
@@ -121,7 +125,7 @@ Reportes generados:
 
 | Prueba | Qué valida |
 |---|---|
-| `elEsquemaSeCreaYSembraElCatalogoYLaActividadDemo` | Tablas creadas y semilla completa: 15 géneros, 125 animes, 53 estudios, 1,416 episodios, 2 usuarios, 4 reseñas, 3 favoritos y 6 entradas de lista |
+| `elEsquemaSeCreaYSembraElCatalogoYLaActividadDemo` | Tablas creadas y semilla completa: 18 géneros, 125 animes, 53 estudios, más de 1,000 episodios reales (3,110 en total), 2 usuarios, 4 reseñas, 3 favoritos y 6 entradas de lista |
 | `lasContrasenasSeAlmacenanCifradasConBcrypt` | Los hashes empiezan por `$2` (BCrypt), no son texto plano y `matches` verifica las contraseñas demo |
 | `lasRelacionesEntreEntidadesSeRecuperanCorrectamente` | Relaciones anime-estudio, anime-géneros, anime-episodios, reseña-usuario/anime, favoritos y lista |
 | `elInicializadorEsIdempotenteYNoDuplicaDatos` | Ejecutar `DataInitializer` dos veces no duplica filas ni restablece datos |
@@ -163,15 +167,17 @@ Ejecutan Chrome headless contra un servidor real en puerto aleatorio. Esperan ex
 | `portadaMuestraHeroeTendenciasYExplorarFiltraPorBusqueda` | Portada muestra hero, tendencias y estadísticas; en Explorar se busca "Frieren" y se muestra el resultado con su enlace a la ficha |
 | `registroFavoritoYMiListaFuncionanDeExtremoAExtremo` | Registro de un usuario nuevo desde la UI, búsqueda de "Chainsaw Man", apertura de la ficha, marcado de favorito, aparición en `/favoritos.html`, lista vacía en Mi lista, alta de seguimiento (`VIENDO`, progreso 3, nota 9) y edición posterior a `COMPLETADO` desde la propia lista |
 | `demoIniciaSesionConsultaSuListaResenaYEditaSuPerfil` | Login con `demo` (botón de credenciales demo), lista con 6 entradas y pestañas por estado (filtro `COMPLETADO` deja 2), edición de perfil desde el modal, y ficha de Frieren con su reseña propia, seguimiento `COMPLETADO`, similares y al menos 12 episodios |
-| `administradorAccedeAlPanelGestionaTabsYPruebaElRespaldoLocalDeJikan` | Login como `admin`, enlace `Admin` visible, panel con 6 indicadores y 125 animes en la tabla, pestaña de géneros con 15 filas, apertura y cierre del modal de nuevo anime, y pestaña Jikan con búsqueda "Frieren" que muestra el respaldo local |
+| `administradorAccedeAlPanelGestionaTabsYPruebaElRespaldoLocalDeJikan` | Login como `admin`, enlace `Admin` visible, panel con 6 indicadores y 125 animes en la tabla, pestaña de géneros con 18 filas, apertura y cierre del modal de nuevo anime, y pestaña Jikan con búsqueda "Frieren" que muestra el respaldo local |
 
 ## Verificación manual de extremo a extremo con el JAR
 
 Además de la suite automatizada, la aplicación empaquetada (`.\mvnw.cmd -q -DskipTests package`) se arrancó con la base persistente real (`data/animeworld.mv.db`) en el puerto 8093 y se comprobó con un script de humo:
 
-- Arranque correcto y estadísticas: 125 animes, 15 géneros, 2 usuarios, 4 reseñas, 3 favoritos y 10 animes en emisión.
-- Catálogo e imágenes: la API devolvió los 125 animes, los 125 con portada y banner JPG locales (0 rutas inválidas y 0 archivos faltantes); Deportes devolvió 9 títulos y la ficha de Pluto mostró sus 5 géneros, 8 episodios y sus JPG accesibles por HTTP.
-- Verificación funcional previa sobre el JAR: login real como `admin` (`rol=ADMIN`) y `401` sin sesión en `/api/admin/usuarios`; CRUD de género y de anime; alternar favorito, guardar/listar/eliminar una entrada de lista, crear/eliminar una reseña y actualizar el perfil con `demo`; `/api/jikan/buscar?q=naruto&limite=3` sin Internet respondió `disponible=false` y `fuente=local` con `Naruto Shippuden`; páginas públicas y recursos `200`, y `/mi-lista.html`, `/favoritos.html` y `/admin.html` sin sesión `302` a `/login.html`.
+- Arranque correcto y estadísticas: 125 animes, 18 géneros, 2 usuarios, 4 reseñas, 3 favoritos, 10 animes en emisión y 5,136 episodios totales del catálogo (suma de `episodios` de cada anime; la ficha local sincroniza 3,110 episodios reales).
+- Catálogo e imágenes: se consultaron las 125 fichas (`/api/animes/{id}`) y se verificaron 3,110 episodios, 1,000 personajes, 1,284 elementos de galería (sin duplicados por anime), 615 relaciones, 175 premios y 124 animes con relaciones (solo `perfect-blue` no tiene relaciones en la fuente). Se comprobaron por HTTP las 2,660 URLs de imagen locales únicas (portadas, banners, galería, personajes y episodios): todas respondieron `200` con `Content-Type` de imagen, 0 fallos y 0 enlaces externos.
+- Filtros: temporada `OTONO` devolvió 45 animes; `puntuacionMin=9` devolvió 4; `popularidadMin=900000` devolvió 6; estudio Madhouse devolvió 13; géneros nuevos Mecha (2), Musical (4) e Histórico (11); una temporada inválida respondió `409`.
+- Sesión y comunidad: login real de `demo` y `admin` con CSRF; `/api/auth/me` devolvió el usuario autenticado; `demo` conservó sus 3 favoritos, 6 entradas de lista, reseña propia en Frieren y seguimiento `COMPLETADO`; `PUT /api/auth/perfil` respondió `200`; `/api/resenas/recientes` devolvió las 4 reseñas demo; `/perfil.html` respondió `200` con sesión y `302` a `/login.html` sin ella; `/admin.html` respondió `302` para `demo` y `200` para `admin`; `/api/admin/estadisticas`, `/api/admin/usuarios` y `/api/admin/resenas` respondieron `200` para `admin`.
+- Seguridad e idempotencia: las páginas públicas respondieron `200`; `/api/favoritos` sin sesión respondió `401`; `/perfil.html`, `/mi-lista.html`, `/favoritos.html` y `/admin.html` sin sesión redirigieron a `/login.html`. Tras reiniciar el JAR con la misma base persistente se mantuvieron los conteos (125 animes, 18 géneros, 3,110 episodios en fichas, Frieren con 28 episodios) y el script de humo volvió a pasar completo.
 
 ## Notas sobre el mantenimiento de las pruebas
 
@@ -179,5 +185,8 @@ Además de la suite automatizada, la aplicación empaquetada (`.\mvnw.cmd -q -Ds
 - **Tipos numéricos en JsonPath**: `jsonPath("$.campo")` puede devolver `Integer`, `Long` o `Double` según el valor; el helper y las pruebas comparan con `Number`/`intValue()`/`longValue()` para evitar fallos por tipo.
 - **`totalFavoritos`**: en `FavoritoEstadoDto` y en el detalle es el conteo global de favoritos del anime, no el total de favoritos del usuario.
 - **Selenium y scroll suave**: el helper `hacerClic` desplaza instantáneamente el elemento al centro antes de hacer clic; esperar solo `elementToBeClickable` puede pulsar mientras la página sigue desplazándose.
+- **Selenium y búsqueda en tiempo real**: la espera de la grilla de Explorar captura `StaleElementReferenceException` porque el debounce de la búsqueda puede volver a pintar las tarjetas mientras se leen.
+- **Animaciones de reveal**: `[data-revelar]` permanece visible por defecto y la animación parte de `opacity: 0.01`; así el contenido nunca queda oculto sin JavaScript y Selenium puede leer el texto mientras se reproduce la animación.
+- **Panel de filtros**: en escritorio es `sticky` con `max-height` y scroll interno para que los botones de aplicar/limpiar sigan siendo accesibles aunque la pantalla sea baja; en móvil vuelve a flujo normal.
 - **CSS `[hidden]`**: la regla `[hidden] { display: none !important; }` garantiza que el enlace `Admin` permanezca oculto para invitados aunque otros estilos definan `display`.
 - **Pruebas de UI y datos**: cada prueba de interfaz usa su propia base en memoria y un usuario nuevo o la cuenta demo, por lo que el orden de ejecución no afecta los resultados.

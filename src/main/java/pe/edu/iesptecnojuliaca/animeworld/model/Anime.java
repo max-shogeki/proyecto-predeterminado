@@ -12,6 +12,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Index;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
+import jakarta.persistence.Lob;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
@@ -100,6 +101,10 @@ public class Anime {
 
     @Column(name = "mal_id")
     private Long malId;
+
+    @Lob
+    @Column(name = "ficha_json")
+    private String fichaJson;
 
     @Column(nullable = false)
     private Instant fechaCreacion = Instant.now();
@@ -250,6 +255,14 @@ public class Anime {
 
     public void setMalId(Long malId) {
         this.malId = malId;
+    }
+
+    public String getFichaJson() {
+        return fichaJson;
+    }
+
+    public void setFichaJson(String fichaJson) {
+        this.fichaJson = fichaJson;
     }
 
     public Instant getFechaCreacion() {

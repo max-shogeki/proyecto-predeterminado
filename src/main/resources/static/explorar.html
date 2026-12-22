@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Explora el catálogo completo de AnimeWorld: busca por título y filtra por género, año, estado y tipo de anime.">
+    <meta name="description" content="Explora el catálogo completo de AnimeWorld: búsqueda en tiempo real y filtros combinables por género, año, temporada, estado, formato, estudio, puntuación y popularidad.">
     <meta name="theme-color" content="#05070f">
     <meta name="color-scheme" content="dark">
     <title>Explorar catálogo — AnimeWorld</title>
@@ -24,6 +24,8 @@
             <a class="nav-link" href="/explorar.html" data-nav="explorar">Explorar</a>
             <a class="nav-link" href="/mi-lista.html" data-nav="lista">Mi lista</a>
             <a class="nav-link" href="/favoritos.html" data-nav="favoritos">Favoritos</a>
+            <a class="nav-link" href="/comunidad.html" data-nav="comunidad">Comunidad</a>
+            <a class="nav-link" href="/perfil.html" data-nav="perfil">Perfil</a>
             <a class="nav-link nav-admin" href="/admin.html" data-nav="admin" id="nav-admin" hidden>Admin</a>
         </nav>
         <div class="zona-usuario" id="zona-usuario"></div>
@@ -35,7 +37,7 @@
     <div class="contenedor">
         <header class="cabecera-pagina">
             <h1>Explora el <span class="texto-gradiente">catálogo</span></h1>
-            <p>Busca por título y combina filtros de género, año, estado y formato para encontrar tu próximo anime.</p>
+            <p>Busca por título en tiempo real y combina filtros de género, año, temporada, estado, formato, estudio, puntuación y popularidad.</p>
         </header>
 
         <div class="layout-explorar">
@@ -46,11 +48,28 @@
                         <div class="campo">
                             <label for="f-q">Buscar por título</label>
                             <input type="search" id="f-q" name="q" placeholder="Ej. Frieren, One Piece…" autocomplete="off" maxlength="100">
+                            <small class="ayuda-campo">Los resultados se actualizan mientras escribes.</small>
                         </div>
                         <div class="campo">
                             <label for="f-genero">Género</label>
                             <select id="f-genero" name="genero">
                                 <option value="">Todos los géneros</option>
+                            </select>
+                        </div>
+                        <div class="campo">
+                            <label for="f-anio">Año de estreno</label>
+                            <select id="f-anio" name="anio">
+                                <option value="">Cualquier año</option>
+                            </select>
+                        </div>
+                        <div class="campo">
+                            <label for="f-temporada">Temporada</label>
+                            <select id="f-temporada" name="temporada">
+                                <option value="">Cualquier temporada</option>
+                                <option value="INVIERNO">Invierno</option>
+                                <option value="PRIMAVERA">Primavera</option>
+                                <option value="VERANO">Verano</option>
+                                <option value="OTONO">Otoño</option>
                             </select>
                         </div>
                         <div class="campo">
@@ -74,9 +93,29 @@
                             </select>
                         </div>
                         <div class="campo">
-                            <label for="f-anio">Año de estreno</label>
-                            <select id="f-anio" name="anio">
-                                <option value="">Cualquier año</option>
+                            <label for="f-estudio">Estudio</label>
+                            <select id="f-estudio" name="estudio">
+                                <option value="">Cualquier estudio</option>
+                            </select>
+                        </div>
+                        <div class="campo">
+                            <label for="f-puntuacion">Puntuación mínima</label>
+                            <select id="f-puntuacion" name="puntuacionMin">
+                                <option value="">Cualquier puntuación</option>
+                                <option value="7">★ 7.0 o más</option>
+                                <option value="8">★ 8.0 o más</option>
+                                <option value="8.5">★ 8.5 o más</option>
+                                <option value="9">★ 9.0 o más</option>
+                            </select>
+                        </div>
+                        <div class="campo">
+                            <label for="f-popularidad">Popularidad mínima</label>
+                            <select id="f-popularidad" name="popularidadMin">
+                                <option value="">Cualquier popularidad</option>
+                                <option value="100000">100 000 o más</option>
+                                <option value="300000">300 000 o más</option>
+                                <option value="500000">500 000 o más</option>
+                                <option value="750000">750 000 o más</option>
                             </select>
                         </div>
                         <div class="campo">
@@ -102,6 +141,7 @@
                 <div class="resultados-cabecera">
                     <p id="resumen-resultados" aria-live="polite">Cargando catálogo…</p>
                 </div>
+                <div class="filtros-activos" id="filtros-activos" aria-live="polite"></div>
                 <div class="grid-resultados" id="grid-resultados" aria-live="polite"></div>
                 <nav class="paginacion" id="paginacion" aria-label="Paginación de resultados"></nav>
             </section>
@@ -124,6 +164,7 @@
                 <li><a href="/explorar.html">Catálogo completo</a></li>
                 <li><a href="/explorar.html?estado=EN_EMISION">Animes en emisión</a></li>
                 <li><a href="/explorar.html?orden=puntuacion">Mejor valorados</a></li>
+                <li><a href="/comunidad.html">Comunidad</a></li>
                 <li><a href="/ayuda.html">Ayuda y API</a></li>
             </ul>
         </div>
@@ -134,10 +175,12 @@
                 <li><a href="/registro.html">Crear cuenta</a></li>
                 <li><a href="/mi-lista.html">Mi lista</a></li>
                 <li><a href="/favoritos.html">Mis favoritos</a></li>
+                <li><a href="/comunidad.html">Comunidad</a></li>
+                <li><a href="/perfil.html">Mi perfil</a></li>
             </ul>
         </div>
     </div>
-    <div class="pie-legal">© 2026 AnimeWorld · Proyecto académico del IESTP Manuel Núñez Butrón · Datos de demostración con fines educativos</div>
+    <div class="pie-legal">© 2026 AnimeWorld · Proyecto académico del IESTP Manuel Núñez Butrón · Datos de referencia de MyAnimeList, AniList y Kitsu con fines educativos</div>
 </footer>
 
 <script src="/js/comun.js" defer></script>

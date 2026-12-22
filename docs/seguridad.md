@@ -56,12 +56,12 @@ http.csrf(csrf -> csrf
 
 Reglas de `authorizeHttpRequests` en orden:
 
-1. Públicas: `/`, `/index.html`, `/explorar.html`, `/anime.html`, `/ayuda.html`, `/login.html`, `/registro.html`, `/css/**`, `/js/**`, `/img/**`, `/favicon.ico`, `/error`.
+1. Públicas: `/`, `/index.html`, `/explorar.html`, `/anime.html`, `/comunidad.html`, `/ayuda.html`, `/login.html`, `/registro.html`, `/css/**`, `/js/**`, `/img/**`, `/favicon.ico`, `/error`.
 2. `/api/auth/perfil`: requiere autenticación.
-3. Públicas de API: `/api/auth/**`, `/api/animes/**`, `/api/generos/**`, `/api/jikan/**` y `GET /api/resenas/anime/**`.
+3. Públicas de API: `/api/auth/**`, `/api/animes/**`, `/api/generos/**`, `/api/jikan/**`, `GET /api/resenas/anime/**` y `GET /api/resenas/recientes`.
 4. `/h2-console/**`: público (solo para desarrollo académico).
 5. Solo `ADMIN`: `/api/admin/**` y `/admin.html`.
-6. Cualquier otra ruta `/api/**`, además de `/mi-lista.html` y `/favoritos.html`: requiere autenticación.
+6. Cualquier otra ruta `/api/**`, además de `/mi-lista.html`, `/favoritos.html` y `/perfil.html`: requiere autenticación.
 7. Resto: permitido.
 
 > Nota: `/api/auth/**` está permitido a nivel de filtro porque `PUT /api/auth/perfil` y `POST /api/auth/logout` se controlan dentro del controlador/servicio (sesión requerida) además de la regla específica de `/api/auth/perfil`.

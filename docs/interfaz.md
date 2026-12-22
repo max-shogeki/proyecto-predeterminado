@@ -16,25 +16,35 @@ La interfaz usa un tema oscuro propio definido en `src/main/resources/static/css
 | `--gradiente` | `135deg, #8b5cf6 → #6366f1 → #22d3ee` | Títulos con degradado y botones primarios |
 | `--radio` / `--sombra` | `18px` / `0 18px 45px rgba(0,0,0,.45)` | Bordes redondeados y profundidad |
 
-El fondo combina degradados radiales violeta/cian sobre negro azulado y una rejilla sutil. No se usan fuentes, iconos ni imágenes externas en tiempo de ejecución: la tipografía es la pila del sistema (`Segoe UI`, `system-ui`, etc.), el logo y el avatar son SVG locales, y las 125 portadas y 125 banners son imágenes JPG locales en `static/img/portadas/` y `static/img/banners/` (con SVG de respaldo por defecto).
+El fondo combina degradados radiales violeta/cian sobre negro azulado, una rejilla sutil y un canvas de partículas discretas (`#aw-particulas`). No se usan fuentes, iconos ni imágenes externas en tiempo de ejecución: la tipografía es la pila del sistema (`Segoe UI`, `system-ui`, etc.), el logo y el avatar son SVG locales, las 125 portadas y 125 banners son JPG locales en `static/img/portadas/` y `static/img/banners/`, y la ampliación añade 1,000 retratos de personajes (`img/personajes/`), 657 ilustraciones de galería (`img/galeria/`) y 753 miniaturas de episodios (`img/episodios/`), todas descargadas y optimizadas localmente.
+
+## Animaciones y efectos
+
+- **Carrusel hero** automático y manual (flechas, puntos, gesto táctil, pausa al pasar el cursor o enfocar), con zoom progresivo del fondo y entrada escalonada del texto.
+- **Scroll reveal** mediante `IntersectionObserver` (`[data-revelar]` → `.revelado`), partículas sutiles en canvas y glassmorphism en paneles y estadísticas.
+- **Botones con brillo**, hover con elevación/zoom en tarjetas, galería, personajes, relaciones y miniaturas de géneros.
+- **Transiciones** en pestañas, filtros activos, carga progresiva y visor ampliado de galería (lightbox con navegación y teclado).
+- **Accesibilidad**: `@media (prefers-reduced-motion: reduce)` desactiva animaciones, partículas y suavizado de scroll, y `comun.js` expone `preferenciaMovimientoReducido` para no animar el carrusel cuando el usuario lo solicita.
 
 ## Páginas
 
 | Archivo | Ruta | Acceso | Contenido principal |
 |---|---|---|---|
-| `index.html` | `/` | Público | Hero con anime destacado, estadísticas, tendencias, géneros, mejor valorados, temporada actual, recientes y llamada a la acción |
-| `explorar.html` | `/explorar.html` | Público | Filtros (texto `q`, género, estado, tipo, año, orden), resumen de resultados, grilla de tarjetas y paginación |
-| `anime.html` | `/anime.html?id=...` | Público | Ficha: banner, portada, sinopsis, estudio, géneros, estadísticas, acciones de favorito y lista, episodios, reseñas y similares |
+| `index.html` | `/` | Público | Carrusel hero, estadísticas, 18 géneros con animes representativos, tendencias, mejor valorados, temporada actual, recientes, próximos estrenos, recomendados, populares históricos y llamada a la acción personalizada |
+| `explorar.html` | `/explorar.html` | Público | Filtros combinables (búsqueda en tiempo real con debounce, género, año, temporada, estado, tipo, estudio, puntuación mínima, popularidad mínima), chips de filtros activos, orden, grilla y paginación; URL sincronizada |
+| `anime.html` | `/anime.html?id=...` | Público | Ficha completa: banner, portada, datos extra, ficha técnica, galería con lightbox, personajes, temporadas y relaciones, episodios con miniaturas y carga progresiva, curiosidades, premios, reseñas, recomendaciones, similares, favorito y seguimiento |
+| `comunidad.html` | `/comunidad.html` | Público | Hero comunitario, estadísticas, últimas reseñas de la comunidad (`/api/resenas/recientes`) y animes mejor valorados |
 | `login.html` | `/login.html` | Público | Formulario de inicio de sesión, botones para rellenar credenciales `demo` y `admin`, enlace a registro |
 | `registro.html` | `/registro.html` | Público | Formulario de creación de cuenta con confirmación de contraseña |
 | `mi-lista.html` | `/mi-lista.html` | Requiere sesión | Resumen de la lista, pestañas por estado, entradas con edición de estado/progreso/puntuación, modal de perfil |
 | `favoritos.html` | `/favoritos.html` | Requiere sesión | Grilla de animes favoritos del usuario y acceso rápido a sus fichas |
+| `perfil.html` | `/perfil.html` | Requiere sesión | Hero de perfil con avatar, biografía y fondo del primer favorito; estadísticas personales; pestañas de favoritos, vistos/progreso, reseñas y configuración |
 | `admin.html` | `/admin.html` | Requiere rol `ADMIN` | Indicadores, pestañas de animes (tabla, búsqueda, crear/editar/eliminar), géneros (formulario y lista), usuarios (rol/estado) y reseñas (moderación), además de prueba de Jikan |
 | `ayuda.html` | `/ayuda.html` | Público | Preguntas frecuentes, referencia rápida de la API REST, credenciales demo, tecnologías y atajos |
 
 Todas las páginas comparten:
 
-- Cabecera fija con logo, menú (`Inicio`, `Explorar`, `Mi lista`, `Favoritos`, `Ayuda`), enlace `Admin` visible solo para administradores (`[hidden] { display: none !important; }`) y zona de usuario (`Ingresar`/`Crear cuenta` o nombre + `Salir`).
+- Cabecera fija con logo, menú (`Inicio`, `Explorar`, `Mi lista`, `Favoritos`, `Comunidad`, `Perfil`, `Ayuda`), enlace `Admin` visible solo para administradores (`[hidden] { display: none !important; }`) y zona de usuario (`Ingresar`/`Crear cuenta` o nombre + `Salir`).
 - Enlace "Saltar al contenido principal" y `<main id="contenido-principal" tabindex="-1">`.
 - Pie de página con enlaces y nota del proyecto.
 - Carga de `/js/comun.js` y del módulo específico de la página.
@@ -53,14 +63,17 @@ Responsabilidades:
 - **Renderizado**: `renderizarTarjetas(contenedor, animes, opciones)` genera tarjetas de anime con portada, badge de estado/tipo, puntuación, géneros y enlaces a la ficha; `esqueleto()` pinta marcadores de carga.
 - **Utilidades UI**: `toast(mensaje, tipo)` con contenedor `pointer-events: none` para no bloquear clics; `confirmar(mensaje, titulo)` con modal propio; `escapar()` para sanear todo texto dinámico; `parametro()` para leer la query string; `irALogin()` para redirigir recordando la página actual.
 - **Navegación protegida**: en páginas privadas, si no hay sesión redirige a `/login.html?redirigir=...`; `auth.js` valida que el destino empiece por `/` y no sea una URL externa.
+- **Animación y partículas**: `revelarAlScroll(raiz)` registra elementos `[data-revelar]` con `IntersectionObserver`; `iniciarParticulas()` dibuja partículas sutiles en `#aw-particulas` y respeta `preferenciaMovimientoReducido()`.
 
 ### Módulo por página
 
 | Módulo | Página | Función principal |
 |---|---|---|
-| `inicio.js` | `index.html` | Carga `/api/animes/inicio` y pinta hero, estadísticas, tarjetas y géneros |
-| `explorar.js` | `explorar.html` | Lee filtros de la URL/formulario, consulta `/api/animes` y `/api/animes/filtros`, pinta grilla y paginación |
-| `detalle.js` | `anime.html` | Carga `/api/animes/{id}`, pinta ficha, episodios, reseñas y similares; gestiona favorito, lista, reseña propia y eliminación |
+| `inicio.js` | `index.html` | Carga `/api/animes/inicio`; carrusel hero auto/manual, estadísticas, 18 géneros, secciones de tendencias, valorados, temporada, recientes, próximos, recomendados e históricos |
+| `explorar.js` | `explorar.html` | Lee filtros de la URL/formulario, búsqueda en tiempo real con debounce y `AbortController`, consulta `/api/animes` y `/api/animes/filtros`, pinta chips activos, grilla y paginación |
+| `detalle.js` | `anime.html` | Carga `/api/animes/{id}`, pinta ficha técnica, galería con lightbox, personajes, temporadas, relaciones, episodios paginados, curiosidades, premios, reseñas, recomendaciones y similares; gestiona favorito, lista, reseña propia y eliminación |
+| `perfil.js` | `perfil.html` | Carga sesión, `/api/favoritos`, `/api/lista` y `/api/resenas/recientes`; pinta hero, estadísticas, pestañas y formulario de configuración (`PUT /api/auth/perfil`) |
+| `comunidad.js` | `comunidad.html` | Carga `/api/resenas/recientes` y `/api/animes/inicio`; muestra reseñas, estadísticas y mejor valorados |
 | `auth.js` | `login.html`, `registro.html`, `mi-lista.html` | Login, registro, edición de perfil (modal de `mi-lista.html`) |
 | `lista.js` | `mi-lista.html` | Lista `/api/lista`, filtros por estado, resumen y edición inline de entradas |
 | `favoritos.js` | `favoritos.html` | Lista `/api/favoritos` y quita favoritos |
@@ -77,6 +90,8 @@ Los formularios de autenticación enlazan sus eventos de inmediato al cargar el 
 - Diseño responsive: la cabecera se convierte en menú desplegable en pantallas pequeñas; las grillas usan `auto-fill`/`minmax`.
 - Estados vacíos explícitos ("Aún no hay...", "Tu lista está vacía...") para evitar pantallas en blanco.
 - `body::before` con `pointer-events: none`; `scroll-behavior: smooth` con desplazamientos instantáneos en las pruebas Selenium para evitar clics durante el desplazamiento.
+- Visor ampliado de galería (lightbox) con foco, cierre con `Escape`, navegación con flechas `←`/`→` y botones previo/siguiente.
+- `prefers-reduced-motion` desactiva zoom del hero, partículas, reveal y transiciones; los elementos `[data-revelar]` se muestran siempre visibles cuando la preferencia está activa.
 
 ## Recursos estáticos protegidos y caché
 

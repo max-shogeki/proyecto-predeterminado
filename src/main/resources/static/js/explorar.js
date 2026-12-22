@@ -1,4 +1,4 @@
-/* AnimeWorld — catálogo con búsqueda, filtros, orden y paginación */
+/* AnimeWorld — catálogo con búsqueda en tiempo real, filtros combinables, orden y paginación */
 (function () {
     'use strict';
     const AW = window.AnimeWorld;
@@ -8,71 +8,114 @@
     const filtros = {
         q: '',
         genero: '',
+        anio: '',
+        temporada: '',
         estado: '',
         tipo: '',
-        anio: '',
+        estudio: '',
+        puntuacionMin: '',
+        popularidadMin: '',
         orden: 'popularidad',
         pagina: 0
     };
     let controlador = null;
+    let temporizadorBusqueda = null;
 
     const elementos = {};
 
+    const CAMPOS = [
+        ['q', 'f-q'], ['genero', 'f-genero'], ['anio', 'f-anio'], ['temporada', 'f-temporada'],
+        ['estado', 'f-estado'], ['tipo', 'f-tipo'], ['estudio', 'f-estudio'],
+        ['puntuacionMin', 'f-puntuacion'], ['popularidadMin', 'f-popularidad'], ['orden', 'f-orden']
+    ];
+
     function leerUrl() {
-        filtros.q = (parametro('q') || '').trim();
-        filtros.genero = parametro('genero') || '';
-        filtros.estado = parametro('estado') || '';
-        filtros.tipo = parametro('tipo') || '';
-        filtros.anio = parametro('anio') || '';
-        filtros.orden = parametro('orden') || 'popularidad';
+        CAMPOS.forEach(([clave, id]) => {
+            filtros[clave] = parametro(clave) || '';
+        });
+        filtros.q = filtros.q.trim();
+        filtros.orden = filtros.orden || 'popularidad';
         const pagina = Number(parametro('pagina') || 0);
         filtros.pagina = Number.isInteger(pagina) && pagina >= 0 ? pagina : 0;
     }
 
     function escribirUrl() {
         const parametros = new URLSearchParams();
-        if (filtros.q) parametros.set('q', filtros.q);
-        if (filtros.genero) parametros.set('genero', filtros.genero);
-        if (filtros.estado) parametros.set('estado', filtros.estado);
-        if (filtros.tipo) parametros.set('tipo', filtros.tipo);
-        if (filtros.anio) parametros.set('anio', filtros.anio);
-        if (filtros.orden && filtros.orden !== 'popularidad') parametros.set('orden', filtros.orden);
-        if (filtros.pagina > 0) parametros.set('pagina', String(filtros.pagina));
+        CAMPOS.forEach(([clave]) => {
+            const valor = filtros[clave];
+            if (!valor) {
+                return;
+            }
+            if (clave === 'orden' && valor === 'popularidad') {
+                return;
+            }
+            parametros.set(clave, valor);
+        });
+        if (filtros.pagina > 0) {
+            parametros.set('pagina', String(filtros.pagina));
+        }
         const consulta = parametros.toString();
-        const nueva = '/explorar.html' + (consulta ? '?' + consulta : '');
-        window.history.replaceState(null, '', nueva);
+        window.history.replaceState(null, '', '/explorar.html' + (consulta ? '?' + consulta : ''));
     }
 
     function volcarFiltrosEnFormulario() {
-        elementos.q.value = filtros.q;
-        elementos.genero.value = filtros.genero;
-        elementos.estado.value = filtros.estado;
-        elementos.tipo.value = filtros.tipo;
-        elementos.anio.value = filtros.anio;
-        elementos.orden.value = filtros.orden;
+        CAMPOS.forEach(([clave, id]) => {
+            if (elementos[clave]) {
+                elementos[clave].value = filtros[clave];
+            }
+        });
     }
 
     function leerFormulario() {
-        filtros.q = elementos.q.value.trim();
-        filtros.genero = elementos.genero.value;
-        filtros.estado = elementos.estado.value;
-        filtros.tipo = elementos.tipo.value;
-        filtros.anio = elementos.anio.value;
-        filtros.orden = elementos.orden.value || 'popularidad';
+        CAMPOS.forEach(([clave]) => {
+            if (elementos[clave]) {
+                filtros[clave] = String(elementos[clave].value || '').trim();
+            }
+        });
+        filtros.orden = filtros.orden || 'popularidad';
         filtros.pagina = 0;
     }
 
     function construirConsulta() {
         const parametros = new URLSearchParams();
-        if (filtros.q) parametros.set('q', filtros.q);
-        if (filtros.genero) parametros.set('genero', filtros.genero);
-        if (filtros.estado) parametros.set('estado', filtros.estado);
-        if (filtros.tipo) parametros.set('tipo', filtros.tipo);
-        if (filtros.anio) parametros.set('anio', filtros.anio);
-        parametros.set('orden', filtros.orden);
+        CAMPOS.forEach(([clave]) => {
+            const valor = filtros[clave];
+            if (!valor) {
+                return;
+            }
+            if (clave === 'orden' && valor === 'popularidad') {
+                return;
+            }
+            parametros.set(clave, valor);
+        });
+        parametros.set('orden', filtros.orden || 'popularidad');
         parametros.set('pagina', String(filtros.pagina));
         parametros.set('tamano', String(TAMANO));
         return '/api/animes?' + parametros.toString();
+    }
+
+    function renderizarActivos() {
+        const contenedor = document.getElementById('filtros-activos');
+        if (!contenedor) {
+            return;
+        }
+        const chips = [];
+        CAMPOS.forEach(([clave, id]) => {
+            if (clave === 'orden' || !filtros[clave]) {
+                return;
+            }
+            const elemento = elementos[clave];
+            let etiqueta = filtros[clave];
+            if (elemento && elemento.tagName === 'SELECT' && elemento.selectedOptions[0]) {
+                etiqueta = elemento.selectedOptions[0].textContent;
+            }
+            chips.push(`<button type="button" class="chip-filtro" data-quitar-filtro="${clave}" title="Quitar filtro">
+                ${escapar(etiqueta)} <span aria-hidden="true">✕</span><span class="sr-only">Quitar filtro</span>
+            </button>`);
+        });
+        contenedor.innerHTML = chips.length
+            ? `<span class="filtros-activos-etiqueta">Filtros activos:</span>${chips.join('')}`
+            : '';
     }
 
     function renderizarPaginacion(pagina) {
@@ -116,6 +159,7 @@
 
     async function cargar() {
         escribirUrl();
+        renderizarActivos();
         if (controlador) {
             controlador.abort();
         }
@@ -123,10 +167,13 @@
         const grid = elementos.grid;
         if (grid.children.length === 0) {
             grid.innerHTML = esqueleto(8, 330);
+        } else {
+            grid.classList.add('resultados-actualizando');
         }
         elementos.resumen.textContent = 'Buscando en el catálogo…';
         try {
             const pagina = await api(construirConsulta(), { signal: controlador.signal });
+            grid.classList.remove('resultados-actualizando');
             elementos.resumen.innerHTML = resumen(pagina);
             renderizarTarjetas(grid, pagina.contenido, {
                 titulo: 'No encontramos animes con esos filtros',
@@ -142,6 +189,7 @@
             if (error.name === 'AbortError') {
                 return;
             }
+            grid.classList.remove('resultados-actualizando');
             elementos.resumen.textContent = 'No se pudo cargar el catálogo';
             grid.innerHTML = estadoVacio('Error de conexión', error.message || 'Inténtalo de nuevo en unos segundos.',
                 '<button type="button" class="boton primario" id="btn-reintentar">Reintentar</button>');
@@ -154,12 +202,19 @@
     }
 
     function limpiar() {
-        filtros.q = '';
-        filtros.genero = '';
-        filtros.estado = '';
-        filtros.tipo = '';
-        filtros.anio = '';
-        filtros.orden = 'popularidad';
+        CAMPOS.forEach(([clave]) => {
+            filtros[clave] = clave === 'orden' ? 'popularidad' : '';
+        });
+        filtros.pagina = 0;
+        volcarFiltrosEnFormulario();
+        cargar();
+    }
+
+    function quitarFiltro(clave) {
+        if (!(clave in filtros)) {
+            return;
+        }
+        filtros[clave] = clave === 'orden' ? 'popularidad' : '';
         filtros.pagina = 0;
         volcarFiltrosEnFormulario();
         cargar();
@@ -174,35 +229,69 @@
             elementos.genero.innerHTML = '<option value="">Todos los géneros</option>' +
                 generos.map(g => `<option value="${g.id}">${escapar(g.nombre)} (${g.totalAnimes})</option>`).join('');
             elementos.anio.innerHTML = '<option value="">Cualquier año</option>' +
-                filtrosDisponibles.anios.map(a => `<option value="${a}">${a}</option>`).join('');
+                (filtrosDisponibles.anios || []).map(a => `<option value="${a}">${a}</option>`).join('');
+            elementos.estudio.innerHTML = '<option value="">Cualquier estudio</option>' +
+                (filtrosDisponibles.estudios || []).map(e => `<option value="${e.id}">${escapar(e.nombre)}</option>`).join('');
+            if (filtrosDisponibles.temporadas && filtrosDisponibles.temporadas.length) {
+                elementos.temporada.innerHTML = '<option value="">Cualquier temporada</option>' +
+                    filtrosDisponibles.temporadas.map(t => `<option value="${t}">${escapar(AW.etiquetaTemporada(t))}</option>`).join('');
+            }
         } catch (error) {
             toast('No se pudieron cargar todas las opciones de filtro', 'info');
         }
         volcarFiltrosEnFormulario();
     }
 
+    function programarBusqueda() {
+        window.clearTimeout(temporizadorBusqueda);
+        temporizadorBusqueda = window.setTimeout(() => {
+            leerFormulario();
+            cargar();
+        }, 320);
+    }
+
     async function iniciar() {
-        elementos.q = document.getElementById('f-q');
-        elementos.genero = document.getElementById('f-genero');
-        elementos.estado = document.getElementById('f-estado');
-        elementos.tipo = document.getElementById('f-tipo');
-        elementos.anio = document.getElementById('f-anio');
-        elementos.orden = document.getElementById('f-orden');
+        CAMPOS.forEach(([clave, id]) => {
+            elementos[clave] = document.getElementById(id);
+        });
         elementos.grid = document.getElementById('grid-resultados');
         elementos.resumen = document.getElementById('resumen-resultados');
         elementos.paginacion = document.getElementById('paginacion');
         elementos.formulario = document.getElementById('form-filtros');
 
         leerUrl();
-        AwaitSesion();
+        await AW.inicializarComun();
 
         elementos.formulario.addEventListener('submit', evento => {
             evento.preventDefault();
+            window.clearTimeout(temporizadorBusqueda);
             leerFormulario();
             cargar();
         });
 
+        elementos.q.addEventListener('input', programarBusqueda);
+        CAMPOS.forEach(([clave]) => {
+            if (clave === 'q' || !elementos[clave]) {
+                return;
+            }
+            elementos[clave].addEventListener('change', () => {
+                window.clearTimeout(temporizadorBusqueda);
+                leerFormulario();
+                cargar();
+            });
+        });
+
         document.getElementById('btn-limpiar').addEventListener('click', limpiar);
+
+        const activos = document.getElementById('filtros-activos');
+        if (activos) {
+            activos.addEventListener('click', evento => {
+                const chip = evento.target.closest('[data-quitar-filtro]');
+                if (chip) {
+                    quitarFiltro(chip.dataset.quitarFiltro);
+                }
+            });
+        }
 
         elementos.paginacion.addEventListener('click', evento => {
             const boton = evento.target.closest('button[data-pagina]');
@@ -211,15 +300,11 @@
             }
             filtros.pagina = Number(boton.dataset.pagina);
             cargar();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: AW.preferenciaMovimientoReducido() ? 'auto' : 'smooth' });
         });
 
         await cargarOpciones();
         await cargar();
-    }
-
-    async function AwaitSesion() {
-        await AW.inicializarComun();
     }
 
     document.addEventListener('DOMContentLoaded', iniciar);

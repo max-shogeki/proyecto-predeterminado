@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import pe.edu.iesptecnojuliaca.animeworld.dto.MensajeDto;
+import pe.edu.iesptecnojuliaca.animeworld.dto.ResenaAdminDto;
 import pe.edu.iesptecnojuliaca.animeworld.dto.ResenaDto;
 import pe.edu.iesptecnojuliaca.animeworld.dto.ResenaRequest;
 import pe.edu.iesptecnojuliaca.animeworld.service.ResenaService;
@@ -27,6 +28,11 @@ public class ResenaController {
     public ResenaController(ResenaService resenaService, UsuarioService usuarioService) {
         this.resenaService = resenaService;
         this.usuarioService = usuarioService;
+    }
+
+    @GetMapping("/recientes")
+    public List<ResenaAdminDto> listarRecientes() {
+        return resenaService.listarTodas();
     }
 
     @GetMapping("/anime/{animeId}")

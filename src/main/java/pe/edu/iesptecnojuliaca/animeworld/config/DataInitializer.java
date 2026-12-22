@@ -1,10 +1,14 @@
 package pe.edu.iesptecnojuliaca.animeworld.config;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
+import pe.edu.iesptecnojuliaca.animeworld.dto.FichaAnimeDto;
 import pe.edu.iesptecnojuliaca.animeworld.model.Anime;
 import pe.edu.iesptecnojuliaca.animeworld.model.EntradaLista;
 import pe.edu.iesptecnojuliaca.animeworld.model.Episodio;
@@ -26,7 +30,9 @@ import pe.edu.iesptecnojuliaca.animeworld.repository.FavoritoRepository;
 import pe.edu.iesptecnojuliaca.animeworld.repository.GeneroRepository;
 import pe.edu.iesptecnojuliaca.animeworld.repository.ResenaRepository;
 import pe.edu.iesptecnojuliaca.animeworld.repository.UsuarioRepository;
+import tools.jackson.databind.ObjectMapper;
 
+import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -34,6 +40,8 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
 
 /**
  * Carga inicial idempotente de AnimeWorld.
@@ -44,6 +52,8 @@ import java.util.Map;
  */
 @Component
 public class DataInitializer implements ApplicationRunner {
+
+    private static final Logger log = LoggerFactory.getLogger(DataInitializer.class);
 
     private static final String[] TITULOS_EPISODIOS = {
             "El despertar", "Sombras del pasado", "Un encuentro inesperado", "La decisión",
@@ -60,6 +70,7 @@ public class DataInitializer implements ApplicationRunner {
     private final EntradaListaRepository listas;
     private final ResenaRepository resenas;
     private final PasswordEncoder passwordEncoder;
+    private final ObjectMapper objectMapper = new ObjectMapper();
 
     public DataInitializer(UsuarioRepository usuarios,
                            GeneroRepository generos,
@@ -87,8 +98,9 @@ public class DataInitializer implements ApplicationRunner {
         Map<String, Genero> mapaGeneros = asegurarGeneros();
         Map<String, Estudio> mapaEstudios = new HashMap<>();
         List<SeedAnime> catalogo = catalogoSemilla();
-        sembrarCatalogo(catalogo, mapaGeneros, mapaEstudios);
-        actualizarCatalogo(catalogo, mapaGeneros);
+        Map<String, FichaSeed> dataset = cargarDataset();
+        sembrarCatalogo(catalogo, mapaGeneros, mapaEstudios, dataset);
+        actualizarCatalogo(catalogo, mapaGeneros, dataset);
 
         Usuario admin = usuarios.findByUsernameIgnoreCase("admin")
                 .orElseGet(() -> crearUsuario("Administrador AnimeWorld", "admin",
@@ -118,7 +130,10 @@ public class DataInitializer implements ApplicationRunner {
                 new Genero("Psicológico", "Conflictos mentales, dilemas y giros inesperados.", "#14b8a6", "🧠"),
                 new Genero("Deportes", "Superación, trabajo en equipo y competencia.", "#22c55e", "⚽"),
                 new Genero("Isekai", "Mundos paralelos, reencarnaciones y segundas oportunidades.", "#a78bfa", "🌌"),
-                new Genero("Escolar", "Vida estudiantil, clubes y amistades que marcan una etapa.", "#60a5fa", "🏫")
+                new Genero("Escolar", "Vida estudiantil, clubes y amistades que marcan una etapa.", "#60a5fa", "🏫"),
+                new Genero("Histórico", "Historias ambientadas en épocas y civilizaciones del pasado.", "#d97706", "🏯"),
+                new Genero("Musical", "Relatos donde la música, las bandas y el escenario son protagonistas.", "#ec4899", "🎵"),
+                new Genero("Mecha", "Robots gigantes, tecnología y batallas a gran escala.", "#0ea5e9", "🤖")
         );
         Map<String, Genero> mapa = new HashMap<>();
         for (Genero genero : base) {
@@ -266,7 +281,8 @@ public class DataInitializer implements ApplicationRunner {
         return catalogo;
     }
 
-    private void sembrarCatalogo(List<SeedAnime> catalogo, Map<String, Genero> mapaGeneros, Map<String, Estudio> mapaEstudios) {
+    private void sembrarCatalogo(List<SeedAnime> catalogo, Map<String, Genero> mapaGeneros,
+                                 Map<String, Estudio> mapaEstudios, Map<String, FichaSeed> dataset) {
         for (SeedAnime datos : catalogo) {
             if (animes.findByTituloIgnoreCase(datos.titulo()).isPresent()) {
                 continue;
@@ -295,27 +311,40 @@ public class DataInitializer implements ApplicationRunner {
             anime.setGeneros(generosAnime);
             anime = animes.save(anime);
 
-            int totalEpisodios = Math.min(datos.episodios(), 12);
-            LocalDate inicio = LocalDate.of(datos.anio(), mesInicio(datos.temporada()), 1);
-            List<Episodio> lista = new ArrayList<>();
-            for (int numero = 1; numero <= totalEpisodios; numero++) {
-                Episodio episodio = new Episodio();
-                episodio.setAnime(anime);
-                episodio.setNumero(numero);
-                episodio.setTitulo(datos.tipo() == TipoAnime.PELICULA
-                        ? datos.titulo()
-                        : "Episodio " + numero + ": " + TITULOS_EPISODIOS[(numero - 1) % TITULOS_EPISODIOS.length]);
-                episodio.setSinopsis("Episodio " + numero + " de " + datos.titulo() + ".");
-                episodio.setDuracionMin(datos.duracion());
-                episodio.setFechaEmision(inicio.plusWeeks(numero - 1L));
-                episodio.setImagenUrl("/img/banners/" + datos.slug() + ".jpg");
-                lista.add(episodio);
+            FichaSeed ficha = dataset.get(datos.slug());
+            if (ficha != null && ficha.episodios() != null && !ficha.episodios().isEmpty()) {
+                aplicarFicha(anime, ficha, mapaGeneros);
+            } else {
+                generarEpisodiosSinteticos(anime, datos);
+                if (ficha != null) {
+                    aplicarFicha(anime, ficha, mapaGeneros);
+                }
             }
-            episodios.saveAll(lista);
         }
     }
 
-    private void actualizarCatalogo(List<SeedAnime> catalogo, Map<String, Genero> mapaGeneros) {
+    private void generarEpisodiosSinteticos(Anime anime, SeedAnime datos) {
+        int totalEpisodios = Math.min(datos.episodios(), 12);
+        LocalDate inicio = LocalDate.of(datos.anio(), mesInicio(datos.temporada()), 1);
+        List<Episodio> lista = new ArrayList<>();
+        for (int numero = 1; numero <= totalEpisodios; numero++) {
+            Episodio episodio = new Episodio();
+            episodio.setAnime(anime);
+            episodio.setNumero(numero);
+            episodio.setTitulo(datos.tipo() == TipoAnime.PELICULA
+                    ? datos.titulo()
+                    : "Episodio " + numero + ": " + TITULOS_EPISODIOS[(numero - 1) % TITULOS_EPISODIOS.length]);
+            episodio.setSinopsis("Episodio " + numero + " de " + datos.titulo() + ".");
+            episodio.setDuracionMin(datos.duracion());
+            episodio.setFechaEmision(inicio.plusWeeks(numero - 1L));
+            episodio.setImagenUrl("/img/banners/" + datos.slug() + ".jpg");
+            lista.add(episodio);
+        }
+        episodios.saveAll(lista);
+    }
+
+    private void actualizarCatalogo(List<SeedAnime> catalogo, Map<String, Genero> mapaGeneros,
+                                    Map<String, FichaSeed> dataset) {
         for (SeedAnime datos : catalogo) {
             animes.findByTituloIgnoreCase(datos.titulo()).ifPresent(anime -> {
                 String portada = "/img/portadas/" + datos.slug() + ".jpg";
@@ -343,24 +372,211 @@ public class DataInitializer implements ApplicationRunner {
                         cambios = true;
                     }
                 }
+
+                FichaSeed ficha = dataset.get(datos.slug());
+                if (ficha != null) {
+                    if (ficha.malId() != null && !ficha.malId().equals(anime.getMalId())) {
+                        anime.setMalId(ficha.malId());
+                        cambios = true;
+                    }
+                    if (ficha.generosNuevos() != null) {
+                        for (String nombreGenero : ficha.generosNuevos()) {
+                            Genero genero = mapaGeneros.get(nombreGenero);
+                            if (genero != null && anime.getGeneros().add(genero)) {
+                                cambios = true;
+                            }
+                        }
+                    }
+                    String json = escribirJson(ficha.ficha());
+                    if (json != null && !json.equals(anime.getFichaJson())) {
+                        anime.setFichaJson(json);
+                        cambios = true;
+                    }
+                }
                 if (cambios) {
                     animes.save(anime);
                 }
 
-                List<Episodio> lista = episodios.findByAnimeIdOrderByNumeroAsc(anime.getId());
-                boolean cambiosEpisodios = false;
-                for (Episodio episodio : lista) {
-                    if (episodio.getImagenUrl() == null || episodio.getImagenUrl().isBlank()
-                            || episodio.getImagenUrl().equals(bannerAnterior)) {
-                        episodio.setImagenUrl(banner);
-                        cambiosEpisodios = true;
+                if (ficha != null && ficha.episodios() != null && !ficha.episodios().isEmpty()) {
+                    sincronizarEpisodios(anime, ficha.episodios());
+                } else {
+                    List<Episodio> lista = episodios.findByAnimeIdOrderByNumeroAsc(anime.getId());
+                    boolean cambiosEpisodios = false;
+                    for (Episodio episodio : lista) {
+                        if (episodio.getImagenUrl() == null || episodio.getImagenUrl().isBlank()
+                                || episodio.getImagenUrl().equals(bannerAnterior)) {
+                            episodio.setImagenUrl(banner);
+                            cambiosEpisodios = true;
+                        }
                     }
-                }
-                if (cambiosEpisodios) {
-                    episodios.saveAll(lista);
+                    if (cambiosEpisodios) {
+                        episodios.saveAll(lista);
+                    }
                 }
             });
         }
+    }
+
+    private void aplicarFicha(Anime anime, FichaSeed datos, Map<String, Genero> mapaGeneros) {
+        boolean cambios = false;
+        if (datos.malId() != null && !datos.malId().equals(anime.getMalId())) {
+            anime.setMalId(datos.malId());
+            cambios = true;
+        }
+        if (datos.generosNuevos() != null) {
+            for (String nombreGenero : datos.generosNuevos()) {
+                Genero genero = mapaGeneros.get(nombreGenero);
+                if (genero != null && anime.getGeneros().add(genero)) {
+                    cambios = true;
+                }
+            }
+        }
+        String json = escribirJson(datos.ficha());
+        if (json != null && !json.equals(anime.getFichaJson())) {
+            anime.setFichaJson(json);
+            cambios = true;
+        }
+        if (cambios) {
+            animes.save(anime);
+        }
+        if (datos.episodios() != null && !datos.episodios().isEmpty()) {
+            sincronizarEpisodios(anime, datos.episodios());
+        }
+    }
+
+    /**
+     * Sincroniza los episodios reales del dataset sin duplicar filas: actualiza los
+     * existentes por número, inserta los que falten y elimina los sobrantes.
+     */
+    private void sincronizarEpisodios(Anime anime, List<EpisodioSeed> semilla) {
+        List<Episodio> actuales = episodios.findByAnimeIdOrderByNumeroAsc(anime.getId());
+        Map<Integer, Episodio> porNumero = new HashMap<>();
+        for (Episodio episodio : actuales) {
+            porNumero.put(episodio.getNumero(), episodio);
+        }
+        Set<Integer> numerosSemilla = new HashSet<>();
+        List<Episodio> guardar = new ArrayList<>();
+        for (EpisodioSeed dato : semilla) {
+            if (dato.numero() == null || dato.numero() < 1 || !numerosSemilla.add(dato.numero())) {
+                continue;
+            }
+            Episodio episodio = porNumero.get(dato.numero());
+            boolean cambio = false;
+            if (episodio == null) {
+                episodio = new Episodio();
+                episodio.setAnime(anime);
+                episodio.setNumero(dato.numero());
+                cambio = true;
+            }
+            String titulo = dato.titulo() == null || dato.titulo().isBlank()
+                    ? "Episodio " + dato.numero() : recortar(dato.titulo(), 160);
+            if (!Objects.equals(episodio.getTitulo(), titulo)) {
+                episodio.setTitulo(titulo);
+                cambio = true;
+            }
+            String sinopsis = dato.sinopsis() == null ? null : recortar(dato.sinopsis(), 1000);
+            if (!Objects.equals(episodio.getSinopsis(), sinopsis)) {
+                episodio.setSinopsis(sinopsis);
+                cambio = true;
+            }
+            Integer duracion = dato.duracionMin() == null ? anime.getDuracionMin() : dato.duracionMin();
+            if (!Objects.equals(episodio.getDuracionMin(), duracion)) {
+                episodio.setDuracionMin(duracion);
+                cambio = true;
+            }
+            LocalDate fecha = parsearFecha(dato.fechaEmision());
+            if (!Objects.equals(episodio.getFechaEmision(), fecha)) {
+                episodio.setFechaEmision(fecha);
+                cambio = true;
+            }
+            String imagen = dato.imagenUrl() == null || dato.imagenUrl().isBlank()
+                    ? anime.getBannerUrl() : dato.imagenUrl();
+            if (!Objects.equals(episodio.getImagenUrl(), imagen)) {
+                episodio.setImagenUrl(imagen);
+                cambio = true;
+            }
+            if (cambio) {
+                guardar.add(episodio);
+            }
+        }
+        List<Episodio> eliminar = actuales.stream()
+                .filter(e -> !numerosSemilla.contains(e.getNumero()))
+                .toList();
+        if (!eliminar.isEmpty()) {
+            episodios.deleteAll(eliminar);
+            episodios.flush();
+        }
+        if (!guardar.isEmpty()) {
+            episodios.saveAll(guardar);
+        }
+    }
+
+    private LocalDate parsearFecha(String fecha) {
+        if (fecha == null || fecha.isBlank()) {
+            return null;
+        }
+        try {
+            return LocalDate.parse(fecha.trim());
+        } catch (Exception ex) {
+            return null;
+        }
+    }
+
+    private String recortar(String texto, int maximo) {
+        String limpio = texto.trim();
+        return limpio.length() <= maximo ? limpio : limpio.substring(0, maximo - 1).stripTrailing() + "…";
+    }
+
+    private String escribirJson(FichaAnimeDto ficha) {
+        if (ficha == null) {
+            return null;
+        }
+        try {
+            return objectMapper.writeValueAsString(ficha);
+        } catch (Exception ex) {
+            log.warn("No se pudo serializar la ficha de anime: {}", ex.getMessage());
+            return null;
+        }
+    }
+
+    private Map<String, FichaSeed> cargarDataset() {
+        ClassPathResource recurso = new ClassPathResource("datos/fichas.json");
+        if (!recurso.exists()) {
+            return Map.of();
+        }
+        try (var entrada = recurso.getInputStream()) {
+            String contenido = new String(entrada.readAllBytes(), StandardCharsets.UTF_8);
+            DatasetFichas dataset = objectMapper.readValue(contenido, DatasetFichas.class);
+            if (dataset == null || dataset.animes() == null) {
+                return Map.of();
+            }
+            return dataset.animes();
+        } catch (Exception ex) {
+            log.warn("No se pudo leer datos/fichas.json: {}", ex.getMessage());
+            return Map.of();
+        }
+    }
+
+    record DatasetFichas(Map<String, FichaSeed> animes) {
+    }
+
+    record FichaSeed(
+            String titulo,
+            Long malId,
+            List<String> generosNuevos,
+            FichaAnimeDto ficha,
+            List<EpisodioSeed> episodios
+    ) {
+    }
+
+    record EpisodioSeed(
+            Integer numero,
+            String titulo,
+            String sinopsis,
+            Integer duracionMin,
+            String fechaEmision,
+            String imagenUrl
+    ) {
     }
 
     private void sembrarActividadDemo(Usuario demo, Usuario admin) {

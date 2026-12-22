@@ -9,6 +9,12 @@ public record InicioDto(
         List<AnimeResumenDto> temporada,
         List<AnimeResumenDto> recientes,
         List<GeneroDto> generos,
-        EstadisticasDto estadisticas
+        EstadisticasDto estadisticas,
+        List<AnimeResumenDto> hero,
+        List<AnimeResumenDto> tendencias,
+        List<AnimeResumenDto> proximosEstrenos,
+        List<AnimeResumenDto> recomendados,
+        List<AnimeResumenDto> popularesHistoricos,
+        List<GeneroSeccionDto> generosDestacados
 ) {
 }

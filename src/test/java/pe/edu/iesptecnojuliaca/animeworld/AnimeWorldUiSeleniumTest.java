@@ -5,6 +5,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -106,7 +107,7 @@ class AnimeWorldUiSeleniumTest {
         assertFalse(driver.findElement(By.cssSelector("#hero-contenido .hero-titulo")).getText().isBlank());
         esperarCantidadMinima(By.cssSelector("#grid-populares .tarjeta-anime"), 6);
         assertTrue(contar(By.cssSelector("#grid-mejor-valorados .tarjeta-anime, #grid-valorados .tarjeta-anime")) >= 1);
-        assertEquals(15, contar(By.cssSelector("#grid-generos .chip-genero")));
+        assertEquals(18, contar(By.cssSelector("#grid-generos .chip-genero")));
         esperarCantidadMinima(By.cssSelector("#grid-temporada .tarjeta-anime"), 1);
         assertFalse(driver.findElement(By.id("nav-admin")).isDisplayed(),
                 "El enlace de administración debe estar oculto para invitados");
@@ -120,9 +121,14 @@ class AnimeWorldUiSeleniumTest {
         hacerClic(By.cssSelector("#form-filtros button[type='submit']"));
         espera.until(ExpectedConditions.urlContains("q=Frieren"));
         espera.until(d -> {
-            List<WebElement> tarjetas = d.findElements(By.cssSelector("#grid-resultados .tarjeta-anime"));
-            return tarjetas.size() >= 1 && tarjetas.stream()
-                    .allMatch(t -> t.getText().toLowerCase().contains("frieren"));
+            try {
+                List<WebElement> tarjetas = d.findElements(By.cssSelector("#grid-resultados .tarjeta-anime"));
+                return tarjetas.size() >= 1 && tarjetas.stream()
+                        .allMatch(t -> t.getText().toLowerCase().contains("frieren"));
+            } catch (StaleElementReferenceException e) {
+                // La búsqueda en tiempo real puede volver a pintar la grilla mientras se lee.
+                return false;
+            }
         });
         espera.until(ExpectedConditions.textToBePresentInElementLocated(By.id("resumen-resultados"), "animes encontrados"));
         assertTrue(contar(By.cssSelector("#grid-resultados .tarjeta-anime")) <= 3);
@@ -252,11 +258,11 @@ class AnimeWorldUiSeleniumTest {
         espera.until(ExpectedConditions.urlContains("/admin.html"));
         esperarCantidadMinima(By.cssSelector("#admin-stats .stat"), 6);
         esperarCantidadMinima(By.cssSelector("#tbody-animes tr"), 125);
-        assertEquals("15", driver.findElements(By.cssSelector("#admin-stats .stat-numero")).get(1).getText());
+        assertEquals("18", driver.findElements(By.cssSelector("#admin-stats .stat-numero")).get(1).getText());
 
         hacerClic(By.cssSelector("#admin-tabs [data-tab='generos']"));
         espera.until(ExpectedConditions.visibilityOfElementLocated(By.id("panel-generos")));
-        esperarCantidadMinima(By.cssSelector("#lista-admin-generos .genero-fila"), 15);
+        esperarCantidadMinima(By.cssSelector("#lista-admin-generos .genero-fila"), 18);
 
         hacerClic(By.cssSelector("#admin-tabs [data-tab='animes']"));
         espera.until(ExpectedConditions.visibilityOfElementLocated(By.id("panel-animes")));

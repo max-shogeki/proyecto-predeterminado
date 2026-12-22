@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Comunidad AnimeWorld: reseñas, calificaciones, opiniones y puntuaciones de la comunidad sobre los animes del catálogo.">
+    <meta name="theme-color" content="#05070f">
+    <meta name="color-scheme" content="dark">
+    <title>Comunidad — AnimeWorld</title>
+    <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-pagina="comunidad">
+<a class="saltar-contenido" href="#contenido-principal">Saltar al contenido principal</a>
+
+<header class="cabecera" id="cabecera">
+    <div class="cabecera-interna">
+        <a class="marca" href="/index.html" aria-label="AnimeWorld, ir al inicio">
+            <img src="/img/logo.svg" alt="" class="marca-logo" width="42" height="42">
+            <span class="marca-texto">Anime<span>World</span></span>
+        </a>
+        <nav class="menu" id="menu-principal" aria-label="Menú principal">
+            <a class="nav-link" href="/index.html" data-nav="inicio">Inicio</a>
+            <a class="nav-link" href="/explorar.html" data-nav="explorar">Explorar</a>
+            <a class="nav-link" href="/mi-lista.html" data-nav="lista">Mi lista</a>
+            <a class="nav-link" href="/favoritos.html" data-nav="favoritos">Favoritos</a>
+            <a class="nav-link" href="/comunidad.html" data-nav="comunidad">Comunidad</a>
+            <a class="nav-link" href="/perfil.html" data-nav="perfil">Perfil</a>
+            <a class="nav-link nav-admin" href="/admin.html" data-nav="admin" id="nav-admin" hidden>Admin</a>
+        </nav>
+        <div class="zona-usuario" id="zona-usuario"></div>
+        <button class="btn-menu" id="btn-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">☰</button>
+    </div>
+</header>
+
+<main id="contenido-principal" tabindex="-1">
+    <div class="contenedor">
+        <section class="comunidad-hero" id="comunidad-hero" aria-label="Comunidad AnimeWorld">
+            <div class="comunidad-hero-fondo" aria-hidden="true"></div>
+            <div class="comunidad-hero-contenido">
+                <span class="hero-etiqueta">💬 Comunidad AnimeWorld</span>
+                <h1>Opiniones que <span class="texto-gradiente">conectan</span> historias</h1>
+                <p>Descubre las reseñas, calificaciones y puntuaciones que la comunidad comparte sobre cada anime del catálogo. Tu opinión también cuenta.</p>
+                <div class="hero-acciones">
+                    <a class="boton primario" href="/explorar.html">Elegir un anime para reseñar</a>
+                    <a class="boton secundario" href="/mi-lista.html">Ver mi seguimiento</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="estadisticas-grid" id="comunidad-stats" aria-label="Estadísticas de la comunidad">
+            <div class="stat"><span class="stat-icono">💬</span><span class="stat-numero">…</span><span class="stat-etiqueta">Reseñas publicadas</span></div>
+            <div class="stat"><span class="stat-icono">👥</span><span class="stat-numero">…</span><span class="stat-etiqueta">Usuarios registrados</span></div>
+            <div class="stat"><span class="stat-icono">⭐</span><span class="stat-numero">…</span><span class="stat-etiqueta">Nota media de reseñas</span></div>
+            <div class="stat"><span class="stat-icono">🎬</span><span class="stat-numero">…</span><span class="stat-etiqueta">Animes reseñables</span></div>
+        </div>
+
+        <section class="seccion" id="seccion-comunidad-resenas" aria-labelledby="titulo-comunidad-resenas">
+            <div class="seccion-cabecera">
+                <div>
+                    <h2 class="titulo-seccion" id="titulo-comunidad-resenas">Últimas reseñas de la comunidad</h2>
+                    <p class="subtitulo-seccion">Opiniones recientes, con su calificación y el anime al que pertenecen.</p>
+                </div>
+                <a class="enlace-ver-todo" href="/explorar.html?orden=puntuacion">Mejor valorados</a>
+            </div>
+            <div class="comunidad-resenas" id="comunidad-resenas" aria-live="polite"></div>
+        </section>
+
+        <section class="seccion" id="seccion-comunidad-top" aria-labelledby="titulo-comunidad-top">
+            <div class="seccion-cabecera">
+                <div>
+                    <h2 class="titulo-seccion" id="titulo-comunidad-top">Favoritos de la comunidad</h2>
+                    <p class="subtitulo-seccion">Los animes mejor puntuados por la crítica y la comunidad de AnimeWorld.</p>
+                </div>
+                <a class="enlace-ver-todo" href="/explorar.html?orden=puntuacion">Ver ranking completo</a>
+            </div>
+            <div class="grid-animes" id="comunidad-top" aria-live="polite"></div>
+        </section>
+
+        <section class="banda-cta" id="comunidad-cta" aria-label="Invita a participar">
+            <div>
+                <h2>¿Qué anime te marcó?</h2>
+                <p>Entra en su ficha, puntúalo del 1 al 10 y escribe una reseña para ayudar a otras personas a descubrirlo.</p>
+            </div>
+            <div class="hero-acciones">
+                <a class="boton primario" href="/explorar.html">Explorar animes</a>
+                <a class="boton secundario" href="/perfil.html">Mi perfil</a>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer class="pie">
+    <div class="pie-interno">
+        <div>
+            <a class="marca" href="/index.html" aria-label="AnimeWorld">
+                <img src="/img/logo.svg" alt="" class="marca-logo" width="40" height="40">
+                <span class="marca-texto">Anime<span>World</span></span>
+            </a>
+            <p>Plataforma académica para explorar, seguir y reseñar anime. Construida con Spring Boot 4, Java 21, H2, Spring Security y una interfaz web accesible.</p>
+        </div>
+        <div>
+            <h3>Explorar</h3>
+            <ul>
+                <li><a href="/explorar.html">Catálogo completo</a></li>
+                <li><a href="/explorar.html?estado=EN_EMISION">Animes en emisión</a></li>
+                <li><a href="/explorar.html?orden=puntuacion">Mejor valorados</a></li>
+                <li><a href="/comunidad.html">Comunidad</a></li>
+                <li><a href="/ayuda.html">Ayuda y API</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>Mi cuenta</h3>
+            <ul>
+                <li><a href="/login.html">Iniciar sesión</a></li>
+                <li><a href="/registro.html">Crear cuenta</a></li>
+                <li><a href="/mi-lista.html">Mi lista</a></li>
+                <li><a href="/favoritos.html">Mis favoritos</a></li>
+                <li><a href="/comunidad.html">Comunidad</a></li>
+                <li><a href="/perfil.html">Mi perfil</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="pie-legal">© 2026 AnimeWorld · Proyecto académico del IESTP Manuel Núñez Butrón · Datos de referencia de MyAnimeList, AniList y Kitsu con fines educativos</div>
+</footer>
+
+<script src="/js/comun.js" defer></script>
+<script src="/js/comunidad.js" defer></script>
+</body>
+</html>

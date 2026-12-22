@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mi perfil de AnimeWorld: favoritos, animes vistos, progreso de episodios, reseñas y configuración de cuenta.">
+    <meta name="theme-color" content="#05070f">
+    <meta name="color-scheme" content="dark">
+    <title>Mi perfil — AnimeWorld</title>
+    <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-pagina="perfil">
+<a class="saltar-contenido" href="#contenido-principal">Saltar al contenido principal</a>
+
+<header class="cabecera" id="cabecera">
+    <div class="cabecera-interna">
+        <a class="marca" href="/index.html" aria-label="AnimeWorld, ir al inicio">
+            <img src="/img/logo.svg" alt="" class="marca-logo" width="42" height="42">
+            <span class="marca-texto">Anime<span>World</span></span>
+        </a>
+        <nav class="menu" id="menu-principal" aria-label="Menú principal">
+            <a class="nav-link" href="/index.html" data-nav="inicio">Inicio</a>
+            <a class="nav-link" href="/explorar.html" data-nav="explorar">Explorar</a>
+            <a class="nav-link" href="/mi-lista.html" data-nav="lista">Mi lista</a>
+            <a class="nav-link" href="/favoritos.html" data-nav="favoritos">Favoritos</a>
+            <a class="nav-link" href="/comunidad.html" data-nav="comunidad">Comunidad</a>
+            <a class="nav-link" href="/perfil.html" data-nav="perfil">Perfil</a>
+            <a class="nav-link nav-admin" href="/admin.html" data-nav="admin" id="nav-admin" hidden>Admin</a>
+        </nav>
+        <div class="zona-usuario" id="zona-usuario"></div>
+        <button class="btn-menu" id="btn-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">☰</button>
+    </div>
+</header>
+
+<main id="contenido-principal" tabindex="-1">
+    <div class="contenedor">
+        <section class="perfil-hero" id="perfil-hero" aria-label="Datos del perfil">
+            <div class="perfil-hero-fondo" id="perfil-hero-fondo" aria-hidden="true"></div>
+            <div class="perfil-hero-contenido">
+                <div class="perfil-avatar" id="perfil-avatar-wrap">
+                    <img id="perfil-avatar-img" src="/img/avatar-default.svg" alt="Avatar del usuario">
+                </div>
+                <div class="perfil-identidad">
+                    <span class="hero-etiqueta">Perfil de AnimeWorld</span>
+                    <h1 id="perfil-nombre-visible">Cargando perfil…</h1>
+                    <p class="perfil-username" id="perfil-username"></p>
+                    <p class="perfil-bio" id="perfil-bio-visible">Sin biografía todavía. Cuéntanos qué tipo de anime te gusta.</p>
+                </div>
+                <div class="perfil-hero-acciones">
+                    <button type="button" class="boton primario" id="btn-ir-config">Editar perfil</button>
+                    <a class="boton secundario" href="/mi-lista.html">Gestionar mi lista</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="estadisticas-grid" id="perfil-stats" aria-label="Estadísticas personales">
+            <div class="stat"><span class="stat-icono">♥</span><span class="stat-numero">…</span><span class="stat-etiqueta">Favoritos</span></div>
+            <div class="stat"><span class="stat-icono">📚</span><span class="stat-numero">…</span><span class="stat-etiqueta">En mi lista</span></div>
+            <div class="stat"><span class="stat-icono">✅</span><span class="stat-numero">…</span><span class="stat-etiqueta">Completados</span></div>
+            <div class="stat"><span class="stat-icono">📺</span><span class="stat-numero">…</span><span class="stat-etiqueta">Episodios vistos</span></div>
+            <div class="stat"><span class="stat-icono">💬</span><span class="stat-numero">…</span><span class="stat-etiqueta">Mis reseñas</span></div>
+        </div>
+
+        <div class="tabs" id="perfil-tabs" role="tablist" aria-label="Secciones del perfil">
+            <button type="button" role="tab" class="tab activo" data-panel="favoritos" aria-selected="true">♥ Favoritos</button>
+            <button type="button" role="tab" class="tab" data-panel="lista" aria-selected="false">▶️ Vistos y progreso</button>
+            <button type="button" role="tab" class="tab" data-panel="resenas" aria-selected="false">💬 Mis reseñas</button>
+            <button type="button" role="tab" class="tab" data-panel="config" aria-selected="false">⚙️ Configuración</button>
+        </div>
+
+        <section class="panel perfil-panel" id="panel-favoritos" role="tabpanel" aria-label="Favoritos">
+            <h2><span aria-hidden="true">♥</span> Mis animes favoritos</h2>
+            <div class="grid-animes" id="perfil-favoritos" aria-live="polite"></div>
+        </section>
+
+        <section class="panel perfil-panel" id="panel-lista" role="tabpanel" aria-label="Vistos y progreso" hidden>
+            <h2><span aria-hidden="true">▶️</span> Vistos, pendientes y progreso</h2>
+            <div class="perfil-lista" id="perfil-lista" aria-live="polite"></div>
+        </section>
+
+        <section class="panel perfil-panel" id="panel-resenas" role="tabpanel" aria-label="Mis reseñas" hidden>
+            <h2><span aria-hidden="true">💬</span> Mis reseñas y puntuaciones</h2>
+            <div class="resenas-lista" id="perfil-resenas" aria-live="polite"></div>
+        </section>
+
+        <section class="panel perfil-panel" id="panel-config" role="tabpanel" aria-label="Configuración del perfil" hidden>
+            <h2><span aria-hidden="true">⚙️</span> Configuración de mi perfil</h2>
+            <p class="subtitulo-seccion" style="margin-bottom:1rem">Actualiza tu nombre visible, tu avatar y tu biografía. Los cambios se guardan en tu cuenta y permanecen al cerrar sesión.</p>
+            <div id="perfil-mensaje" class="mensaje-error oculto" role="alert" style="margin-bottom:0.8rem"></div>
+            <form id="form-perfil" novalidate>
+                <div class="form-grid">
+                    <div class="campo">
+                        <label for="perfil-nombre">Nombre visible</label>
+                        <input type="text" id="perfil-nombre" required minlength="2" maxlength="80" placeholder="Tu nombre">
+                    </div>
+                    <div class="campo">
+                        <label for="perfil-avatar">URL del avatar (opcional)</label>
+                        <input type="text" id="perfil-avatar" maxlength="400" placeholder="/img/avatar-default.svg">
+                    </div>
+                    <div class="campo campo-ancho">
+                        <label for="perfil-bio">Biografía</label>
+                        <textarea id="perfil-bio" maxlength="400" placeholder="Cuéntanos qué tipo de anime te gusta…"></textarea>
+                    </div>
+                </div>
+                <div class="modal-acciones">
+                    <button type="submit" class="boton primario">Guardar cambios</button>
+                </div>
+            </form>
+        </section>
+    </div>
+</main>
+
+<footer class="pie">
+    <div class="pie-interno">
+        <div>
+            <a class="marca" href="/index.html" aria-label="AnimeWorld">
+                <img src="/img/logo.svg" alt="" class="marca-logo" width="40" height="40">
+                <span class="marca-texto">Anime<span>World</span></span>
+            </a>
+            <p>Plataforma académica para explorar, seguir y reseñar anime. Construida con Spring Boot 4, Java 21, H2, Spring Security y una interfaz web accesible.</p>
+        </div>
+        <div>
+            <h3>Explorar</h3>
+            <ul>
+                <li><a href="/explorar.html">Catálogo completo</a></li>
+                <li><a href="/explorar.html?estado=EN_EMISION">Animes en emisión</a></li>
+                <li><a href="/explorar.html?orden=puntuacion">Mejor valorados</a></li>
+                <li><a href="/comunidad.html">Comunidad</a></li>
+                <li><a href="/ayuda.html">Ayuda y API</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>Mi cuenta</h3>
+            <ul>
+                <li><a href="/login.html">Iniciar sesión</a></li>
+                <li><a href="/registro.html">Crear cuenta</a></li>
+                <li><a href="/mi-lista.html">Mi lista</a></li>
+                <li><a href="/favoritos.html">Mis favoritos</a></li>
+                <li><a href="/comunidad.html">Comunidad</a></li>
+                <li><a href="/perfil.html">Mi perfil</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="pie-legal">© 2026 AnimeWorld · Proyecto académico del IESTP Manuel Núñez Butrón · Datos de referencia de MyAnimeList, AniList y Kitsu con fines educativos</div>
+</footer>
+
+<script src="/js/comun.js" defer></script>
+<script src="/js/perfil.js" defer></script>
+</body>
+</html>

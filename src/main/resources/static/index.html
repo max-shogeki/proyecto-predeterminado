@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="AnimeWorld: explora catálogo de anime, descubre tendencias, guarda favoritos, sigue tu progreso y comparte reseñas.">
+    <meta name="description" content="AnimeWorld: explora un catálogo de 125 animes con fichas completas, personajes, galerías, tendencias, filtros avanzados, favoritos, seguimiento y comunidad.">
     <meta name="theme-color" content="#05070f">
     <meta name="color-scheme" content="dark">
     <meta property="og:title" content="AnimeWorld — Tu universo de anime">
@@ -27,6 +27,8 @@
             <a class="nav-link" href="/explorar.html" data-nav="explorar">Explorar</a>
             <a class="nav-link" href="/mi-lista.html" data-nav="lista">Mi lista</a>
             <a class="nav-link" href="/favoritos.html" data-nav="favoritos">Favoritos</a>
+            <a class="nav-link" href="/comunidad.html" data-nav="comunidad">Comunidad</a>
+            <a class="nav-link" href="/perfil.html" data-nav="perfil">Perfil</a>
             <a class="nav-link nav-admin" href="/admin.html" data-nav="admin" id="nav-admin" hidden>Admin</a>
         </nav>
         <div class="zona-usuario" id="zona-usuario"></div>
@@ -36,11 +38,12 @@
 
 <main id="contenido-principal" tabindex="-1">
     <div class="contenedor">
-        <section class="hero" id="hero" aria-label="Anime destacado">
+        <section class="hero" id="hero" aria-label="Anime destacado" aria-roledescription="carrusel">
             <div class="hero-fondo" id="hero-fondo" aria-hidden="true"></div>
-            <div class="hero-contenido" id="hero-contenido">
+            <div class="hero-contenido" id="hero-contenido" aria-live="polite">
                 <div class="hero-cargando">Cargando recomendación destacada…</div>
             </div>
+            <div class="hero-controles" id="hero-controles" aria-label="Controles del carrusel"></div>
         </section>
 
         <div class="estadisticas-grid" id="estadisticas-inicio" aria-label="Estadísticas de AnimeWorld">
@@ -66,10 +69,12 @@
             <div class="seccion-cabecera">
                 <div>
                     <h2 class="titulo-seccion" id="titulo-generos">Explora por género</h2>
-                    <p class="subtitulo-seccion">Encuentra historias según tu estado de ánimo.</p>
+                    <p class="subtitulo-seccion">18 géneros con sus animes e imágenes para encontrar tu próxima historia.</p>
                 </div>
+                <a class="enlace-ver-todo" href="/explorar.html">Abrir filtros</a>
             </div>
             <div class="grid-generos" id="grid-generos"></div>
+            <div class="generos-destacados" id="generos-destacados" aria-live="polite"></div>
         </section>
 
         <section class="seccion" id="seccion-valorados" aria-labelledby="titulo-valorados">
@@ -105,6 +110,39 @@
             <div class="grid-animes" id="grid-recientes" aria-live="polite"></div>
         </section>
 
+        <section class="seccion" id="seccion-proximos" aria-labelledby="titulo-proximos">
+            <div class="seccion-cabecera">
+                <div>
+                    <h2 class="titulo-seccion" id="titulo-proximos">Próximos estrenos</h2>
+                    <p class="subtitulo-seccion">Títulos anunciados y continuaciones que están por llegar.</p>
+                </div>
+                <a class="enlace-ver-todo" href="/explorar.html?estado=PROXIMAMENTE">Ver próximos</a>
+            </div>
+            <div class="grid-animes" id="grid-proximos" aria-live="polite"></div>
+        </section>
+
+        <section class="seccion" id="seccion-recomendados" aria-labelledby="titulo-recomendados">
+            <div class="seccion-cabecera">
+                <div>
+                    <h2 class="titulo-seccion" id="titulo-recomendados">Recomendados para ti</h2>
+                    <p class="subtitulo-seccion">Selección personalizada según tus favoritos, tu lista y las mejores notas.</p>
+                </div>
+                <a class="enlace-ver-todo" href="/explorar.html?orden=puntuacion">Descubrir más</a>
+            </div>
+            <div class="grid-animes" id="grid-recomendados" aria-live="polite"></div>
+        </section>
+
+        <section class="seccion" id="seccion-historicos" aria-labelledby="titulo-historicos">
+            <div class="seccion-cabecera">
+                <div>
+                    <h2 class="titulo-seccion" id="titulo-historicos">Populares históricos</h2>
+                    <p class="subtitulo-seccion">Clásicos y fenómenos que marcaron generaciones y siguen vigentes.</p>
+                </div>
+                <a class="enlace-ver-todo" href="/explorar.html?orden=popularidad">Ver popularidad</a>
+            </div>
+            <div class="grid-animes" id="grid-historicos" aria-live="polite"></div>
+        </section>
+
         <section class="banda-cta" id="banda-cta" aria-label="Invitación a registrarse">
             <div>
                 <h2>Lleva tu lista de anime al siguiente nivel</h2>
@@ -133,6 +171,7 @@
                 <li><a href="/explorar.html">Catálogo completo</a></li>
                 <li><a href="/explorar.html?estado=EN_EMISION">Animes en emisión</a></li>
                 <li><a href="/explorar.html?orden=puntuacion">Mejor valorados</a></li>
+                <li><a href="/comunidad.html">Comunidad</a></li>
                 <li><a href="/ayuda.html">Ayuda y API</a></li>
             </ul>
         </div>
@@ -143,10 +182,12 @@
                 <li><a href="/registro.html">Crear cuenta</a></li>
                 <li><a href="/mi-lista.html">Mi lista</a></li>
                 <li><a href="/favoritos.html">Mis favoritos</a></li>
+                <li><a href="/comunidad.html">Comunidad</a></li>
+                <li><a href="/perfil.html">Mi perfil</a></li>
             </ul>
         </div>
     </div>
-    <div class="pie-legal">© 2026 AnimeWorld · Proyecto académico del IESTP Manuel Núñez Butrón · Datos de demostración con fines educativos</div>
+    <div class="pie-legal">© 2026 AnimeWorld · Proyecto académico del IESTP Manuel Núñez Butrón · Datos de referencia de MyAnimeList, AniList y Kitsu con fines educativos</div>
 </footer>
 
 <script src="/js/comun.js" defer></script>

@@ -4,7 +4,6 @@ import jakarta.persistence.criteria.Join;
 import jakarta.persistence.criteria.Predicate;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
@@ -16,11 +15,15 @@ import pe.edu.iesptecnojuliaca.animeworld.dto.EntradaListaDto;
 import pe.edu.iesptecnojuliaca.animeworld.dto.EpisodioDto;
 import pe.edu.iesptecnojuliaca.animeworld.dto.EstadisticasDto;
 import pe.edu.iesptecnojuliaca.animeworld.dto.EstudioDto;
+import pe.edu.iesptecnojuliaca.animeworld.dto.FichaAnimeDto;
 import pe.edu.iesptecnojuliaca.animeworld.dto.FiltrosCatalogoDto;
 import pe.edu.iesptecnojuliaca.animeworld.dto.GeneroDto;
+import pe.edu.iesptecnojuliaca.animeworld.dto.GeneroSeccionDto;
 import pe.edu.iesptecnojuliaca.animeworld.dto.InicioDto;
 import pe.edu.iesptecnojuliaca.animeworld.dto.PaginaDto;
+import pe.edu.iesptecnojuliaca.animeworld.dto.RelacionDto;
 import pe.edu.iesptecnojuliaca.animeworld.dto.ResenaDto;
+import pe.edu.iesptecnojuliaca.animeworld.dto.TemporadaDto;
 import pe.edu.iesptecnojuliaca.animeworld.exception.RecursoNoEncontradoException;
 import pe.edu.iesptecnojuliaca.animeworld.exception.ReglaNegocioException;
 import pe.edu.iesptecnojuliaca.animeworld.model.Anime;
@@ -40,6 +43,7 @@ import pe.edu.iesptecnojuliaca.animeworld.repository.FavoritoRepository;
 import pe.edu.iesptecnojuliaca.animeworld.repository.GeneroRepository;
 import pe.edu.iesptecnojuliaca.animeworld.repository.ResenaRepository;
 import pe.edu.iesptecnojuliaca.animeworld.repository.UsuarioRepository;
+import tools.jackson.databind.ObjectMapper;
 
 import java.time.Instant;
 import java.time.LocalDate;
@@ -47,6 +51,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -56,6 +61,7 @@ import java.util.Set;
 public class AnimeService {
 
     private static final int TAMANO_MAXIMO = 48;
+    private final ObjectMapper objectMapper = new ObjectMapper();
 
     private final AnimeRepository animes;
     private final FavoritoRepository favoritos;
@@ -87,12 +93,26 @@ public class AnimeService {
         this.generoService = generoService;
     }
 
+    /**
+     * Firma histórica usada por JikanService y sus pruebas.
+     */
     @Transactional(readOnly = true)
     public PaginaDto<AnimeResumenDto> buscar(String q, Long generoId, String estado, String tipo,
                                              Integer anio, String orden, int pagina, int tamano,
                                              Long usuarioId) {
+        return buscar(q, generoId, estado, tipo, anio, null, null, null, null,
+                orden, pagina, tamano, usuarioId);
+    }
+
+    @Transactional(readOnly = true)
+    public PaginaDto<AnimeResumenDto> buscar(String q, Long generoId, String estado, String tipo,
+                                             Integer anio, String temporada, Long estudioId,
+                                             Double puntuacionMin, Long popularidadMin,
+                                             String orden, int pagina, int tamano,
+                                             Long usuarioId) {
         EstadoAnime estadoFiltro = parsearEnum(EstadoAnime.class, estado, "estado");
         TipoAnime tipoFiltro = parsearEnum(TipoAnime.class, tipo, "tipo");
+        Temporada temporadaFiltro = parsearEnum(Temporada.class, temporada, "temporada");
 
         int paginaSegura = Math.max(0, pagina);
         int tamanoSeguro = Math.min(TAMANO_MAXIMO, Math.max(1, tamano));
@@ -119,8 +139,20 @@ public class AnimeService {
             if (tipoFiltro != null) {
                 condiciones.add(cb.equal(root.get("tipo"), tipoFiltro));
             }
+            if (temporadaFiltro != null) {
+                condiciones.add(cb.equal(root.get("temporada"), temporadaFiltro));
+            }
             if (anio != null) {
                 condiciones.add(cb.equal(root.get("anio"), anio));
+            }
+            if (estudioId != null) {
+                condiciones.add(cb.equal(root.get("estudio").get("id"), estudioId));
+            }
+            if (puntuacionMin != null) {
+                condiciones.add(cb.greaterThanOrEqualTo(root.get("puntuacion"), puntuacionMin));
+            }
+            if (popularidadMin != null) {
+                condiciones.add(cb.greaterThanOrEqualTo(root.get("popularidad"), popularidadMin));
             }
             return cb.and(condiciones.toArray(new Predicate[0]));
         };
@@ -135,6 +167,7 @@ public class AnimeService {
     @Transactional(readOnly = true)
     public AnimeDetalleDto detalle(Long id, Long usuarioId) {
         Anime anime = obtenerEntidad(id);
+        FichaAnimeDto ficha = leerFicha(anime);
 
         boolean favorito = usuarioId != null
                 && favoritos.existsByUsuarioIdAndAnimeId(usuarioId, id);
@@ -168,6 +201,19 @@ public class AnimeService {
             similares = resumenes(animes.similares(generoPrincipal, id, PageRequest.of(0, 6)), usuarioId);
         }
 
+        List<AnimeResumenDto> recomendaciones = recomendacionesDeFicha(ficha, anime, similares, usuarioId);
+        Map<Long, Long> mapaMalId = mapaMalIdAAnimeId();
+        List<TemporadaDto> temporadas = ficha.temporadas().stream()
+                .map(t -> resolverTemporada(t, mapaMalId)).toList();
+        List<RelacionDto> relaciones = resolverRelaciones(ficha.relaciones(), mapaMalId);
+        List<RelacionDto> adaptaciones = resolverRelaciones(ficha.adaptaciones(), mapaMalId);
+        List<RelacionDto> manga = resolverRelaciones(ficha.manga(), mapaMalId);
+        List<RelacionDto> franquicia = resolverRelaciones(ficha.franquicia(), mapaMalId);
+        List<RelacionDto> peliculas = resolverRelaciones(ficha.peliculas(), mapaMalId);
+        List<RelacionDto> ovas = resolverRelaciones(ficha.ovas(), mapaMalId);
+        List<RelacionDto> especiales = resolverRelaciones(ficha.especiales(), mapaMalId);
+        List<RelacionDto> secuelas = resolverRelaciones(ficha.secuelas(), mapaMalId);
+
         EstudioDto estudioDto = anime.getEstudio() == null ? null
                 : new EstudioDto(anime.getEstudio().getId(), anime.getEstudio().getNombre(),
                         anime.getEstudio().getPais(), anime.getEstudio().getFundacion());
@@ -200,13 +246,83 @@ public class AnimeService {
                 resenasDto.size(),
                 promedio,
                 resenasDto,
-                similares);
+                similares,
+                ficha.tituloJapones(),
+                ficha.tituloIngles(),
+                ficha.sinonimos(),
+                ficha.fechaEstreno(),
+                ficha.fechaFin(),
+                ficha.demografia(),
+                ficha.clasificacion(),
+                ficha.fuente(),
+                ficha.duracionTexto(),
+                ficha.emision(),
+                ficha.productoras(),
+                ficha.licenciantes(),
+                ficha.autores(),
+                ficha.openings(),
+                ficha.endings(),
+                ficha.fondo(),
+                ficha.rankingMal(),
+                ficha.miembrosMal(),
+                ficha.favoritosMal(),
+                ficha.puntuacionMal(),
+                ficha.etiquetas(),
+                ficha.personajes(),
+                temporadas,
+                ficha.galeria(),
+                ficha.curiosidades(),
+                ficha.premios(),
+                relaciones,
+                adaptaciones,
+                manga,
+                franquicia,
+                peliculas,
+                ovas,
+                especiales,
+                secuelas,
+                recomendaciones);
+    }
+
+    private Map<Long, Long> mapaMalIdAAnimeId() {
+        Map<Long, Long> mapa = new HashMap<>();
+        for (Anime anime : animes.findAll()) {
+            if (anime.getMalId() != null) {
+                mapa.put(anime.getMalId(), anime.getId());
+            }
+        }
+        return mapa;
+    }
+
+    private RelacionDto resolverRelacion(RelacionDto relacion, Map<Long, Long> mapaMalId) {
+        Long animeId = relacion.malId() == null ? relacion.animeId() : mapaMalId.get(relacion.malId());
+        return new RelacionDto(relacion.tipo(), relacion.titulo(), relacion.tituloJapones(),
+                relacion.formato(), relacion.anio(), relacion.episodios(), relacion.imagenUrl(),
+                animeId, relacion.malId());
+    }
+
+    private List<RelacionDto> resolverRelaciones(List<RelacionDto> relaciones, Map<Long, Long> mapaMalId) {
+        return relaciones.stream().map(r -> resolverRelacion(r, mapaMalId)).toList();
+    }
+
+    private TemporadaDto resolverTemporada(TemporadaDto temporada, Map<Long, Long> mapaMalId) {
+        Long animeId = temporada.malId() == null ? temporada.animeId() : mapaMalId.get(temporada.malId());
+        return new TemporadaDto(temporada.numero(), temporada.titulo(), temporada.tituloJapones(),
+                temporada.anio(), temporada.formato(), temporada.episodios(), temporada.estado(),
+                temporada.relacion(), temporada.sinopsis(), temporada.imagenUrl(),
+                animeId, temporada.malId());
     }
 
     @Transactional(readOnly = true)
     public InicioDto inicio(Long usuarioId) {
-        List<AnimeResumenDto> populares = resumenes(
-                animes.findTop6ByOrderByPopularidadDesc(), usuarioId);
+        List<Anime> topPopularidad = animes.findAll(
+                PageRequest.of(0, 10, Sort.by(Sort.Order.desc("popularidad"), Sort.Order.desc("puntuacion"))))
+                .getContent();
+        List<AnimeResumenDto> popularesHistoricos = resumenes(topPopularidad, usuarioId);
+        List<AnimeResumenDto> populares = popularesHistoricos.stream().limit(6).toList();
+        List<AnimeResumenDto> hero = popularesHistoricos.stream().limit(5).toList();
+        List<AnimeResumenDto> tendencias = popularesHistoricos.stream().limit(8).toList();
+
         List<AnimeResumenDto> mejorValorados = resumenes(
                 animes.findTop6ByOrderByPuntuacionDesc(), usuarioId);
 
@@ -221,7 +337,21 @@ public class AnimeService {
         List<AnimeResumenDto> recientes = resumenes(
                 animes.findTop6ByOrderByFechaCreacionDesc(), usuarioId);
 
-        AnimeResumenDto destacado = !populares.isEmpty() ? populares.get(0)
+        List<Anime> entidadesProximas = animes.proximosEstrenos(hoy.getYear(), PageRequest.of(0, 8));
+        if (entidadesProximas.isEmpty()) {
+            entidadesProximas = animes.listarPorEstado(EstadoAnime.EN_EMISION, PageRequest.of(0, 8));
+        }
+        List<AnimeResumenDto> proximosEstrenos = resumenes(entidadesProximas, usuarioId);
+
+        List<AnimeResumenDto> recomendados = recomendados(usuarioId, 8);
+
+        List<GeneroSeccionDto> generosDestacados = new ArrayList<>();
+        for (GeneroDto genero : generoService.listar()) {
+            List<Anime> delGenero = animes.porGenero(genero.id(), PageRequest.of(0, 6));
+            generosDestacados.add(new GeneroSeccionDto(genero, resumenes(delGenero, usuarioId)));
+        }
+
+        AnimeResumenDto destacado = !hero.isEmpty() ? hero.get(0)
                 : (!mejorValorados.isEmpty() ? mejorValorados.get(0) : null);
 
         return new InicioDto(
@@ -231,7 +361,68 @@ public class AnimeService {
                 temporada,
                 recientes,
                 generoService.listar(),
-                estadisticas());
+                estadisticas(),
+                hero,
+                tendencias,
+                proximosEstrenos,
+                recomendados,
+                popularesHistoricos,
+                generosDestacados);
+    }
+
+    private List<AnimeResumenDto> recomendados(Long usuarioId, int limite) {
+        List<Anime> candidatos = new ArrayList<>(animes.findAll(
+                PageRequest.of(0, 48, Sort.by(Sort.Order.desc("puntuacion"), Sort.Order.desc("popularidad"))))
+                .getContent());
+        if (usuarioId != null) {
+            Set<Long> generosPreferidos = new HashSet<>();
+            favoritos.findByUsuarioIdOrderByFechaDesc(usuarioId)
+                    .forEach(f -> f.getAnime().getGeneros().forEach(g -> generosPreferidos.add(g.getId())));
+            listas.findByUsuarioIdOrderByFechaActualizacionDesc(usuarioId)
+                    .forEach(e -> e.getAnime().getGeneros().forEach(g -> generosPreferidos.add(g.getId())));
+            if (!generosPreferidos.isEmpty()) {
+                candidatos.sort(Comparator
+                        .comparingLong((Anime a) -> a.getGeneros().stream()
+                                .filter(g -> generosPreferidos.contains(g.getId())).count())
+                        .reversed()
+                        .thenComparing(Comparator.comparingDouble(Anime::getPuntuacion).reversed()));
+            }
+        }
+        return resumenes(candidatos.stream().limit(limite).toList(), usuarioId);
+    }
+
+    private List<AnimeResumenDto> recomendacionesDeFicha(FichaAnimeDto ficha, Anime actual,
+                                                         List<AnimeResumenDto> similares, Long usuarioId) {
+        List<Anime> encontrados = new ArrayList<>();
+        Set<Long> vistos = new LinkedHashSet<>();
+        vistos.add(actual.getId());
+        for (Long malId : ficha.recomendacionesMalIds()) {
+            if (malId == null) {
+                continue;
+            }
+            animes.findByMalId(malId).ifPresent(a -> {
+                if (vistos.add(a.getId())) {
+                    encontrados.add(a);
+                }
+            });
+            if (encontrados.size() >= 6) {
+                break;
+            }
+        }
+        List<AnimeResumenDto> resultado = new ArrayList<>(resumenes(encontrados, usuarioId));
+        if (resultado.size() < 6) {
+            Set<Long> ids = new HashSet<>();
+            resultado.forEach(r -> ids.add(r.id()));
+            for (AnimeResumenDto similar : similares) {
+                if (resultado.size() >= 6) {
+                    break;
+                }
+                if (ids.add(similar.id())) {
+                    resultado.add(similar);
+                }
+            }
+        }
+        return resultado;
     }
 
     @Transactional(readOnly = true)
@@ -247,10 +438,17 @@ public class AnimeService {
 
     @Transactional(readOnly = true)
     public FiltrosCatalogoDto filtros() {
+        List<EstudioDto> estudiosDto = estudios.findAllByOrderByNombreAsc().stream()
+                .map(e -> new EstudioDto(e.getId(), e.getNombre(), e.getPais(), e.getFundacion()))
+                .toList();
         return new FiltrosCatalogoDto(
                 animes.aniosDisponibles(),
                 java.util.Arrays.stream(EstadoAnime.values()).map(Enum::name).toList(),
-                java.util.Arrays.stream(TipoAnime.values()).map(Enum::name).toList());
+                java.util.Arrays.stream(TipoAnime.values()).map(Enum::name).toList(),
+                java.util.Arrays.stream(Temporada.values()).map(Enum::name).toList(),
+                estudiosDto,
+                animes.puntuacionMaxima(),
+                animes.popularidadMaxima());
     }
 
     @Transactional(readOnly = true)
@@ -318,6 +516,17 @@ public class AnimeService {
     public Anime obtenerEntidad(Long id) {
         return animes.findById(id)
                 .orElseThrow(() -> new RecursoNoEncontradoException("Anime no encontrado: " + id));
+    }
+
+    private FichaAnimeDto leerFicha(Anime anime) {
+        if (anime.getFichaJson() == null || anime.getFichaJson().isBlank()) {
+            return FichaAnimeDto.vacia();
+        }
+        try {
+            return objectMapper.readValue(anime.getFichaJson(), FichaAnimeDto.class);
+        } catch (Exception ex) {
+            return FichaAnimeDto.vacia();
+        }
     }
 
     private void aplicar(Anime anime, AnimeAdminRequest request, Long idActual) {
@@ -440,8 +649,10 @@ public class AnimeService {
                     Sort.by(Sort.Order.desc("popularidad"), Sort.Order.desc("id"));
             case "titulo", "titulo-asc", "alfabetico" ->
                     Sort.by(Sort.Order.asc("titulo"), Sort.Order.asc("id"));
-            case "anio", "anio-desc" ->
+            case "anio", "anio-desc", "fecha", "fecha-desc", "estreno" ->
                     Sort.by(Sort.Order.desc("anio"), Sort.Order.desc("puntuacion"));
+            case "anio-asc", "fecha-asc" ->
+                    Sort.by(Sort.Order.asc("anio"), Sort.Order.desc("puntuacion"));
             case "episodios", "episodios-desc" ->
                     Sort.by(Sort.Order.desc("episodios"), Sort.Order.desc("puntuacion"));
             case "recientes", "reciente" ->

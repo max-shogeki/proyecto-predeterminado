@@ -65,10 +65,10 @@ public class SecurityConfig {
                         .requestMatchers("/api/auth/perfil").authenticated()
                         .requestMatchers("/api/auth/**", "/api/animes/**", "/api/generos/**",
                                 "/api/jikan/**").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/resenas/anime/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/resenas/anime/**", "/api/resenas/recientes").permitAll()
                         .requestMatchers("/h2-console/**").permitAll()
                         .requestMatchers("/api/admin/**", "/admin.html").hasRole("ADMIN")
-                        .requestMatchers("/api/**", "/mi-lista.html", "/favoritos.html").authenticated()
+                        .requestMatchers("/api/**", "/mi-lista.html", "/favoritos.html", "/perfil.html").authenticated()
                         .anyRequest().permitAll())
                 .exceptionHandling(errores -> errores
                         .defaultAuthenticationEntryPointFor((request, response, ex) -> {

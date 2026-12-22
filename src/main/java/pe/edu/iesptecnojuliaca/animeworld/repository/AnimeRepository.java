@@ -49,6 +49,25 @@ public interface AnimeRepository extends JpaRepository<Anime, Long>, JpaSpecific
 
     Optional<Anime> findByMalId(Long malId);
 
+    @EntityGraph(attributePaths = {"generos", "estudio"})
+    @Query("select distinct a from Anime a join a.generos g where g.id = :generoId order by a.popularidad desc, a.puntuacion desc")
+    List<Anime> porGenero(@Param("generoId") Long generoId, Pageable pageable);
+
+    @EntityGraph(attributePaths = {"generos", "estudio"})
+    @Query("""
+            select a from Anime a
+            where a.estado = pe.edu.iesptecnojuliaca.animeworld.model.EstadoAnime.PROXIMAMENTE
+               or a.anio >= :anio
+            order by a.anio desc, a.popularidad desc
+            """)
+    List<Anime> proximosEstrenos(@Param("anio") Integer anio, Pageable pageable);
+
+    @Query("select coalesce(max(a.puntuacion), 10.0) from Anime a")
+    Double puntuacionMaxima();
+
+    @Query("select coalesce(max(a.popularidad), 0) from Anime a")
+    Long popularidadMaxima();
+
     @Query("select coalesce(sum(a.episodios), 0) from Anime a")
     long sumarEpisodios();
 

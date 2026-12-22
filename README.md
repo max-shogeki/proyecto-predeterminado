@@ -1,19 +1,20 @@
 # AnimeWorld
 
-Plataforma web completa para descubrir, seguir y reseñar anime. AnimeWorld reúne un catálogo con búsqueda y filtros, fichas detalladas con episodios y animes similares, cuentas de usuario con sesiones y roles, favoritos, lista personal con progreso, reseñas, panel de administración e integración con la API externa de Jikan (MyAnimeList) con caché y respaldo local.
+Plataforma web completa para descubrir, seguir y reseñar anime. AnimeWorld reúne un catálogo de 125 animes con búsqueda y filtros avanzados, fichas completas con personajes, temporadas, galería, episodios reales y relaciones, cuentas de usuario con sesiones y roles, favoritos, lista personal con progreso, perfil propio, comunidad de reseñas, panel de administración e integración con la API externa de Jikan (MyAnimeList) con caché y respaldo local. Toda la información ampliada y las imágenes se sirven desde recursos locales, sin depender de servicios externos en tiempo de ejecución.
 
 El proyecto corresponde al curso **Testing y Automatización de Pruebas Funcionales** del programa de estudios **Desarrollo de Sistemas de Información** del **IESTP. "Manuel Núñez Butrón" – Juliaca** (periodo lectivo 2026-II). La aplicación fue construida con Spring Boot 4 / Java 21 y su interfaz web es propia, en español, con identidad visual oscura (negro azulado, violetas y cian).
 
 ## Funcionalidades
 
-- **Portada dinámica**: anime destacado, tendencias, mejor valorados, temporada actual, recientes, géneros y estadísticas reales del catálogo.
-- **Catálogo**: 125 animes organizados en 15 géneros (los 120 títulos de la lista en 15 categorías × 8 y 5 estrenos de temporada 2026), con portadas y banners JPG locales.
-- **Explorar**: búsqueda por título, título original o sinopsis; filtros por género, estado, tipo, año; ordenamiento; paginación.
-- **Ficha de anime**: sinopsis, estudio, géneros, episodios, promedio de reseñas, animes similares, tráiler y acciones de favorito/lista.
-- **Cuentas**: registro, inicio de sesión con usuario o correo, cierre de sesión, edición de perfil (nombre, biografía y avatar).
+- **Portada dinámica**: carrusel hero automático y manual, estadísticas, 18 géneros con sus animes representativos, tendencias, mejor valorados, temporada actual, recientes, próximos estrenos, recomendados y populares históricos.
+- **Catálogo**: 125 animes organizados en 18 géneros (se añadieron Histórico, Musical y Mecha sobre los 15 originales), con portadas, banners, retratos de personajes, galería y miniaturas de episodios locales.
+- **Explorar**: búsqueda en tiempo real por título, título original o sinopsis; filtros combinables por género, año, temporada, estado, tipo, estudio, puntuación mínima y popularidad mínima; chips de filtros activos; ordenamiento; paginación; URL sincronizada.
+- **Ficha completa de anime**: portada, banner, títulos japonés/inglés/sinónimos, sinopsis, ficha técnica (fecha de estreno, estudio, autor, demografía, fuente, clasificación, duración, emisión, productoras), etiquetas, galería con visor ampliado (lightbox), personajes principales y secundarios con imagen, nombre japonés, descripción, papel y actor de voz, temporadas, episodios reales con miniatura y sinopsis, películas/OVAs/especiales/secuelas, adaptaciones, manga, franquicia, curiosidades, premios, reseñas, recomendaciones y similares.
+- **Cuentas y perfil**: registro, inicio de sesión con usuario o correo, cierre de sesión, página de perfil con avatar, biografía, fondo del primer favorito, favoritos, vistos/pendientes con progreso de episodios, reseñas propias y configuración persistente.
 - **Favoritos**: alternar favorito desde la ficha y listar los animes favoritos del usuario.
-- **Mi lista**: seguimiento por estado (`VIENDO`, `COMPLETADO`, `PENDIENTE`, `EN_PAUSA`), progreso de episodios y puntuación personal.
-- **Reseñas**: una reseña por usuario y anime (puntuación de 1 a 10 y comentario), edición propia, eliminación propia y moderación por administradores.
+- **Mi lista**: seguimiento por estado (`VIENDO`, `COMPLETADO`, `PENDIENTE`, `EN_PAUSA`, `ABANDONADO`), progreso de episodios y puntuación personal.
+- **Comunidad**: reseñas y calificaciones por anime (una por usuario y anime, puntuación de 1 a 10 y comentario), edición y eliminación propia, moderación por administradores y página pública con las últimas reseñas.
+- **Animaciones y accesibilidad**: zoom progresivo del hero, parallax, glassmorphism, partículas sutiles, scroll reveal, botones con brillo, transiciones, carga progresiva y respeto a `prefers-reduced-motion`.
 - **Administración**: CRUD de animes y géneros, gestión de usuarios (rol y estado) y moderación de reseñas, con reglas de integridad.
 - **Jikan (MyAnimeList)**: búsqueda externa con timeout, caché en memoria y respaldo automático en el catálogo local cuando la API no está disponible.
 - **Seguridad**: Spring Security con sesiones, contraseñas cifradas con BCrypt, roles `USER`/`ADMIN` y protección CSRF por cookie.
@@ -80,13 +81,13 @@ La suite usa una base H2 en memoria, reinicia el esquema en cada contexto y conf
 
 | Clase de prueba | Pruebas | Tipo |
 |---|---:|---|
-| `AnimeWorldApiIntegrationTest` | 13 | Integración de API con MockMvc |
+| `AnimeWorldApiIntegrationTest` | 17 | Integración de API con MockMvc |
 | `AnimeWorldUiSeleniumTest` | 4 | Funcional de interfaz con Selenium WebDriver y Chrome |
 | `BaseDatosIntegrationTest` | 8 | Esquema, siembra, restricciones e idempotencia |
 | `SeguridadIntegrationTest` | 7 | Autenticación, autorización y CSRF |
 | `JikanServiceTest` | 5 | Unidad con servidor HTTP falso (caché, error, respaldo) |
 | `ListaServiceTest` | 8 | Unidad de reglas de progreso y puntuación de la lista |
-| **Total** | **45** | **0 fallos, 0 errores, 0 omitidas — BUILD SUCCESS** |
+| **Total** | **49** | **0 fallos, 0 errores, 0 omitidas — BUILD SUCCESS** |
 
 El detalle de escenarios y cómo interpretar los reportes está en [docs/pruebas.md](docs/pruebas.md).
 
@@ -106,10 +107,11 @@ src/main/java/pe/edu/iesptecnojuliaca/animeworld/
 
 src/main/resources/
 ├── application.properties
-└── static/          index, explorar, anime, mi-lista, favoritos, login, registro, admin, ayuda
+├── datos/fichas.json  Ficha ampliada y episodios reales de los 125 animes (recurso local)
+└── static/          index, explorar, anime, mi-lista, favoritos, perfil, comunidad, login, registro, admin, ayuda
     ├── css/styles.css
     ├── js/          comun.js + módulo por página
-    └── img/         logo, avatar, 125 portadas y 125 banners locales
+    └── img/         logo, avatar, 125 portadas, 125 banners, personajes/, galeria/ y episodios/ locales
 
 src/test/java/pe/edu/iesptecnojuliaca/animeworld/
 ├── AnimeWorldApiIntegrationTest.java

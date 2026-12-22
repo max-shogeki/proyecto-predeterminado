@@ -54,9 +54,9 @@ class AnimeWorldApiIntegrationTest {
                 .andExpect(jsonPath("$.mejorValorados", hasSize(greaterThanOrEqualTo(1))))
                 .andExpect(jsonPath("$.temporada", hasSize(greaterThanOrEqualTo(1))))
                 .andExpect(jsonPath("$.recientes", hasSize(greaterThanOrEqualTo(1))))
-                .andExpect(jsonPath("$.generos", hasSize(15)))
+                .andExpect(jsonPath("$.generos", hasSize(18)))
                 .andExpect(jsonPath("$.estadisticas.totalAnimes", is(125)))
-                .andExpect(jsonPath("$.estadisticas.totalGeneros", is(15)))
+                .andExpect(jsonPath("$.estadisticas.totalGeneros", is(18)))
                 .andExpect(jsonPath("$.estadisticas.totalUsuarios", is(2)))
                 .andExpect(jsonPath("$.estadisticas.animesEnEmision", is(10)))
                 .andExpect(jsonPath("$.estadisticas.totalResenas", is(4)))
@@ -151,7 +151,7 @@ class AnimeWorldApiIntegrationTest {
                 .andExpect(jsonPath("$.estudio.nombre", is("Madhouse")))
                 .andExpect(jsonPath("$.temporada", is("OTONO")))
                 .andExpect(jsonPath("$.generos.length()", is(4)))
-                .andExpect(jsonPath("$.listaEpisodios", hasSize(12)))
+                .andExpect(jsonPath("$.listaEpisodios", hasSize(28)))
                 .andExpect(jsonPath("$.resenas", hasSize(1)))
                 .andExpect(jsonPath("$.resenas[0].usuarioUsername", is("demo")))
                 .andExpect(jsonPath("$.favorito", is(false)))
@@ -458,6 +458,120 @@ class AnimeWorldApiIntegrationTest {
                 .andExpect(status().isNotFound());
     }
 
+    /* ------------------------------ Ficha ampliada y filtros ------------------------------ */
+
+    @Test
+    void portadaAmpliadaExponeHeroSeccionesYGenerosDestacados() throws Exception {
+        mockMvc.perform(get("/api/animes/inicio"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.hero", hasSize(greaterThanOrEqualTo(3))))
+                .andExpect(jsonPath("$.tendencias", hasSize(greaterThanOrEqualTo(1))))
+                .andExpect(jsonPath("$.proximosEstrenos", hasSize(greaterThanOrEqualTo(1))))
+                .andExpect(jsonPath("$.recomendados", hasSize(greaterThanOrEqualTo(1))))
+                .andExpect(jsonPath("$.popularesHistoricos", hasSize(greaterThanOrEqualTo(1))))
+                .andExpect(jsonPath("$.generos[*].nombre", hasItem("Histórico")))
+                .andExpect(jsonPath("$.generos[*].nombre", hasItem("Musical")))
+                .andExpect(jsonPath("$.generos[*].nombre", hasItem("Mecha")))
+                .andExpect(jsonPath("$.generosDestacados", hasSize(18)))
+                .andExpect(jsonPath("$.generosDestacados[*].animes", everyItem(not(hasSize(0)))));
+    }
+
+    @Test
+    void detalleExponeFichaCompletaConGaleriaLocalSinDuplicados() throws Exception {
+        long id = PruebasApi.idAnimePorTitulo(mockMvc, "Frieren: Beyond Journey's End");
+
+        MvcResult detalle = mockMvc.perform(get("/api/animes/{id}", id))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.tituloJapones").isNotEmpty())
+                .andExpect(jsonPath("$.fechaEstreno").isNotEmpty())
+                .andExpect(jsonPath("$.personajes", hasSize(greaterThanOrEqualTo(4))))
+                .andExpect(jsonPath("$.personajes[0].papel", is("Principal")))
+                .andExpect(jsonPath("$.personajes[0].nombre").isNotEmpty())
+                .andExpect(jsonPath("$.galeria", hasSize(greaterThanOrEqualTo(2))))
+                .andExpect(jsonPath("$.temporadas", hasSize(greaterThanOrEqualTo(1))))
+                .andExpect(jsonPath("$.etiquetas", hasSize(greaterThanOrEqualTo(1))))
+                .andExpect(jsonPath("$.curiosidades", hasSize(greaterThanOrEqualTo(1))))
+                .andExpect(jsonPath("$.recomendaciones", hasSize(greaterThanOrEqualTo(1))))
+                .andReturn();
+
+        String cuerpo = detalle.getResponse().getContentAsString(StandardCharsets.UTF_8);
+        List<String> galeria = JsonPath.read(cuerpo, "$.galeria[*].url");
+        assertTrue(galeria.stream().allMatch(u -> u.startsWith("/img/")),
+                "Todas las imágenes de la galería deben ser locales: " + galeria);
+        assertEquals(galeria.size(), galeria.stream().distinct().count(),
+                "La galería no debe repetir imágenes");
+        List<String> imagenesPersonajes = JsonPath.read(cuerpo, "$.personajes[*].imagenUrl");
+        assertTrue(imagenesPersonajes.stream().filter(u -> u != null)
+                        .allMatch(u -> u.startsWith("/img/personajes/")),
+                "Las imágenes de personajes deben ser locales: " + imagenesPersonajes);
+    }
+
+    @Test
+    void filtrosAvanzadosSeCombinanConGenerosNuevos() throws Exception {
+        mockMvc.perform(get("/api/animes/filtros"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.temporadas", hasItem("OTONO")))
+                .andExpect(jsonPath("$.estudios[*].nombre", hasItem("Madhouse")))
+                .andExpect(jsonPath("$.puntuacionMaxima", greaterThanOrEqualTo(9.0)))
+                .andExpect(jsonPath("$.popularidadMaxima", greaterThanOrEqualTo(900000)));
+
+        mockMvc.perform(get("/api/animes").param("temporada", "OTONO").param("tamano", "100"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalElementos", is(45)))
+                .andExpect(jsonPath("$.contenido[*].temporada", everyItem(is("OTONO"))));
+
+        MvcResult filtros = mockMvc.perform(get("/api/animes/filtros"))
+                .andExpect(status().isOk())
+                .andReturn();
+        List<?> estudiosMadhouse = JsonPath.read(
+                filtros.getResponse().getContentAsString(StandardCharsets.UTF_8),
+                "$.estudios[?(@.nombre == 'Madhouse')].id");
+        assertEquals(1, estudiosMadhouse.size());
+        long estudioId = ((Number) estudiosMadhouse.get(0)).longValue();
+        mockMvc.perform(get("/api/animes")
+                        .param("estudio", String.valueOf(estudioId))
+                        .param("tamano", "48"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalElementos", is(13)))
+                .andExpect(jsonPath("$.contenido[*].estudio.nombre", everyItem(is("Madhouse"))));
+
+        mockMvc.perform(get("/api/animes").param("puntuacionMin", "9").param("tamano", "48"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalElementos", is(4)));
+
+        mockMvc.perform(get("/api/animes").param("popularidadMin", "900000").param("tamano", "48"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalElementos", is(6)));
+
+        long generoMecha = PruebasApi.idGeneroPorNombre(mockMvc, "Mecha");
+        mockMvc.perform(get("/api/animes").param("genero", String.valueOf(generoMecha)).param("tamano", "48"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalElementos", is(2)))
+                .andExpect(jsonPath("$.contenido[*].titulo", hasItem("Neon Genesis Evangelion")));
+
+        long generoMusical = PruebasApi.idGeneroPorNombre(mockMvc, "Musical");
+        mockMvc.perform(get("/api/animes").param("genero", String.valueOf(generoMusical)).param("tamano", "48"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalElementos", is(4)));
+
+        long generoHistorico = PruebasApi.idGeneroPorNombre(mockMvc, "Histórico");
+        mockMvc.perform(get("/api/animes").param("genero", String.valueOf(generoHistorico)).param("tamano", "48"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalElementos", is(11)));
+
+        mockMvc.perform(get("/api/animes").param("temporada", "INVENTADA"))
+                .andExpect(status().isConflict());
+    }
+
+    @Test
+    void resenasRecientesSonPublicasParaLaComunidad() throws Exception {
+        mockMvc.perform(get("/api/resenas/recientes"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(4)))
+                .andExpect(jsonPath("$[0].animeTitulo").isNotEmpty())
+                .andExpect(jsonPath("$[0].usuarioUsername").isNotEmpty());
+    }
+
     /* ------------------------------ Administración ------------------------------ */
 
     @Test
@@ -469,10 +583,10 @@ class AnimeWorldApiIntegrationTest {
                         .with(PruebasApi.csrfCookie())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"nombre":"Mecha","descripcion":"Robots gigantes y batallas","color":"#0ea5e9","icono":"🤖"}
+                                {"nombre":"Gore","descripcion":"Contenido violento y explícito","color":"#0ea5e9","icono":"🩸"}
                                 """))
                 .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.nombre", is("Mecha")))
+                .andExpect(jsonPath("$.nombre", is("Gore")))
                 .andExpect(jsonPath("$.totalAnimes", is(0)))
                 .andReturn();
         long generoId = ((Number) JsonPath.read(
@@ -483,7 +597,7 @@ class AnimeWorldApiIntegrationTest {
                         .with(PruebasApi.csrfCookie())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"nombre":"mecha"}
+                                {"nombre":"gore"}
                                 """))
                 .andExpect(status().isConflict());
 
@@ -492,7 +606,7 @@ class AnimeWorldApiIntegrationTest {
                         .with(PruebasApi.csrfCookie())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"nombre":"Mecha","descripcion":"Descripción actualizada","color":"#22d3ee","icono":"🤖"}
+                                {"nombre":"Gore","descripcion":"Descripción actualizada","color":"#22d3ee","icono":"🩸"}
                                 """))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.descripcion", is("Descripción actualizada")));
@@ -581,7 +695,7 @@ class AnimeWorldApiIntegrationTest {
                 .andExpect(status().isOk());
         mockMvc.perform(get("/api/generos"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$[*].nombre", not(hasItem("Mecha"))));
+                .andExpect(jsonPath("$[*].nombre", not(hasItem("Gore"))));
     }
 
     @Test

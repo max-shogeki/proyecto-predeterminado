@@ -349,14 +349,15 @@
                     aria-pressed="${favorito}" aria-label="${favorito ? 'Quitar de favoritos' : 'Agregar a favoritos'}"
                     title="${favorito ? 'Quitar de favoritos' : 'Agregar a favoritos'}">♥</button>`;
 
-        return `<article class="tarjeta-anime" data-anime-id="${anime.id}">
+        return `<article class="tarjeta-anime" data-anime-id="${anime.id}" data-revelar>
             <div class="portada-wrap">
                 <img src="${escapar(anime.imagenUrl || '/img/portadas/default.svg')}"
-                     alt="Portada de ${escapar(anime.titulo)}" loading="lazy">
+                     alt="Portada de ${escapar(anime.titulo)}" loading="lazy" decoding="async">
                 <span class="puntaje" title="Puntuación del catálogo">★ ${Number(anime.puntuacion || 0).toFixed(1)}</span>
                 ${accionFavorito}
                 <span class="badge-estado ${claseEstadoAnime(anime.estado)}">${escapar(etiquetaEstadoAnime(anime.estado))}</span>
                 <span class="badge-tipo">${escapar(etiquetaTipo(anime.tipo))}</span>
+                <a class="tarjeta-ver" href="/anime.html?id=${anime.id}">Ver detalles <span aria-hidden="true">→</span></a>
             </div>
             <div class="tarjeta-cuerpo">
                 <h3 class="tarjeta-titulo"><a href="/anime.html?id=${anime.id}">${escapar(anime.titulo)}</a></h3>
@@ -383,6 +384,7 @@
             return;
         }
         contenedor.innerHTML = animes.map(anime => tarjetaAnime(anime)).join('');
+        revelarAlScroll(contenedor);
     }
 
     function sincronizarBotonesFavorito(animeId, favorito) {
@@ -504,10 +506,108 @@
         });
     }
 
+    function preferenciaMovimientoReducido() {
+        return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+
+    function revelarAlScroll(raiz) {
+        const ambito = raiz || document;
+        const elementos = Array.from(ambito.querySelectorAll('[data-revelar]:not(.revelado)'));
+        if (elementos.length === 0) {
+            return;
+        }
+        if (preferenciaMovimientoReducido() || typeof IntersectionObserver === 'undefined') {
+            elementos.forEach(el => el.classList.add('revelado'));
+            return;
+        }
+        if (!estado.observadorRevelado) {
+            estado.observadorRevelado = new IntersectionObserver(entradas => {
+                entradas.forEach(entrada => {
+                    if (entrada.isIntersecting) {
+                        entrada.target.classList.add('revelado');
+                        estado.observadorRevelado.unobserve(entrada.target);
+                    }
+                });
+            }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+        }
+        elementos.forEach(el => estado.observadorRevelado.observe(el));
+    }
+
+    function iniciarParticulas() {
+        if (document.getElementById('aw-particulas') || preferenciaMovimientoReducido()) {
+            return;
+        }
+        const lienzo = document.createElement('canvas');
+        lienzo.id = 'aw-particulas';
+        lienzo.setAttribute('aria-hidden', 'true');
+        document.body.prepend(lienzo);
+        const ctx = lienzo.getContext('2d');
+        if (!ctx) {
+            return;
+        }
+        let ancho = 0;
+        let alto = 0;
+        const particulas = [];
+        const colores = ['139, 92, 246', '34, 211, 238', '244, 114, 182'];
+        function redimensionar() {
+            ancho = lienzo.width = window.innerWidth;
+            alto = lienzo.height = window.innerHeight;
+        }
+        function crear() {
+            const total = Math.min(42, Math.max(18, Math.round(ancho / 42)));
+            particulas.length = 0;
+            for (let i = 0; i < total; i++) {
+                particulas.push({
+                    x: Math.random() * ancho,
+                    y: Math.random() * alto,
+                    r: 0.6 + Math.random() * 1.7,
+                    vx: (Math.random() - 0.5) * 0.18,
+                    vy: -0.08 - Math.random() * 0.22,
+                    color: colores[i % colores.length],
+                    alfa: 0.18 + Math.random() * 0.35,
+                    fase: Math.random() * Math.PI * 2
+                });
+            }
+        }
+        function pintar(tiempo) {
+            ctx.clearRect(0, 0, ancho, alto);
+            for (const p of particulas) {
+                p.x += p.vx;
+                p.y += p.vy;
+                if (p.y < -10) { p.y = alto + 10; p.x = Math.random() * ancho; }
+                if (p.x < -10) p.x = ancho + 10;
+                if (p.x > ancho + 10) p.x = -10;
+                const brillo = p.alfa * (0.7 + 0.3 * Math.sin(tiempo / 1400 + p.fase));
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${p.color}, ${brillo.toFixed(3)})`;
+                ctx.fill();
+            }
+            if (!document.hidden) {
+                window.requestAnimationFrame(pintar);
+            }
+        }
+        redimensionar();
+        crear();
+        let temporizador = null;
+        window.addEventListener('resize', () => {
+            window.clearTimeout(temporizador);
+            temporizador = window.setTimeout(() => { redimensionar(); crear(); }, 180);
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) {
+                window.requestAnimationFrame(pintar);
+            }
+        });
+        window.requestAnimationFrame(pintar);
+    }
+
     async function inicializarComun() {
         await cargarSesion(false);
         actualizarCabecera();
         inicializarMenu();
+        iniciarParticulas();
+        revelarAlScroll(document);
         return estado.usuario;
     }
 
@@ -538,6 +638,9 @@
         abrirModal,
         cerrarModal,
         confirmar,
-        irALogin
+        irALogin,
+        preferenciaMovimientoReducido,
+        revelarAlScroll,
+        iniciarParticulas
     };
 })();

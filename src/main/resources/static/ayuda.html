@@ -24,6 +24,8 @@
             <a class="nav-link" href="/explorar.html" data-nav="explorar">Explorar</a>
             <a class="nav-link" href="/mi-lista.html" data-nav="lista">Mi lista</a>
             <a class="nav-link" href="/favoritos.html" data-nav="favoritos">Favoritos</a>
+            <a class="nav-link" href="/comunidad.html" data-nav="comunidad">Comunidad</a>
+            <a class="nav-link" href="/perfil.html" data-nav="perfil">Perfil</a>
             <a class="nav-link nav-admin" href="/admin.html" data-nav="admin" id="nav-admin" hidden>Admin</a>
         </nav>
         <div class="zona-usuario" id="zona-usuario"></div>
@@ -61,7 +63,11 @@
                         </details>
                         <details>
                             <summary>¿Puedo editar mi perfil?</summary>
-                            <p>Sí. Desde <a href="/mi-lista.html">Mi lista</a> pulsa «Editar perfil» para cambiar tu nombre visible, biografía y URL de avatar.</p>
+                            <p>Sí. En <a href="/perfil.html">Mi perfil</a> puedes cambiar tu nombre visible, biografía y URL de avatar, además de revisar tus favoritos, animes vistos, progreso de episodios y reseñas. También puedes editar tu perfil desde el botón «Editar perfil» de <a href="/mi-lista.html">Mi lista</a>.</p>
+                        </details>
+                        <details>
+                            <summary>¿De dónde salen los personajes, la galería y los episodios de cada ficha?</summary>
+                            <p>La ficha ampliada se construye con datos reales de AniList, MyAnimeList y Kitsu y se guarda como recurso local (<code>datos/fichas.json</code>) junto con las imágenes optimizadas en <code>static/img/</code>. Así la plataforma funciona sin depender de servicios externos en tiempo de ejecución. Cuando una fuente no ofrece un dato (por ejemplo, la personalidad de un personaje), el campo queda vacío en lugar de inventarse.</p>
                         </details>
                         <details>
                             <summary>¿Qué hace la integración con Jikan?</summary>
@@ -69,7 +75,7 @@
                         </details>
                         <details>
                             <summary>¿Los datos se conservan al reiniciar la aplicación?</summary>
-                            <p>Sí. La base de datos H2 es persistente en archivo (<code>./data/animeworld</code>). El inicializador solo siembra datos cuando las tablas están vacías, por lo que tus cuentas, listas, favoritos y reseñas se mantienen entre reinicios.</p>
+                            <p>Sí. La base de datos H2 es persistente en archivo (<code>./data/animeworld</code>). El inicializador sincroniza el catálogo de forma idempotente (sin duplicar animes ni episodios) y conserva tus cuentas, listas, favoritos y reseñas entre reinicios.</p>
                         </details>
                         <details>
                             <summary>¿Cómo funciona la seguridad de las peticiones?</summary>
@@ -86,10 +92,11 @@
                                 <tr><th>Método</th><th>Ruta</th><th>Descripción</th><th>Acceso</th></tr>
                             </thead>
                             <tbody>
-                                <tr><td><span class="metodo get">GET</span></td><td><code>/api/animes</code></td><td>Catálogo con búsqueda, filtros, orden y paginación</td><td>Público</td></tr>
-                                <tr><td><span class="metodo get">GET</span></td><td><code>/api/animes/inicio</code></td><td>Portada: destacado, populares, temporada, estadísticas</td><td>Público</td></tr>
-                                <tr><td><span class="metodo get">GET</span></td><td><code>/api/animes/{id}</code></td><td>Ficha completa con episodios, reseñas y similares</td><td>Público</td></tr>
-                                <tr><td><span class="metodo get">GET</span></td><td><code>/api/generos</code></td><td>Géneros con color, icono y total de animes</td><td>Público</td></tr>
+                                <tr><td><span class="metodo get">GET</span></td><td><code>/api/animes</code></td><td>Catálogo con búsqueda, filtros combinables, orden y paginación</td><td>Público</td></tr>
+                                <tr><td><span class="metodo get">GET</span></td><td><code>/api/animes/filtros</code></td><td>Valores disponibles: años, estados, tipos, temporadas, estudios, máximos</td><td>Público</td></tr>
+                                <tr><td><span class="metodo get">GET</span></td><td><code>/api/animes/inicio</code></td><td>Portada: hero, tendencias, valorados, temporada, próximos, recomendados, históricos, géneros y estadísticas</td><td>Público</td></tr>
+                                <tr><td><span class="metodo get">GET</span></td><td><code>/api/animes/{id}</code></td><td>Ficha completa: ficha técnica, galería, personajes, temporadas, relaciones, episodios, reseñas y recomendaciones</td><td>Público</td></tr>
+                                <tr><td><span class="metodo get">GET</span></td><td><code>/api/generos</code></td><td>18 géneros con color, icono y total de animes</td><td>Público</td></tr>
                                 <tr><td><span class="metodo get">GET</span></td><td><code>/api/jikan/buscar?q=</code></td><td>Búsqueda externa con respaldo local automático</td><td>Público</td></tr>
                                 <tr><td><span class="metodo get">GET</span></td><td><code>/api/auth/csrf</code></td><td>Token CSRF para operaciones de escritura</td><td>Público</td></tr>
                                 <tr><td><span class="metodo post">POST</span></td><td><code>/api/auth/registro</code></td><td>Registra un usuario e inicia sesión</td><td>Público</td></tr>
@@ -102,6 +109,7 @@
                                 <tr><td><span class="metodo get">GET</span></td><td><code>/api/lista</code></td><td>Animes seguidos con estado, progreso y nota</td><td>Sesión</td></tr>
                                 <tr><td><span class="metodo put">PUT</span></td><td><code>/api/lista/{animeId}</code></td><td>Crea o actualiza el seguimiento de un anime</td><td>Sesión</td></tr>
                                 <tr><td><span class="metodo delete">DELETE</span></td><td><code>/api/lista/{animeId}</code></td><td>Quita un anime de la lista personal</td><td>Sesión</td></tr>
+                                <tr><td><span class="metodo get">GET</span></td><td><code>/api/resenas/recientes</code></td><td>Últimas reseñas públicas de la comunidad</td><td>Público</td></tr>
                                 <tr><td><span class="metodo post">POST</span></td><td><code>/api/resenas/anime/{animeId}</code></td><td>Publica o actualiza tu reseña con puntuación</td><td>Sesión</td></tr>
                                 <tr><td><span class="metodo delete">DELETE</span></td><td><code>/api/resenas/anime/{animeId}</code></td><td>Elimina tu propia reseña</td><td>Sesión</td></tr>
                                 <tr><td><span class="metodo get">GET</span></td><td><code>/api/admin/usuarios</code></td><td>Lista usuarios y administra roles/estado</td><td>ADMIN</td></tr>
@@ -190,6 +198,8 @@
                 <li><a href="/registro.html">Crear cuenta</a></li>
                 <li><a href="/mi-lista.html">Mi lista</a></li>
                 <li><a href="/favoritos.html">Mis favoritos</a></li>
+                <li><a href="/comunidad.html">Comunidad</a></li>
+                <li><a href="/perfil.html">Mi perfil</a></li>
             </ul>
         </div>
     </div>
