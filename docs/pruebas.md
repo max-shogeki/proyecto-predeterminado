@@ -11,9 +11,10 @@ La suite automatizada de AnimeWorld está organizada en cuatro niveles:
 | Seguridad | Spring Boot Test + MockMvc | `SeguridadIntegrationTest` | 7 |
 | Base de datos | Spring Boot Test + repositorios JPA + H2 en memoria | `BaseDatosIntegrationTest` | 8 |
 | Interfaz (funcional E2E) | Selenium WebDriver + Chrome headless | `AnimeWorldUiSeleniumTest` | 4 |
-| **Total** | | **6 clases** | **49** |
+| Interfaz con patrón POM | Selenium WebDriver + Page Object Model | `AnimeWorldPageObjectSeleniumTest` | 1 |
+| **Total JUnit 5** | | **7 clases** | **50** |
 
-Todas las pruebas usan JUnit 5 (Jupiter). El soporte común está en `src/test/java/pe/edu/iesptecnojuliaca/animeworld/support/PruebasApi.java`: inicia sesión como `demo` o `admin` mediante peticiones reales y genera el token CSRF con `csrfCookie()`.
+Las pruebas del módulo principal usan JUnit 5 (Jupiter). Se añadió una prueba E2E que demuestra el patrón Page Object Model; `BasePage`, `LoginPage` y `HomePage` encapsulan localizadores, esperas e interacciones. La suite TestNG se mantiene en un módulo Maven independiente para no mezclar motores con JUnit. El soporte común está en `src/test/java/pe/edu/iesptecnojuliaca/animeworld/support/PruebasApi.java`: inicia sesión como `demo` o `admin` mediante peticiones reales y genera el token CSRF con `csrfCookie()`.
 
 ## Entorno de pruebas
 
@@ -58,6 +59,24 @@ $env:JAVA_HOME='C:\Program Files\Java\jdk-21.0.12.1'
 Requisitos para Selenium: Google Chrome instalado. En el entorno de desarrollo se ejecutó con Chrome 159 y Selenium 4.37 (Selenium Manager resolvió el controlador; en el equipo ya estaba en la caché de Selenium). Las pruebas de interfaz usan `--headless=new`, `--window-size=1440,1000`, `--no-sandbox` y `--disable-dev-shm-usage`.
 
 > No redirigir la salida de Maven a un archivo dentro de `target\` cuando se ejecute `clean test`: Maven intenta borrar `target` y el archivo en uso provoca un fallo. Usar un archivo temporal fuera del proyecto (por ejemplo `$env:TEMP\salida-pruebas.log`).
+
+## Herramientas adicionales incorporadas
+
+### Page Object Model (POM)
+
+La prueba `AnimeWorldPageObjectSeleniumTest` utiliza `BasePage`, `LoginPage` y `HomePage` en `src/test/java/pe/edu/iesptecnojuliaca/animeworld/pages/`. `BasePage` concentra esperas explícitas, escritura y clics; las otras clases encapsulan los elementos de sus páginas.
+
+### TestNG y DataProvider
+
+La suite independiente está en `testing/testng/`. El método `endpointDevuelveCodigoEsperado` recibe seis combinaciones de rutas y códigos HTTP desde `@DataProvider`; además prueba una búsqueda del catálogo. Ejecuta desde la raíz: `./mvnw -f testing/testng/pom.xml test` (Windows: `.\mvnw.cmd -f testing/testng/pom.xml test`). La aplicación debe estar iniciada.
+
+### Postman y Newman
+
+La colección `testing/postman/AnimeWorld.postman_collection.json` cubre CSRF, login, sesión, catálogo, validación de parámetros y autorización. Ejecuta `npm install` y `npm run test:api` dentro de `testing/postman`, con la aplicación levantada. Los detalles están en `testing/postman/README.md`.
+
+### Selenium IDE
+
+El proyecto importable `testing/selenium-ide/AnimeWorld.side` contiene un escenario editable de inicio de sesión demo. Impórtalo en Selenium IDE y ejecútalo contra `http://localhost:8080`. El archivo no representa evidencia de una grabación ya ejecutada; guarda una captura del resultado real para la entrega.
 
 ## Resultado real de la última ejecución
 
