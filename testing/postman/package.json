@@ -1,0 +1,12 @@
+{
+  "name": "animeworld-postman-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ejecución automatizada de la colección Postman de AnimeWorld con Newman.",
+  "scripts": {
+    "test:api": "newman run AnimeWorld.postman_collection.json --env-var baseUrl=http://localhost:8080 --reporters cli,json --reporter-json-export reports/newman-report.json"
+  },
+  "devDependencies": {
+    "newman": "^6.2.1"
+  }
+}
