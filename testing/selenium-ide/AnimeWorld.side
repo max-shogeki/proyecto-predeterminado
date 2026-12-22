@@ -1,0 +1,76 @@
+{
+  "id": "animeworld-ui-registro-login",
+  "version": "2.0",
+  "name": "AnimeWorld - Selenium IDE",
+  "url": "http://localhost:8080",
+  "tests": [
+    {
+      "id": "login-demo",
+      "name": "Inicio de sesión demo",
+      "commands": [
+        {
+          "id": "open-login",
+          "comment": "Abrir la pantalla de inicio de sesión",
+          "command": "open",
+          "target": "/login.html",
+          "value": ""
+        },
+        {
+          "id": "wait-user",
+          "command": "waitForElementVisible",
+          "target": "id=login-usuario",
+          "value": ""
+        },
+        {
+          "id": "fill-demo",
+          "command": "click",
+          "target": "id=btn-demo",
+          "value": ""
+        },
+        {
+          "id": "assert-demo-user",
+          "command": "assertValue",
+          "target": "id=login-usuario",
+          "value": "demo"
+        },
+        {
+          "id": "login",
+          "command": "click",
+          "target": "id=btn-login",
+          "value": ""
+        },
+        {
+          "id": "wait-home",
+          "command": "waitForElementVisible",
+          "target": "css=#hero-contenido .hero-titulo",
+          "value": ""
+        },
+        {
+          "id": "assert-home-url",
+          "command": "assertLocation",
+          "target": "http://localhost:8080/index.html",
+          "value": ""
+        },
+        {
+          "id": "assert-user",
+          "command": "assertText",
+          "target": "id=zona-usuario",
+          "value": "Demo Otaku"
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "suite-login",
+      "name": "Flujos básicos de autenticación",
+      "tests": [
+        "login-demo"
+      ]
+    }
+  ],
+  "urls": [
+    "http://localhost:8080/"
+  ],
+  "plugins": []
+}
