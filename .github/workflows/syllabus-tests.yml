@@ -1,0 +1,73 @@
+name: Validación del sílabo - AnimeWorld
+
+on:
+  push:
+    branches: [main, testing-syllabus]
+  pull_request:
+    branches: [main]
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Instalar Chrome
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Configurar Node.js para Newman
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Ejecutar pruebas JUnit, integración, base de datos y Selenium
+        run: |
+          chmod +x ./mvnw
+          ./mvnw -B clean test
+
+      - name: Construir aplicación
+        run: ./mvnw -B -DskipTests package
+
+      - name: Iniciar AnimeWorld para las suites externas
+        run: |
+          java -jar target/animeworld-1.0.0.jar > /tmp/animeworld.log 2>&1 &
+          echo $! > /tmp/animeworld.pid
+          for intento in $(seq 1 60); do
+            if curl --fail --silent http://localhost:8080/api/auth/me > /dev/null; then
+              echo "AnimeWorld está disponible."
+              exit 0
+            fi
+            sleep 2
+          done
+          cat /tmp/animeworld.log
+          exit 1
+
+      - name: Ejecutar pruebas TestNG con DataProvider
+        run: ./mvnw -B -f testing/testng/pom.xml test
+
+      - name: Ejecutar colección Postman con Newman
+        working-directory: testing/postman
+        run: |
+          npm install
+          npm run test:api
+
+      - name: Guardar reportes de pruebas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reportes-animeworld
+          path: |
+            target/surefire-reports/
+            target/site/jacoco/
+            testing/testng/target/surefire-reports/
+            testing/postman/reports/
+          if-no-files-found: warn
