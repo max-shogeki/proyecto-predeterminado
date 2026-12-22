@@ -2,7 +2,7 @@
 
 ## Estrategia
 
-La suite automatizada de AnimeWorld está organizada en cuatro niveles:
+La suite automatizada de AnimeWorld está organizada en niveles unitarios, integración API, seguridad, persistencia y funcionales de navegador. El inventario incluye 53 métodos JUnit 5; los 49 resultados citados más abajo corresponden a la ejecución registrada antes de añadir `SeleniumTecnicasAvanzadasTest`, por lo que no prueban todavía los tres casos nuevos.
 
 | Nivel | Herramientas | Clases | Pruebas |
 |---|---|---|---:|
@@ -12,7 +12,8 @@ La suite automatizada de AnimeWorld está organizada en cuatro niveles:
 | Base de datos | Spring Boot Test + repositorios JPA + H2 en memoria | `BaseDatosIntegrationTest` | 8 |
 | Interfaz (funcional E2E) | Selenium WebDriver + Chrome headless | `AnimeWorldUiSeleniumTest` | 4 |
 | Interfaz con patrón POM | Selenium WebDriver + Page Object Model | `AnimeWorldPageObjectSeleniumTest` | 1 |
-| **Total JUnit 5** | | **7 clases** | **50** |
+| Técnicas avanzadas Selenium | RelativeLocator, Select, FluentWait, WebDriverWait y excepciones | `SeleniumTecnicasAvanzadasTest` | 3 |
+| **Total JUnit 5 (inventario de código)** | | **8 clases** | **53** |
 
 Las pruebas del módulo principal usan JUnit 5 (Jupiter). Se añadió una prueba E2E que demuestra el patrón Page Object Model; `BasePage`, `LoginPage` y `HomePage` encapsulan localizadores, esperas e interacciones. La suite TestNG se mantiene en un módulo Maven independiente para no mezclar motores con JUnit. El soporte común está en `src/test/java/pe/edu/iesptecnojuliaca/animeworld/support/PruebasApi.java`: inicia sesión como `demo` o `admin` mediante peticiones reales y genera el token CSRF con `csrfCookie()`.
 
@@ -66,9 +67,9 @@ Requisitos para Selenium: Google Chrome instalado. En el entorno de desarrollo s
 
 La prueba `AnimeWorldPageObjectSeleniumTest` utiliza `BasePage`, `LoginPage` y `HomePage` en `src/test/java/pe/edu/iesptecnojuliaca/animeworld/pages/`. `BasePage` concentra esperas explícitas, escritura y clics; las otras clases encapsulan los elementos de sus páginas.
 
-### TestNG y DataProvider
+### TestNG: ciclo de vida, aserciones y DataProvider
 
-La suite independiente está en `testing/testng/`. El método `endpointDevuelveCodigoEsperado` recibe seis combinaciones de rutas y códigos HTTP desde `@DataProvider`; además prueba una búsqueda del catálogo. Ejecuta desde la raíz: `./mvnw -f testing/testng/pom.xml test` (Windows: `.\mvnw.cmd -f testing/testng/pom.xml test`). La aplicación debe estar iniciada.
+La suite independiente está en `testing/testng/`. Incluye `@BeforeSuite`, `@BeforeClass`, `@BeforeMethod`, `@Test`, `@AfterMethod`, `@AfterClass` y `@AfterSuite`. El método `endpointDevuelveCodigoEsperado` recibe seis combinaciones de rutas y códigos HTTP desde `@DataProvider`; además prueba una búsqueda del catálogo. Las aserciones de TestNG verifican códigos HTTP, contenido no vacío y resultados de búsqueda. Ejecuta desde la raíz: `./mvnw -f testing/testng/pom.xml test` (Windows: `.\mvnw.cmd -f testing/testng/pom.xml test`). La aplicación debe estar iniciada.
 
 ### Postman y Newman
 
@@ -209,3 +210,28 @@ Además de la suite automatizada, la aplicación empaquetada (`.\mvnw.cmd -q -Ds
 - **Panel de filtros**: en escritorio es `sticky` con `max-height` y scroll interno para que los botones de aplicar/limpiar sigan siendo accesibles aunque la pantalla sea baja; en móvil vuelve a flujo normal.
 - **CSS `[hidden]`**: la regla `[hidden] { display: none !important; }` garantiza que el enlace `Admin` permanezca oculto para invitados aunque otros estilos definan `display`.
 - **Pruebas de UI y datos**: cada prueba de interfaz usa su propia base en memoria y un usuario nuevo o la cuenta demo, por lo que el orden de ejecución no afecta los resultados.
+
+
+### Selenium avanzado: localizadores relativos, Select, esperas y excepciones
+
+La clase `SeleniumTecnicasAvanzadasTest` incorpora tres escenarios nuevos:
+
+- `localizadoresRelativosYSelectPermitenFiltrarElCatalogo`: usa localizadores tradicionales por ID, `RelativeLocator` con `below` y `near` para ubicar el selector de año respecto al selector de género, `Select` para elegir un género real y acciones DOM para escribir y enviar el formulario.
+- `esperasExplicitaYFluidaSincronizanLaCargaDeLaPagina`: usa `WebDriverWait` (explícita) y `FluentWait` con intervalo de sondeo de 250 ms. La espera implícita queda en cero para evitar mezclar estrategias de sincronización.
+- `manejoDeExcepcionesInformaElementosAusentesYTimeouts`: comprueba `NoSuchElementException` y `TimeoutException`; antes de interactuar con controles, espera su visibilidad.
+
+Selenium 4 implementa los localizadores relativos `above`, `below`, `toLeftOf`, `toRightOf` y `near`. Ejemplos para adaptar a elementos reales de la página:
+
+```java
+RelativeLocator.with(By.tagName("label")).above(By.id("f-genero"));
+RelativeLocator.with(By.tagName("button")).toLeftOf(By.id("btn-menu"));
+RelativeLocator.with(By.tagName("button")).toRightOf(By.id("btn-menu"));
+RelativeLocator.with(By.tagName("select")).below(By.id("f-genero"));
+RelativeLocator.with(By.tagName("select")).near(By.id("f-genero"));
+```
+
+El sílabo menciona `ElementNotVisibleException`. En las versiones modernas de Selenium 4 esta excepción antigua ya no es la forma recomendada de sincronizar; el código actual comprueba visibilidad con `ExpectedConditions.visibilityOfElementLocated` y captura `TimeoutException` cuando el elemento no llega a estar visible. Esto cubre el problema funcional sin depender de una API obsoleta.
+
+### Base de datos: aislamiento y pruebas basadas en datos
+
+`BaseDatosIntegrationTest` usa H2 en memoria y `@Transactional`, por lo que cada caso revierte sus cambios al terminar. Las pruebas verifican esquema, relaciones, restricciones únicas, cifrado, idempotencia y eliminación coherente de registros relacionados. No se usa la base de datos persistente del usuario durante la suite. La conectividad y las consultas se realizan mediante repositorios Spring Data JPA; los datos de prueba se crean a partir del inicializador determinista. Para evitar contaminación entre pruebas, no se deben ejecutar casos que escriban contra la base persistente local.
