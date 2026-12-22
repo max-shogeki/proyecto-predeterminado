@@ -28,7 +28,7 @@ El proyecto corresponde al curso **Testing y Automatización de Pruebas Funciona
 | Base de datos | H2 en archivo local (`jdbc:h2:file:./data/animeworld`) |
 | Cliente HTTP externo | `RestClient` de Spring con timeouts configurables |
 | Interfaz | HTML5, CSS3 y JavaScript puro (sin frameworks ni CDN), imágenes locales (JPG y SVG) |
-| Pruebas | JUnit 5, MockMvc, Spring Security Test, Selenium WebDriver, servidor HTTP falso para Jikan |
+| Pruebas | JUnit 5, MockMvc, Spring Security Test, Selenium WebDriver (POM), TestNG, Postman/Newman |
 | Cobertura | JaCoCo 0.8.16 (reporte en `target/site/jacoco/`) |
 | Construcción | Maven Wrapper (`mvnw` / `mvnw.cmd`) |
 
@@ -89,7 +89,7 @@ La suite usa una base H2 en memoria, reinicia el esquema en cada contexto y conf
 | `ListaServiceTest` | 8 | Unidad de reglas de progreso y puntuación de la lista |
 | **Total** | **49** | **0 fallos, 0 errores, 0 omitidas — BUILD SUCCESS** |
 
-El detalle de escenarios y cómo interpretar los reportes está en [docs/pruebas.md](docs/pruebas.md).
+El detalle de escenarios y cómo interpretar los reportes está en [docs/pruebas.md](docs/pruebas.md). Las colecciones Postman/Newman están en `testing/postman/`; la suite independiente TestNG en `testing/testng/`; y el proyecto de ejemplo Selenium IDE en `testing/selenium-ide/`.
 
 ## Estructura del proyecto
 
@@ -116,6 +116,8 @@ src/main/resources/
 src/test/java/pe/edu/iesptecnojuliaca/animeworld/
 ├── AnimeWorldApiIntegrationTest.java
 ├── AnimeWorldUiSeleniumTest.java
+├── AnimeWorldPageObjectSeleniumTest.java
+├── pages/           BasePage, LoginPage y HomePage (Page Object Model)
 ├── BaseDatosIntegrationTest.java
 ├── SeguridadIntegrationTest.java
 ├── service/JikanServiceTest.java
