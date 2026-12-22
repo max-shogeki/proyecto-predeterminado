@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
-import org.openqa.selenium.remote.UnreachableBrowserException;
+import org.openqa.selenium.WebDriverException;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import pe.edu.iesptecnojuliaca.animeworld.pages.HomePage;
@@ -49,7 +49,7 @@ class AnimeWorldPageObjectSeleniumTest {
         if (driver != null) {
             try {
                 driver.quit();
-            } catch (UnreachableBrowserException ignored) {
+            } catch (WebDriverException ignored) {
                 // Chrome ya se cerró; no debe ocultar el resultado de la prueba.
             } finally {
                 driver = null;
