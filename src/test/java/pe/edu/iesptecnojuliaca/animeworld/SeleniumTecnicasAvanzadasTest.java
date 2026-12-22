@@ -67,12 +67,15 @@ class SeleniumTecnicasAvanzadasTest {
         driver.get(url("/explorar.html"));
 
         By genero = By.id("f-genero");
-        By anio = RelativeLocator.with(By.tagName("select"))
-                .below(genero)
-                .near(genero);
+        By anio = RelativeLocator.with(By.tagName("select")).below(genero);
+        By etiquetaGenero = RelativeLocator.with(By.tagName("label")).near(genero);
 
         WebElement selectorGenero = explicitWait.until(
                 ExpectedConditions.visibilityOfElementLocated(genero));
+        WebElement labelGenero = explicitWait.until(
+                ExpectedConditions.visibilityOfElementLocated(etiquetaGenero));
+        assertEquals("f-genero", labelGenero.getAttribute("for"),
+                "El localizador near debe encontrar la etiqueta del selector de género.");
         WebElement selectorAnio = explicitWait.until(
                 ExpectedConditions.visibilityOfElementLocated(anio));
 
