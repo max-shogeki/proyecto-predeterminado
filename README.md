@@ -37,7 +37,7 @@ El proyecto corresponde al curso **Testing y Automatización de Pruebas Funciona
 Requisitos:
 
 - **JDK 21** con `JAVA_HOME` apuntando a la instalación (por ejemplo `C:\Program Files\Java\jdk-21.0.12.1`).
-- No hace falta instalar Maven: el wrapper de Maven está incluido. Node.js solo se necesita para ejecutar Newman (`testing/postman`).
+- No hace falta instalar Maven: el wrapper de Maven está incluido. Node.js solo se necesita para ejecutar Newman (`testing/postman`) y Selenium IDE (`testing/selenium-ide`).
 - Para las pruebas de interfaz, **Google Chrome** instalado (Selenium Manager resuelve el controlador); si **Microsoft Edge** está disponible, `NavegadoresSeleniumTest` también lo prueba y, si falta, el caso se omite.
 
 En Windows (PowerShell):

@@ -11,7 +11,6 @@ import org.springframework.transaction.annotation.Transactional;
 import pe.edu.iesptecnojuliaca.animeworld.dto.AnimeAdminRequest;
 import pe.edu.iesptecnojuliaca.animeworld.dto.AnimeDetalleDto;
 import pe.edu.iesptecnojuliaca.animeworld.dto.AnimeResumenDto;
-import pe.edu.iesptecnojuliaca.animeworld.dto.EntradaListaDto;
 import pe.edu.iesptecnojuliaca.animeworld.dto.EpisodioDto;
 import pe.edu.iesptecnojuliaca.animeworld.dto.EstadisticasDto;
 import pe.edu.iesptecnojuliaca.animeworld.dto.EstudioDto;

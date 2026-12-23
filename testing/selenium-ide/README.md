@@ -31,6 +31,8 @@ npm run test:ide
 
 La configuración `.side.yml` declara `goog:chromeOptions` con `--headless=new`, `--no-sandbox`, `--disable-gpu` y `--disable-dev-shm-usage`, de modo que el navegador funciona sin pantalla en Windows y en Linux/CI. El script `run-side.cjs` envuelve a `selenium-side-runner` para citar correctamente las rutas de Windows con espacios (el runner oficial las concatena sin comillas al invocar Jest). El comando escribe el resultado en `reports/` (carpeta ignorada por Git) y devuelve código 0 cuando el caso pasa. La versión fijada es `selenium-side-runner` 4.0.13.
 
+El bloque `overrides` de `package.json` fija `glob` 15.0.10 en las dependencias transitivas del runner (`globSync` es compatible con el uso que hace `selenium-side-runner`), lo que elimina los avisos de `npm audit` sin cambiar la versión del runner. Se verificó con `npm ci`, `npm audit` (0 vulnerabilidades) y `npm run test:ide` (1 prueba aprobada).
+
 ## Evidencia de la ejecución del 22/12/2026
 
 - `evidencias/ejecucion-2026-12-22.txt`: salida de `npm run test:ide` con Chrome headless.

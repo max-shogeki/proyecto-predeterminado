@@ -8,5 +8,13 @@
   },
   "devDependencies": {
     "selenium-side-runner": "4.0.13"
+  },
+  "overrides": {
+    "selenium-side-runner": {
+      "glob": "^15.0.10"
+    },
+    "rimraf": {
+      "glob": "^15.0.10"
+    }
   }
 }

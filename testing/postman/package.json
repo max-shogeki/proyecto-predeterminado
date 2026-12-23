@@ -7,6 +7,6 @@
     "test:api": "newman run AnimeWorld.postman_collection.json --env-var baseUrl=http://localhost:8080 --reporters cli,json --reporter-json-export reports/newman-report.json"
   },
   "devDependencies": {
-    "newman": "^6.2.1"
+    "newman": "^6.2.3"
   }
 }

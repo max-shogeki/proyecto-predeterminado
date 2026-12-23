@@ -37,3 +37,7 @@ También puedes ejecutar `./run-newman.ps1` desde PowerShell. El informe JSON se
 Para cambiar la dirección de la aplicación, edita el argumento `baseUrl` del script de `package.json` o ejecuta Newman con `--env-var baseUrl=http://localhost:PUERTO`.
 
 > La colección usa las credenciales académicas de demostración documentadas en el README del proyecto. No uses estas credenciales en una instalación pública.
+
+## Nota sobre dependencias de desarrollo
+
+`newman` está fijado en su versión estable más reciente (`6.2.3`) y se usa únicamente para ejecutar la colección en local y en CI; no forma parte del JAR ni del runtime de AnimeWorld. `npm audit` aún reporta avisos en dependencias transitivas heredadas de Newman (como `postman-collection`, `postman-runtime` y sus librerías internas) que el mantenedor no ha actualizado; no afectan a la aplicación desplegada ni a las pruebas de la API.

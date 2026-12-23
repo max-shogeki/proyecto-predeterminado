@@ -13,25 +13,29 @@
 	<version>1.0.0</version>
 	<name>AnimeWorld</name>
 	<description>Plataforma web de exploración, seguimiento y reseñas de anime</description>
-	<url>https://github.com/</url>
+	<url>https://github.com/max-shogeki/proyecto-predeterminado</url>
 	<licenses>
 		<license>
 			<name>Uso académico</name>
+			<url>https://github.com/max-shogeki/proyecto-predeterminado</url>
 		</license>
 	</licenses>
 	<developers>
 		<developer>
 			<name>IESTP Manuel Núñez Butrón</name>
+			<organization>IESTP Manuel Núñez Butrón</organization>
+			<organizationUrl>https://github.com/max-shogeki/proyecto-predeterminado</organizationUrl>
 		</developer>
 	</developers>
 	<scm>
-		<connection/>
-		<developerConnection/>
-		<tag/>
-		<url/>
+		<connection>scm:git:https://github.com/max-shogeki/proyecto-predeterminado.git</connection>
+		<developerConnection>scm:git:ssh://git@github.com/max-shogeki/proyecto-predeterminado.git</developerConnection>
+		<url>https://github.com/max-shogeki/proyecto-predeterminado</url>
 	</scm>
 	<properties>
 		<java.version>21</java.version>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 	</properties>
 	<dependencies>
 		<dependency>
