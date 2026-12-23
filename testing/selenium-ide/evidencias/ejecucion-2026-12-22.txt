@@ -7,10 +7,10 @@ Running project AnimeWorld - Selenium IDE
 
 info: Running test Inicio de sesión demo
 info: Finished test Inicio de sesión demo Success
-PASS node_modules/selenium-side-runner/dist/main.test.js (8.101 s)
+PASS node_modules/selenium-side-runner/dist/main.test.js (13.286 s)
 
 Test Suites: 1 passed, 1 total
 Tests:       1 passed, 1 total
 Snapshots:   0 total
-Time:        8.194 s
-Test results written to: reports\results-2026-12-23T04-07-43.961Z.json
+Time:        13.423 s
+Test results written to: reports\results-2026-12-23T04-31-18.951Z.json

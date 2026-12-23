@@ -1,8 +1,9 @@
 capabilities:
   browserName: chrome
-  chromeOptions:
+  "goog:chromeOptions":
     args:
       - --headless=new
+      - --disable-gpu
       - --no-sandbox
       - --disable-dev-shm-usage
       - --window-size=1440,1000
