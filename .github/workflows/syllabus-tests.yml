@@ -64,7 +64,18 @@ jobs:
         working-directory: testing/selenium-ide
         run: |
           npm install
-          npm run test:ide
+          set +e
+          npm run test:ide 2>&1 | tee side.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" -ne 0 ]; then
+            {
+              echo '### Fallo de Selenium IDE en CI'
+              echo '```text'
+              tail -n 100 side.log
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit "$code"
 
       - name: Guardar reportes de pruebas
         if: always()
