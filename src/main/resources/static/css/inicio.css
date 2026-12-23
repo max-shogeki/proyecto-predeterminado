@@ -52,10 +52,11 @@
 /* ---------------------------- Cabecera ---------------------------- */
 
 .pagina-inicio .cabecera {
-    background: rgba(6, 7, 12, 0.86);
+    background: rgba(6, 7, 12, 0.94);
     border-bottom: 1px solid var(--linea);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    /* Sin blur: la cabecera es fija y el desenfoque continuo penaliza el scroll. */
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
 }
 
 .pagina-inicio .cabecera.con-sombra {
@@ -104,6 +105,7 @@
 
 .pagina-inicio .nav-link.activo {
     background: transparent;
+    box-shadow: none;
     color: var(--marfil);
 }
 
@@ -232,7 +234,7 @@
 .pagina-inicio .hero {
     position: relative;
     margin-top: 0;
-    min-height: clamp(560px, 78vh, 720px);
+    min-height: clamp(600px, 78vh, 720px);
     border: 0;
     border-bottom: 1px solid var(--linea);
     border-radius: 0;
@@ -246,13 +248,25 @@
 .pagina-inicio .hero-fondo {
     position: absolute;
     inset: -2%;
+    z-index: 0;
     background-size: cover;
     background-position: center 28%;
+    background-color: #0a0c13;
     filter: saturate(0.86) contrast(1.04) brightness(0.78);
     transform: scale(1.04);
+    opacity: 0;
     animation: heroDeriva 30s ease-in-out infinite alternate;
     will-change: transform;
-    transition: opacity 600ms ease;
+    transition: opacity 650ms ease;
+}
+
+.pagina-inicio .hero-fondo.visible {
+    opacity: 1;
+    z-index: 1;
+}
+
+.pagina-inicio .hero.hero-pausado .hero-fondo {
+    animation-play-state: paused;
 }
 
 @keyframes heroDeriva {
@@ -282,9 +296,31 @@
     margin-inline: auto;
     padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(5.25rem, 8vw, 6.5rem);
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    align-items: center;
+}
+
+/* Cada slide ocupa la misma celda: la altura del hero es el máximo de todos
+   los slides y no cambia al navegar. Los inactivos quedan ocultos e inertes. */
+.pagina-inicio .hero-slide {
+    grid-area: 1 / 1;
+    display: grid;
     grid-template-columns: minmax(0, 1fr) clamp(190px, 19vw, 262px);
     gap: clamp(2rem, 6vw, 5rem);
     align-items: center;
+    min-width: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 560ms ease, visibility 0s linear 560ms;
+}
+
+.pagina-inicio .hero-slide.activo {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 560ms ease, visibility 0s linear 0s;
 }
 
 .pagina-inicio .hero-texto {
@@ -336,13 +372,14 @@
 }
 
 .pagina-inicio .hero-titulo {
-    margin: 1.1rem 0 1.3rem;
-    max-width: 15ch;
+    margin: 1rem 0 1.2rem;
+    max-width: 18ch;
+    min-height: 2.08em;
     color: #faf6ee;
     font-family: var(--fuente-display);
-    font-size: clamp(2.6rem, 5.4vw, 5rem);
+    font-size: clamp(2.6rem, 4.6vw, 4.4rem);
     font-weight: 700;
-    line-height: 1.02;
+    line-height: 1.04;
     letter-spacing: -0.022em;
     text-shadow: 0 2px 34px rgba(0, 0, 0, 0.5);
     text-wrap: balance;
@@ -384,6 +421,7 @@
 
 .pagina-inicio .hero-sinopsis {
     max-width: 54ch;
+    min-height: calc(1.78em * 3);
     margin: 0 0 1.55rem;
     color: #c9c6bd;
     font-size: clamp(0.94rem, 1.05vw, 1.02rem);
@@ -467,6 +505,8 @@
 
 .pagina-inicio .hero-cargando {
     grid-column: 1 / -1;
+    grid-row: 1;
+    align-self: center;
     padding: 4rem 0;
     color: var(--gris);
     font-family: var(--fuente-display);
@@ -474,17 +514,17 @@
 }
 
 /* Animación editorial de entrada del slide */
-.pagina-inicio .hero-contenido.hero-animado .hero-texto > * {
+.pagina-inicio .hero-slide.animado .hero-texto > * {
     animation: heroEntrada 620ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 }
 
-.pagina-inicio .hero-contenido.hero-animado .hero-texto > *:nth-child(2) { animation-delay: 60ms; }
-.pagina-inicio .hero-contenido.hero-animado .hero-texto > *:nth-child(3) { animation-delay: 110ms; }
-.pagina-inicio .hero-contenido.hero-animado .hero-texto > *:nth-child(4) { animation-delay: 160ms; }
-.pagina-inicio .hero-contenido.hero-animado .hero-texto > *:nth-child(5) { animation-delay: 210ms; }
-.pagina-inicio .hero-contenido.hero-animado .hero-texto > *:nth-child(6) { animation-delay: 260ms; }
+.pagina-inicio .hero-slide.animado .hero-texto > *:nth-child(2) { animation-delay: 60ms; }
+.pagina-inicio .hero-slide.animado .hero-texto > *:nth-child(3) { animation-delay: 110ms; }
+.pagina-inicio .hero-slide.animado .hero-texto > *:nth-child(4) { animation-delay: 160ms; }
+.pagina-inicio .hero-slide.animado .hero-texto > *:nth-child(5) { animation-delay: 210ms; }
+.pagina-inicio .hero-slide.animado .hero-texto > *:nth-child(6) { animation-delay: 260ms; }
 
-.pagina-inicio .hero-contenido.hero-animado .hero-portada {
+.pagina-inicio .hero-slide.animado .hero-portada {
     animation: portadaEntrada 700ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 }
 
@@ -598,6 +638,8 @@
     border-radius: 0;
     background: transparent;
     overflow: visible;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
 }
 
 .pagina-inicio .stat:first-child {
@@ -783,9 +825,9 @@
     padding: 0.22rem 0.45rem;
     border-radius: 2px;
     border: 1px solid rgba(244, 240, 231, 0.14);
-    background: rgba(6, 7, 12, 0.78);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    background: rgba(6, 7, 12, 0.82);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     color: #f2d38f;
     font-size: 0.7rem;
     font-weight: 600;
@@ -801,9 +843,9 @@
     height: 30px;
     border-radius: 50%;
     border: 1px solid rgba(244, 240, 231, 0.2);
-    background: rgba(6, 7, 12, 0.66);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    background: rgba(6, 7, 12, 0.82);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     color: #d9d4c9;
     font-size: 0.86rem;
     transition: background 220ms ease, color 220ms ease, border-color 220ms ease, transform 220ms ease;
@@ -948,11 +990,93 @@
     text-transform: uppercase;
 }
 
-.pagina-inicio .esqueleto {
+.pagina-inicio .chip-genero-esqueleto {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 96px;
+    pointer-events: none;
+}
+
+.pagina-inicio .chip-genero-esqueleto:hover {
+    background: #090b11;
+}
+
+.pagina-inicio .genero-bloque-esqueleto {
+    pointer-events: none;
+}
+
+.pagina-inicio .esqueleto-bloque-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    width: min(100%, 380px);
+    padding-top: 0.2rem;
+}
+
+.pagina-inicio .esqueleto-mini {
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+}
+
+.pagina-inicio .esqueleto-mini .esqueleto-portada {
+    border-radius: 4px;
+    border: 1px solid var(--linea);
+    background: linear-gradient(160deg, #0c0f17, #121621);
+    animation: none;
+}
+
+.pagina-inicio .esqueleto-bloque-texto .esqueleto-linea {
+    height: 0.62rem;
+}
+
+.pagina-inicio .esqueleto-tarjeta {
+    display: flex;
+    flex-direction: column;
     border-radius: 6px;
-    min-height: 330px;
-    background: linear-gradient(100deg, #0b0d15 30%, #131722 50%, #0b0d15 70%);
+    border: 1px solid var(--linea);
+    background: var(--panel);
+    overflow: hidden;
+}
+
+.pagina-inicio .esqueleto-portada {
+    aspect-ratio: 2 / 3;
+    background: linear-gradient(100deg, #0d1018 30%, #161b27 50%, #0d1018 70%);
     background-size: 300% 100%;
+    animation: esqueletoBrillo 1.40s linear infinite;
+}
+
+.pagina-inicio .esqueleto-cuerpo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+    padding: 0.82rem 0.85rem 0.95rem;
+    min-height: 104px;
+}
+
+.pagina-inicio .esqueleto-linea {
+    display: block;
+    height: 0.6rem;
+    border-radius: 2px;
+    background: rgba(244, 240, 231, 0.065);
+}
+
+.pagina-inicio .esqueleto-linea.titulo {
+    width: 86%;
+    height: 0.82rem;
+    margin-bottom: 0.3rem;
+    background: rgba(244, 240, 231, 0.09);
+}
+
+.pagina-inicio .esqueleto-linea.corta {
+    width: 58%;
+}
+
+@keyframes esqueletoBrillo {
+    0% { background-position: 100% 0; }
+    100% { background-position: -100% 0; }
 }
 
 .pagina-inicio .estado-vacio {
@@ -1068,6 +1192,11 @@
     overflow: visible;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
+    /* Los bloques fuera de pantalla no se maquetan ni pintan hasta acercarse.
+       La altura estimada sigue la retícula real (6 columnas en escritorio) para
+       evitar saltos de scroll cuando el bloque entra en el viewport. */
+    content-visibility: auto;
+    contain-intrinsic-size: auto calc(min(100vw - 40px, 1200px) / 4 + 195px);
 }
 
 .pagina-inicio .genero-bloque::before {
@@ -1186,8 +1315,7 @@
     padding: 0.15rem 0.38rem;
     border-radius: 2px;
     border: 1px solid rgba(244, 240, 231, 0.14);
-    background: rgba(6, 7, 12, 0.78);
-    backdrop-filter: blur(6px);
+    background: rgba(6, 7, 12, 0.82);
     color: #f2d38f;
     font-size: 0.64rem;
     font-weight: 600;
@@ -1327,20 +1455,16 @@
 /* ---------------------------- Adaptación responsive ---------------------------- */
 
 @media (max-width: 1024px) {
-    .pagina-inicio .hero-contenido {
+    .pagina-inicio .hero-slide {
         grid-template-columns: minmax(0, 1fr) 200px;
         gap: 2.5rem;
-    }
-
-    .pagina-inicio .genero-bloque-animes {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 1.1rem 0.9rem;
     }
 }
 
 @media (max-width: 960px) {
-    .pagina-inicio .hero-contenido {
+    .pagina-inicio .hero-slide {
         grid-template-columns: 1fr;
+        gap: 0;
     }
 
     .pagina-inicio .hero-portada {
@@ -1354,13 +1478,32 @@
     }
 }
 
-@media (max-width: 900px) {
+/* La cabecera de la portada necesita ~1080 px con todos los enlaces:
+   se colapsa a menú desplegable antes de que aparezca scroll horizontal. */
+@media (max-width: 1100px) {
+    .pagina-inicio .cabecera-interna {
+        gap: 0.75rem;
+    }
+
     .pagina-inicio .menu {
+        position: absolute;
+        top: var(--cabecera-alto);
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
         gap: 0;
+        margin-left: 0;
         padding: 0.6rem 1.25rem 0.9rem;
         background: #080a10;
         border-bottom: 1px solid var(--linea);
         box-shadow: 0 22px 40px -18px rgba(0, 0, 0, 0.85);
+    }
+
+    .pagina-inicio .menu.abierto {
+        display: flex;
+        animation: menuEntrada 180ms ease both;
     }
 
     .pagina-inicio .nav-link {
@@ -1371,6 +1514,10 @@
         font-size: 0.72rem;
     }
 
+    .pagina-inicio .nav-link:hover {
+        background: transparent;
+    }
+
     .pagina-inicio .nav-link.activo::after {
         display: none;
     }
@@ -1379,6 +1526,25 @@
         border-bottom-color: transparent;
     }
 
+    .pagina-inicio .zona-usuario {
+        order: 2;
+        margin-left: auto;
+    }
+
+    .pagina-inicio .btn-menu {
+        display: grid;
+        place-items: center;
+        order: 3;
+        margin-left: 0;
+    }
+}
+
+@keyframes menuEntrada {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 900px) {
     .pagina-inicio .pie-interno {
         grid-template-columns: 1.2fr 1fr 1fr;
         gap: 2rem;
@@ -1417,7 +1583,7 @@
 
 @media (max-width: 640px) {
     .pagina-inicio .hero {
-        min-height: 0;
+        min-height: 600px;
         align-items: flex-end;
     }
 
@@ -1452,6 +1618,7 @@
     }
 
     .pagina-inicio .hero-sinopsis {
+        min-height: calc(1.68em * 4);
         margin-bottom: 1.2rem;
         font-size: 0.9rem;
         line-height: 1.68;
@@ -1471,13 +1638,15 @@
     }
 
     .pagina-inicio .hero-controles {
+        left: auto;
         right: 1rem;
         bottom: 1.15rem;
+        transform: none;
     }
 
     .pagina-inicio .hero-flecha {
-        width: 34px;
-        height: 34px;
+        width: 38px;
+        height: 38px;
     }
 
     .pagina-inicio .seccion {
@@ -1512,6 +1681,11 @@
         font-size: 0.85rem;
     }
 
+    .pagina-inicio .esqueleto-cuerpo {
+        min-height: 92px;
+        padding: 0.68rem 0.7rem 0.8rem;
+    }
+
     .pagina-inicio .grid-generos {
         grid-template-columns: 1fr;
     }
@@ -1522,11 +1696,16 @@
 
     .pagina-inicio .genero-bloque {
         padding: 1.7rem 0 1.85rem;
+        contain-intrinsic-size: auto calc(100vw + 225px);
     }
 
     .pagina-inicio .genero-bloque-animes {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 0.95rem 0.55rem;
+    }
+
+    .pagina-inicio .chip-genero-esqueleto {
+        min-height: 73px;
     }
 
     .pagina-inicio .mini-anime-titulo {
@@ -1591,8 +1770,14 @@
 
 @media (prefers-reduced-motion: reduce) {
     .pagina-inicio .hero-fondo,
-    .pagina-inicio .hero-contenido.hero-animado .hero-texto > *,
-    .pagina-inicio .hero-contenido.hero-animado .hero-portada {
+    .pagina-inicio .hero-slide.animado .hero-texto > *,
+    .pagina-inicio .hero-slide.animado .hero-portada,
+    .pagina-inicio .esqueleto-portada {
         animation: none !important;
+    }
+
+    .pagina-inicio .hero-fondo,
+    .pagina-inicio .hero-slide {
+        transition: none !important;
     }
 }

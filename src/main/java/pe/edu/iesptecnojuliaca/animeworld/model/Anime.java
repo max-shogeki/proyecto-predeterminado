@@ -1,5 +1,6 @@
 package pe.edu.iesptecnojuliaca.animeworld.model;
 
+import jakarta.persistence.Basic;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -103,6 +104,7 @@ public class Anime {
     private Long malId;
 
     @Lob
+    @Basic(fetch = FetchType.LAZY)
     @Column(name = "ficha_json")
     private String fichaJson;
 

@@ -1,5 +1,6 @@
 package pe.edu.iesptecnojuliaca.animeworld.repository;
 
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -18,6 +19,10 @@ public interface AnimeRepository extends JpaRepository<Anime, Long>, JpaSpecific
     Optional<Anime> findByTituloIgnoreCase(String titulo);
 
     boolean existsByTituloIgnoreCase(String titulo);
+
+    @EntityGraph(attributePaths = {"generos", "estudio"})
+    @Override
+    Page<Anime> findAll(Pageable pageable);
 
     @EntityGraph(attributePaths = {"generos", "estudio"})
     List<Anime> findTop6ByOrderByPopularidadDesc();

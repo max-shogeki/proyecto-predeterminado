@@ -344,8 +344,9 @@ public class AnimeService {
 
         List<AnimeResumenDto> recomendados = recomendados(usuarioId, 8);
 
+        List<GeneroDto> listaGeneros = generoService.listar();
         List<GeneroSeccionDto> generosDestacados = new ArrayList<>();
-        for (GeneroDto genero : generoService.listar()) {
+        for (GeneroDto genero : listaGeneros) {
             List<Anime> delGenero = animes.porGenero(genero.id(), PageRequest.of(0, 6));
             generosDestacados.add(new GeneroSeccionDto(genero, resumenes(delGenero, usuarioId)));
         }
@@ -359,7 +360,7 @@ public class AnimeService {
                 mejorValorados,
                 temporada,
                 recientes,
-                generoService.listar(),
+                listaGeneros,
                 estadisticas(),
                 hero,
                 tendencias,
