@@ -36,7 +36,7 @@ jobs:
           ./mvnw -B clean test 2>&1 | tee mvn-test.log
           code=${PIPESTATUS[0]}
           if [ "$code" -ne 0 ]; then
-            summary=$(grep -h -E 'Tests run:.*(Failures: [1-9]|Errors: [1-9])|<<< (FAILURE|ERROR)' target/surefire-reports/*.txt 2>/dev/null | head -n 30)
+            summary=$(grep -h -E 'Tests run:.*(Failures: [1-9]|Errors: [1-9])' target/surefire-reports/*.txt 2>/dev/null; grep -h -A 6 -E '<<< (FAILURE|ERROR)' target/surefire-reports/*.txt 2>/dev/null | head -n 120)
             if [ -z "$summary" ]; then summary=$(tail -n 60 mvn-test.log); fi
             msg=$(printf '%s\n' "$summary" | sed ':a;N;$!ba;s/%/%25/g; s/\r/%0D/g; s/\n/%0A/g')
             echo "::error title=Fallos en JUnit::$msg"
