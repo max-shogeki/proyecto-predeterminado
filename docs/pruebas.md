@@ -120,7 +120,7 @@ Newman necesitó corregir los scripts de prueba de la colección: la variable lo
 
 ### Integración continua
 
-El pipeline `.github/workflows/syllabus-tests.yml` se ejecutó sobre `main` (commit `7e83060`, run `51240106209`) y finalizó con éxito en GitHub Actions: JUnit, empaquetado, arranque del JAR, TestNG, Newman y publicación de reportes. Las ejecuciones antiguas de la rama `testing-syllabus` fallaban en JUnit y quedaron superadas por las correcciones integradas en `main`.
+El pipeline `.github/workflows/syllabus-tests.yml` se ejecutó sobre `main` (commit `8db3dbc`, run `51247806845`) y finalizó con éxito en GitHub Actions: JUnit, empaquetado, arranque del JAR, TestNG, Newman, Selenium IDE y publicación de reportes. Las ejecuciones antiguas de la rama `testing-syllabus` fallaban en JUnit y quedaron superadas por las correcciones integradas en `main`.
 
 Reportes generados:
 

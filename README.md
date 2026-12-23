@@ -99,7 +99,7 @@ Suites externas ejecutadas el 22/12/2026 contra el JAR levantado en `http://loca
 
 El detalle de escenarios y cómo interpretar los reportes está en [docs/pruebas.md](docs/pruebas.md); la verificación frente al sílabo (indicadores, instrumentos, ramas y brechas) está en [docs/cumplimiento-silabo.md](docs/cumplimiento-silabo.md). El portafolio semanal adaptado a AnimeWorld está en `docs/semana-01` a `docs/semana-17` y la guía de sustentación en [docs/sustentacion.md](docs/sustentacion.md).
 
-El escenario `testing/selenium-ide/AnimeWorld.side` se ejecutó con `selenium-side-runner` (1 suite y 1 prueba aprobadas, evidencias en `testing/selenium-ide/evidencias/`) y el pipeline `.github/workflows/syllabus-tests.yml` finalizó con éxito en GitHub Actions (run `51240106209`, rama `main`).
+El escenario `testing/selenium-ide/AnimeWorld.side` se ejecutó con `selenium-side-runner` (1 suite y 1 prueba aprobadas, evidencias en `testing/selenium-ide/evidencias/`) y el pipeline `.github/workflows/syllabus-tests.yml` finalizó con éxito en GitHub Actions (run `51247806845`, rama `main`), incluyendo JUnit, TestNG, Newman y Selenium IDE.
 
 ## Estructura del proyecto
 
