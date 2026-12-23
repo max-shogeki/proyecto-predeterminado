@@ -13,7 +13,7 @@ El sílabo consta de 18 sesiones agrupadas en tres indicadores de logro (**C5.IL
 - **Las 16 ramas semanales existen, son acumulativas y son ancestros de `main`.** Conservan la evidencia histórica del proyecto **Biblio** en `docs/semana-NN/`. El árbol de `main` (AnimeWorld) incorpora ahora su propio portafolio adaptado en `docs/semana-01/` a `docs/semana-17/`, con guía, matriz e instrumento de evaluación en cada carpeta.
 - **AnimeWorld (`main`) implementa y verificó las técnicas y herramientas del sílabo:** JUnit 5 con JaCoCo, pruebas de integración de API, Postman/Newman, Selenium IDE con `selenium-side-runner`, Selenium WebDriver con Chrome y Edge, localizadores tradicionales y relativos, `Select`, esperas, manejo de excepciones, Page Object Model, TestNG con `DataProvider`, pruebas sobre base de datos H2 y pipeline de CI.
 - **Resultado de las pruebas reales del 22/12/2026 en `main`:** 55 pruebas JUnit, 0 fallos; 6 solicitudes Newman con 0 fallos; 7 pruebas TestNG con 0 fallos; 1 escenario Selenium IDE aprobado. Cobertura JaCoCo: 93.3 % instrucciones, 64.0 % ramas, 89.3 % líneas.
-- **Integración continua:** el workflow `.github/workflows/syllabus-tests.yml` finalizó con éxito en GitHub Actions (`run 51261987228`, rama `main`, commit `4a859cf`).
+- **Integración continua:** el workflow `.github/workflows/syllabus-tests.yml` finalizó con éxito en GitHub Actions (`run 51373412580`, rama `main`, commit `46dc925`).
 - **Cumplimiento global:** las sesiones 1–16 están cubiertas en `main` con evidencia documental y ejecución real. La sesión 17 cuenta con la guía de sustentación y toda la evidencia técnica, pero **la sustentación oral corresponde al estudiante**; la sesión 18 (ingreso de notas) es una actividad administrativa del docente.
 
 ## 2. Indicadores de logro
@@ -124,7 +124,7 @@ Con el JAR en el puerto 8080 se verificó el catálogo completo: 125 fichas, 3,1
 
 ### 5.6 Integración continua
 
-El workflow `.github/workflows/syllabus-tests.yml` se ejecutó en GitHub Actions sobre `main` (run `51261987228`, commit `4a859cf`) y finalizó en **success**: descarga, Java 21, Chrome, Node, JUnit, empaquetado, arranque del JAR, TestNG, Newman, Selenium IDE y publicación de reportes. Las ejecuciones anteriores de la rama `testing-syllabus` fallaban en el paso de JUnit; quedaron superadas por las correcciones integradas en `main`.
+El workflow `.github/workflows/syllabus-tests.yml` se ejecutó en GitHub Actions sobre `main` (run `51373412580`, commit `46dc925`) y finalizó en **success**: descarga, Java 21, Chrome, Node, JUnit, empaquetado, arranque del JAR, TestNG, Newman, Selenium IDE y publicación de reportes. Las ejecuciones anteriores de la rama `testing-syllabus` fallaban en el paso de JUnit; quedaron superadas por las correcciones integradas en `main`.
 
 ### 5.7 Evidencia histórica de `semana-16` (Biblio)
 

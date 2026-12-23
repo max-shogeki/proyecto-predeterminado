@@ -117,7 +117,7 @@ npm run test:ide
 - Newman genera `testing/postman/reports/newman-report.json`.
 - TestNG deja sus reportes en `testing/testng/target/surefire-reports/`.
 - `selenium-side-runner` escribe el resultado en `testing/selenium-ide/reports/`; la evidencia real ya ejecutada está en `testing/selenium-ide/evidencias/`.
-- El flujo de integración continua equivalente está en `.github/workflows/syllabus-tests.yml` y se ejecutó con éxito en GitHub Actions (run `51261987228`).
+- El flujo de integración continua equivalente está en `.github/workflows/syllabus-tests.yml` y se ejecutó con éxito en GitHub Actions (run `51373412580`).
 
 ## 6. Consola H2
 
