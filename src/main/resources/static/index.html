@@ -4,16 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="AnimeWorld: explora un catálogo de 125 animes con fichas completas, personajes, galerías, tendencias, filtros avanzados, favoritos, seguimiento y comunidad.">
-    <meta name="theme-color" content="#05070f">
+    <meta name="theme-color" content="#06070c">
     <meta name="color-scheme" content="dark">
-    <meta property="og:title" content="AnimeWorld — Tu universo de anime">
+    <meta property="og:title" content="AnimeWorld — Tu próxima historia empieza aquí">
     <meta property="og:description" content="Explora, guarda y reseña tus animes favoritos en AnimeWorld.">
     <meta property="og:type" content="website">
     <title>AnimeWorld — Descubre tu próximo anime favorito</title>
     <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
     <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/inicio.css">
 </head>
-<body data-pagina="inicio">
+<body data-pagina="inicio" class="pagina-inicio">
 <a class="saltar-contenido" href="#contenido-principal">Saltar al contenido principal</a>
 
 <header class="cabecera" id="cabecera">
@@ -37,39 +38,70 @@
 </header>
 
 <main id="contenido-principal" tabindex="-1">
-    <div class="contenedor">
-        <section class="hero" id="hero" aria-label="Anime destacado" aria-roledescription="carrusel">
-            <div class="hero-fondo" id="hero-fondo" aria-hidden="true"></div>
-            <div class="hero-contenido" id="hero-contenido" aria-live="polite">
-                <div class="hero-cargando">Cargando recomendación destacada…</div>
-            </div>
-            <div class="hero-controles" id="hero-controles" aria-label="Controles del carrusel"></div>
-        </section>
-
-        <div class="estadisticas-grid" id="estadisticas-inicio" aria-label="Estadísticas de AnimeWorld">
-            <div class="stat"><span class="stat-icono">🎬</span><span class="stat-numero">…</span><span class="stat-etiqueta">Animes en catálogo</span></div>
-            <div class="stat"><span class="stat-icono">📡</span><span class="stat-numero">…</span><span class="stat-etiqueta">En emisión</span></div>
-            <div class="stat"><span class="stat-icono">📺</span><span class="stat-numero">…</span><span class="stat-etiqueta">Episodios listados</span></div>
-            <div class="stat"><span class="stat-icono">💬</span><span class="stat-numero">…</span><span class="stat-etiqueta">Reseñas de la comunidad</span></div>
-            <div class="stat"><span class="stat-icono">👥</span><span class="stat-numero">…</span><span class="stat-etiqueta">Usuarios registrados</span></div>
+    <section class="hero" id="hero" aria-label="Anime destacado" aria-roledescription="carrusel">
+        <div class="hero-fondo" id="hero-fondo" aria-hidden="true"></div>
+        <div class="hero-velo" aria-hidden="true"></div>
+        <div class="hero-contenido" id="hero-contenido" aria-live="polite">
+            <div class="hero-cargando">Cargando recomendación destacada…</div>
         </div>
+        <div class="hero-controles" id="hero-controles" aria-label="Controles del carrusel"></div>
+    </section>
 
+    <section class="cifras" aria-label="AnimeWorld en cifras">
+        <div class="contenedor">
+            <div class="estadisticas-grid" id="estadisticas-inicio">
+                <div class="stat"><span class="stat-numero">—</span><span class="stat-etiqueta">Animes en catálogo</span></div>
+                <div class="stat"><span class="stat-numero">—</span><span class="stat-etiqueta">En emisión</span></div>
+                <div class="stat"><span class="stat-numero">—</span><span class="stat-etiqueta">Episodios listados</span></div>
+                <div class="stat"><span class="stat-numero">—</span><span class="stat-etiqueta">Reseñas de la comunidad</span></div>
+                <div class="stat"><span class="stat-numero">—</span><span class="stat-etiqueta">Usuarios registrados</span></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="contenedor inicio-cuerpo">
         <section class="seccion" id="seccion-populares" aria-labelledby="titulo-populares">
             <div class="seccion-cabecera">
                 <div>
+                    <span class="seccion-kicker">01 · En tendencia</span>
                     <h2 class="titulo-seccion" id="titulo-populares">Tendencias ahora</h2>
                     <p class="subtitulo-seccion">Las series y películas más populares del momento.</p>
                 </div>
                 <a class="enlace-ver-todo" href="/explorar.html?orden=popularidad">Ver todo</a>
             </div>
-            <div class="grid-animes" id="grid-populares" aria-live="polite"></div>
+            <div class="grid-animes estanteria" id="grid-populares" aria-live="polite"></div>
         </section>
 
-        <section class="seccion" id="seccion-generos" aria-labelledby="titulo-generos">
+        <section class="seccion" id="seccion-valorados" aria-labelledby="titulo-valorados">
             <div class="seccion-cabecera">
                 <div>
+                    <span class="seccion-kicker">02 · Aclamados</span>
+                    <h2 class="titulo-seccion" id="titulo-valorados">Mejor valorados</h2>
+                    <p class="subtitulo-seccion">Joyas reconocidas por la crítica y la comunidad.</p>
+                </div>
+                <a class="enlace-ver-todo" href="/explorar.html?orden=puntuacion">Ver ranking</a>
+            </div>
+            <div class="grid-animes estanteria" id="grid-valorados" aria-live="polite"></div>
+        </section>
+
+        <section class="seccion" id="seccion-temporada" aria-labelledby="titulo-temporada">
+            <div class="seccion-cabecera">
+                <div>
+                    <span class="seccion-kicker">03 · Al día</span>
+                    <h2 class="titulo-seccion" id="titulo-temporada">Temporada actual</h2>
+                    <p class="subtitulo-seccion">Estrenos y continuaciones que puedes seguir ahora.</p>
+                </div>
+                <a class="enlace-ver-todo" href="/explorar.html?estado=EN_EMISION">Ver en emisión</a>
+            </div>
+            <div class="grid-animes estanteria" id="grid-temporada" aria-live="polite"></div>
+        </section>
+
+        <section class="seccion seccion-generos" id="seccion-generos" aria-labelledby="titulo-generos">
+            <div class="seccion-cabecera">
+                <div>
+                    <span class="seccion-kicker">04 · Directorio</span>
                     <h2 class="titulo-seccion" id="titulo-generos">Explora por género</h2>
-                    <p class="subtitulo-seccion">18 géneros con sus animes e imágenes para encontrar tu próxima historia.</p>
+                    <p class="subtitulo-seccion">Dieciocho géneros con sus títulos e imágenes para encontrar tu próxima historia.</p>
                 </div>
                 <a class="enlace-ver-todo" href="/explorar.html">Abrir filtros</a>
             </div>
@@ -77,75 +109,58 @@
             <div class="generos-destacados" id="generos-destacados" aria-live="polite"></div>
         </section>
 
-        <section class="seccion" id="seccion-valorados" aria-labelledby="titulo-valorados">
-            <div class="seccion-cabecera">
-                <div>
-                    <h2 class="titulo-seccion" id="titulo-valorados">Mejor valorados</h2>
-                    <p class="subtitulo-seccion">Joyas aclamadas por la crítica y la comunidad.</p>
-                </div>
-                <a class="enlace-ver-todo" href="/explorar.html?orden=puntuacion">Ver ranking</a>
-            </div>
-            <div class="grid-animes" id="grid-valorados" aria-live="polite"></div>
-        </section>
-
-        <section class="seccion" id="seccion-temporada" aria-labelledby="titulo-temporada">
-            <div class="seccion-cabecera">
-                <div>
-                    <h2 class="titulo-seccion" id="titulo-temporada">Temporada actual</h2>
-                    <p class="subtitulo-seccion">Estrenos y continuaciones que puedes seguir ahora.</p>
-                </div>
-                <a class="enlace-ver-todo" href="/explorar.html?estado=EN_EMISION">Ver en emisión</a>
-            </div>
-            <div class="grid-animes" id="grid-temporada" aria-live="polite"></div>
-        </section>
-
-        <section class="seccion" id="seccion-recientes" aria-labelledby="titulo-recientes">
-            <div class="seccion-cabecera">
-                <div>
-                    <h2 class="titulo-seccion" id="titulo-recientes">Recién agregados</h2>
-                    <p class="subtitulo-seccion">Lo último que se sumó al catálogo de AnimeWorld.</p>
-                </div>
-                <a class="enlace-ver-todo" href="/explorar.html?orden=recientes">Ver novedades</a>
-            </div>
-            <div class="grid-animes" id="grid-recientes" aria-live="polite"></div>
-        </section>
-
         <section class="seccion" id="seccion-proximos" aria-labelledby="titulo-proximos">
             <div class="seccion-cabecera">
                 <div>
+                    <span class="seccion-kicker">05 · En camino</span>
                     <h2 class="titulo-seccion" id="titulo-proximos">Próximos estrenos</h2>
                     <p class="subtitulo-seccion">Títulos anunciados y continuaciones que están por llegar.</p>
                 </div>
                 <a class="enlace-ver-todo" href="/explorar.html?estado=PROXIMAMENTE">Ver próximos</a>
             </div>
-            <div class="grid-animes" id="grid-proximos" aria-live="polite"></div>
+            <div class="grid-animes estanteria" id="grid-proximos" aria-live="polite"></div>
+        </section>
+
+        <section class="seccion" id="seccion-recientes" aria-labelledby="titulo-recientes">
+            <div class="seccion-cabecera">
+                <div>
+                    <span class="seccion-kicker">06 · Novedades</span>
+                    <h2 class="titulo-seccion" id="titulo-recientes">Recién agregados</h2>
+                    <p class="subtitulo-seccion">Lo último que se sumó al catálogo de AnimeWorld.</p>
+                </div>
+                <a class="enlace-ver-todo" href="/explorar.html?orden=recientes">Ver novedades</a>
+            </div>
+            <div class="grid-animes estanteria" id="grid-recientes" aria-live="polite"></div>
         </section>
 
         <section class="seccion" id="seccion-recomendados" aria-labelledby="titulo-recomendados">
             <div class="seccion-cabecera">
                 <div>
+                    <span class="seccion-kicker">07 · Para ti</span>
                     <h2 class="titulo-seccion" id="titulo-recomendados">Recomendados para ti</h2>
                     <p class="subtitulo-seccion">Selección personalizada según tus favoritos, tu lista y las mejores notas.</p>
                 </div>
                 <a class="enlace-ver-todo" href="/explorar.html?orden=puntuacion">Descubrir más</a>
             </div>
-            <div class="grid-animes" id="grid-recomendados" aria-live="polite"></div>
+            <div class="grid-animes estanteria" id="grid-recomendados" aria-live="polite"></div>
         </section>
 
         <section class="seccion" id="seccion-historicos" aria-labelledby="titulo-historicos">
             <div class="seccion-cabecera">
                 <div>
+                    <span class="seccion-kicker">08 · Clásicos</span>
                     <h2 class="titulo-seccion" id="titulo-historicos">Populares históricos</h2>
-                    <p class="subtitulo-seccion">Clásicos y fenómenos que marcaron generaciones y siguen vigentes.</p>
+                    <p class="subtitulo-seccion">Obras que marcaron generaciones y siguen vigentes.</p>
                 </div>
                 <a class="enlace-ver-todo" href="/explorar.html?orden=popularidad">Ver popularidad</a>
             </div>
-            <div class="grid-animes" id="grid-historicos" aria-live="polite"></div>
+            <div class="grid-animes estanteria" id="grid-historicos" aria-live="polite"></div>
         </section>
 
         <section class="banda-cta" id="banda-cta" aria-label="Invitación a registrarse">
-            <div>
-                <h2>Lleva tu lista de anime al siguiente nivel</h2>
+            <div class="banda-cta-texto">
+                <span class="seccion-kicker">Comunidad AnimeWorld</span>
+                <h2>Tu próxima historia empieza en tu lista.</h2>
                 <p>Crea tu cuenta gratis para guardar favoritos, registrar episodios vistos, puntuar tus series y escribir reseñas.</p>
             </div>
             <div id="cta-acciones" class="hero-acciones">

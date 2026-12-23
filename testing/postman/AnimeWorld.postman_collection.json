@@ -35,9 +35,9 @@
             "type": "text/javascript",
             "exec": [
               "pm.test('CSRF responde 200', function () { pm.response.to.have.status(200); });",
-              "const data = pm.response.json();",
-              "pm.expect(data.token).to.be.a('string').and.not.empty;",
-              "pm.collectionVariables.set('csrfToken', data.token);"
+              "const resp = pm.response.json();",
+              "pm.expect(resp.token).to.be.a('string').and.not.empty;",
+              "pm.collectionVariables.set('csrfToken', resp.token);"
             ]
           }
         }
@@ -75,9 +75,9 @@
             "type": "text/javascript",
             "exec": [
               "pm.test('Login correcto', function () { pm.response.to.have.status(200); });",
-              "const data = pm.response.json();",
-              "pm.expect(data.autenticado).to.eql(true);",
-              "pm.expect(data.usuario.username).to.eql('demo');"
+              "const resp = pm.response.json();",
+              "pm.expect(resp.autenticado).to.eql(true);",
+              "pm.expect(resp.usuario.username).to.eql('demo');"
             ]
           }
         }
@@ -127,9 +127,9 @@
             "type": "text/javascript",
             "exec": [
               "pm.test('Catálogo responde 200', function () { pm.response.to.have.status(200); });",
-              "const data = pm.response.json();",
-              "pm.expect(data.contenido).to.be.an('array').that.is.not.empty;",
-              "pm.expect(data.totalElementos).to.be.above(0);"
+              "const resp = pm.response.json();",
+              "pm.expect(resp.contenido).to.be.an('array').that.is.not.empty;",
+              "pm.expect(resp.totalElementos).to.be.above(0);"
             ]
           }
         }

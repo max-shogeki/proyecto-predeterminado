@@ -6,15 +6,15 @@ El proyecto corresponde al curso **Testing y Automatización de Pruebas Funciona
 
 ## Funcionalidades
 
-- **Portada dinámica**: carrusel hero automático y manual, estadísticas, 18 géneros con sus animes representativos, tendencias, mejor valorados, temporada actual, recientes, próximos estrenos, recomendados y populares históricos.
+- **Portada editorial**: carrusel hero cinematográfico con portada enmarcada, cifras del catálogo, secciones numeradas, 18 géneros con sus animes representativos, tendencias, mejor valorados, temporada actual, próxima temporada, recientes, recomendados y populares históricos.
 - **Catálogo**: 125 animes organizados en 18 géneros (se añadieron Histórico, Musical y Mecha sobre los 15 originales), con portadas, banners, retratos de personajes, galería y miniaturas de episodios locales.
 - **Explorar**: búsqueda en tiempo real por título, título original o sinopsis; filtros combinables por género, año, temporada, estado, tipo, estudio, puntuación mínima y popularidad mínima; chips de filtros activos; ordenamiento; paginación; URL sincronizada.
-- **Ficha completa de anime**: portada, banner, títulos japonés/inglés/sinónimos, sinopsis, ficha técnica (fecha de estreno, estudio, autor, demografía, fuente, clasificación, duración, emisión, productoras), etiquetas, galería con visor ampliado (lightbox), personajes principales y secundarios con imagen, nombre japonés, descripción, papel y actor de voz, temporadas, episodios reales con miniatura y sinopsis, películas/OVAs/especiales/secuelas, adaptaciones, manga, franquicia, curiosidades, premios, reseñas, recomendaciones y similares.
+- **Ficha completa de anime en español**: portada, banner, título japonés y título original cuando difiere (sin títulos en inglés ni alternativos), sinopsis, ficha técnica (fecha de estreno, estudio, autor, demografía, fuente, clasificación, duración, emisión, productoras), etiquetas, galería con visor ampliado (lightbox), personajes principales y secundarios con imagen, nombre japonés, descripción, papel y actor de voz, temporadas, episodios reales con miniatura y sinopsis, películas/OVAs/especiales/secuelas, adaptaciones, manga, franquicia, curiosidades, premios, reseñas, recomendaciones y similares.
 - **Cuentas y perfil**: registro, inicio de sesión con usuario o correo, cierre de sesión, página de perfil con avatar, biografía, fondo del primer favorito, favoritos, vistos/pendientes con progreso de episodios, reseñas propias y configuración persistente.
 - **Favoritos**: alternar favorito desde la ficha y listar los animes favoritos del usuario.
 - **Mi lista**: seguimiento por estado (`VIENDO`, `COMPLETADO`, `PENDIENTE`, `EN_PAUSA`, `ABANDONADO`), progreso de episodios y puntuación personal.
 - **Comunidad**: reseñas y calificaciones por anime (una por usuario y anime, puntuación de 1 a 10 y comentario), edición y eliminación propia, moderación por administradores y página pública con las últimas reseñas.
-- **Animaciones y accesibilidad**: zoom progresivo del hero, parallax, glassmorphism, partículas sutiles, scroll reveal, botones con brillo, transiciones, carga progresiva y respeto a `prefers-reduced-motion`.
+- **Animaciones y accesibilidad**: portada editorial sobria (sin exceso de neón, con recursos locales), transiciones y scroll reveal, carga progresiva, foco visible y respeto a `prefers-reduced-motion`.
 - **Administración**: CRUD de animes y géneros, gestión de usuarios (rol y estado) y moderación de reseñas, con reglas de integridad.
 - **Jikan (MyAnimeList)**: búsqueda externa con timeout, caché en memoria y respaldo automático en el catálogo local cuando la API no está disponible.
 - **Seguridad**: Spring Security con sesiones, contraseñas cifradas con BCrypt, roles `USER`/`ADMIN` y protección CSRF por cookie.
@@ -37,8 +37,8 @@ El proyecto corresponde al curso **Testing y Automatización de Pruebas Funciona
 Requisitos:
 
 - **JDK 21** con `JAVA_HOME` apuntando a la instalación (por ejemplo `C:\Program Files\Java\jdk-21.0.12.1`).
-- No hace falta instalar Maven ni Node.js: el wrapper de Maven está incluido.
-- Para las pruebas de interfaz, **Google Chrome** instalado (Selenium Manager resuelve el controlador).
+- No hace falta instalar Maven: el wrapper de Maven está incluido. Node.js solo se necesita para ejecutar Newman (`testing/postman`).
+- Para las pruebas de interfaz, **Google Chrome** instalado (Selenium Manager resuelve el controlador); si **Microsoft Edge** está disponible, `NavegadoresSeleniumTest` también lo prueba y, si falta, el caso se omite.
 
 En Windows (PowerShell):
 
@@ -77,19 +77,27 @@ java -jar target\animeworld-1.0.0.jar
 .\mvnw.cmd test
 ```
 
-La suite usa una base H2 en memoria, reinicia el esquema en cada contexto y configura Jikan contra un puerto inaccesible para que las pruebas de integración sean deterministas. Resultado de la última ejecución completa (`mvnw.cmd clean test`, 21/12/2026):
+La suite usa una base H2 en memoria, reinicia el esquema en cada contexto y configura Jikan contra un puerto inaccesible para que las pruebas de integración sean deterministas. Resultado de la última ejecución completa (`mvnw.cmd clean test`, 22/12/2026):
 
 | Clase de prueba | Pruebas | Tipo |
 |---|---:|---|
 | `AnimeWorldApiIntegrationTest` | 17 | Integración de API con MockMvc |
+| `AnimeWorldPageObjectSeleniumTest` | 1 | Flujo E2E con patrón Page Object Model |
 | `AnimeWorldUiSeleniumTest` | 4 | Funcional de interfaz con Selenium WebDriver y Chrome |
+| `NavegadoresSeleniumTest` | 2 | Cross browser con Chrome y Edge headless |
+| `SeleniumTecnicasAvanzadasTest` | 3 | RelativeLocator, `Select`, esperas explícita/fluida y excepciones |
 | `BaseDatosIntegrationTest` | 8 | Esquema, siembra, restricciones e idempotencia |
 | `SeguridadIntegrationTest` | 7 | Autenticación, autorización y CSRF |
 | `JikanServiceTest` | 5 | Unidad con servidor HTTP falso (caché, error, respaldo) |
 | `ListaServiceTest` | 8 | Unidad de reglas de progreso y puntuación de la lista |
-| **Total** | **49** | **0 fallos, 0 errores, 0 omitidas — BUILD SUCCESS** |
+| **Total** | **55** | **0 fallos, 0 errores, 0 omitidas - BUILD SUCCESS** |
 
-El detalle de escenarios y cómo interpretar los reportes está en [docs/pruebas.md](docs/pruebas.md). Las colecciones Postman/Newman están en `testing/postman/`; la suite independiente TestNG en `testing/testng/`; y el proyecto Selenium IDE en `testing/selenium-ide/`. Se añadieron escenarios de Selenium 4 para localizadores relativos, `Select`, esperas explícitas/fluidas y excepciones. Los escenarios incorporados después de la última ejecución documentada deben ejecutarse antes de presentar el resultado final.
+Suites externas ejecutadas el 22/12/2026 contra el JAR levantado en `http://localhost:8080`:
+
+- **Newman** (`testing/postman`, `npm run test:api`): 6 solicitudes, 6 scripts de prueba y 6 aserciones aprobadas, 0 fallos.
+- **TestNG** (`.\mvnw.cmd -f testing\testng\pom.xml test`): 7 pruebas aprobadas (6 rutas del `DataProvider` y una búsqueda real), 0 fallos.
+
+El detalle de escenarios y cómo interpretar los reportes está en [docs/pruebas.md](docs/pruebas.md); la verificación frente al sílabo (indicadores, instrumentos, ramas y brechas) está en [docs/cumplimiento-silabo.md](docs/cumplimiento-silabo.md). Queda pendiente la ejecución manual del escenario `testing/selenium-ide/AnimeWorld.side` y la primera ejecución real del pipeline `.github/workflows/syllabus-tests.yml` en GitHub Actions.
 
 ## Estructura del proyecto
 
@@ -117,6 +125,7 @@ src/test/java/pe/edu/iesptecnojuliaca/animeworld/
 ├── AnimeWorldApiIntegrationTest.java
 ├── AnimeWorldUiSeleniumTest.java
 ├── AnimeWorldPageObjectSeleniumTest.java
+├── NavegadoresSeleniumTest.java
 ├── SeleniumTecnicasAvanzadasTest.java
 ├── pages/           BasePage, LoginPage y HomePage (Page Object Model)
 ├── BaseDatosIntegrationTest.java
@@ -124,6 +133,13 @@ src/test/java/pe/edu/iesptecnojuliaca/animeworld/
 ├── service/JikanServiceTest.java
 ├── service/ListaServiceTest.java
 └── support/PruebasApi.java
+
+testing/
+├── postman/          Colección Postman y configuración Newman
+├── testng/           Suite Maven independiente con TestNG y DataProvider
+└── selenium-ide/     Proyecto importable de Selenium IDE
+
+.github/workflows/syllabus-tests.yml   Pipeline CI de JUnit, Newman y TestNG
 ```
 
 ## Documentación
@@ -138,6 +154,7 @@ src/test/java/pe/edu/iesptecnojuliaca/animeworld/
 | [docs/jikan.md](docs/jikan.md) | Integración externa, timeout, caché y respaldo local |
 | [docs/interfaz.md](docs/interfaz.md) | Identidad visual, páginas, módulos JS y accesibilidad |
 | [docs/pruebas.md](docs/pruebas.md) | Estrategia y matriz de pruebas, resultados reales y reportes |
+| [docs/cumplimiento-silabo.md](docs/cumplimiento-silabo.md) | Matriz de cumplimiento del sílabo: 16 sesiones, indicadores, instrumentos, evidencias y brechas |
 | [docs/guia-ejecucion.md](docs/guia-ejecucion.md) | Ejecución, configuración, consola H2 y solución de problemas |
 
 ## Propósito académico

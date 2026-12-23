@@ -53,7 +53,11 @@
         const episodiosTexto = anime.tipo === 'PELICULA'
             ? `${anime.episodios || 1} película`
             : `${anime.episodios || '—'} episodios`;
-        const tituloJapones = anime.tituloJapones || anime.tituloOriginal;
+        const tituloJapones = anime.tituloJapones || '';
+        const tituloOriginal = anime.tituloOriginal && anime.tituloOriginal !== anime.titulo
+            ? anime.tituloOriginal
+            : '';
+        const lineaOriginal = [...new Set([tituloJapones, tituloOriginal].filter(Boolean))].join(' · ');
         const extras = [
             anime.fechaEstreno ? `Estreno: <strong>${escapar(formatearFecha(anime.fechaEstreno))}</strong>` : '',
             anime.clasificacion ? `Clasificación: <strong>${escapar(anime.clasificacion)}</strong>` : '',
@@ -74,7 +78,7 @@
                     ${promedio}
                 </div>
                 <h1>${escapar(anime.titulo)}</h1>
-                ${tituloJapones ? `<p class="detalle-original">${escapar(tituloJapones)}${anime.tituloIngles && anime.tituloIngles !== anime.titulo ? ` · ${escapar(anime.tituloIngles)}` : ''}</p>` : ''}
+                ${lineaOriginal ? `<p class="detalle-original">${escapar(lineaOriginal)}</p>` : ''}
                 <div class="detalle-datos">
                     <span class="detalle-puntuacion">★ ${Number(anime.puntuacion || 0).toFixed(1)} <small>puntuación del catálogo</small></span>
                     <span><strong>${escapar(episodiosTexto)}</strong></span>
@@ -122,8 +126,6 @@
         }
         const filas = [];
         if (anime.tituloJapones) filas.push(filaDato('Título japonés', escapar(anime.tituloJapones)));
-        if (anime.tituloIngles) filas.push(filaDato('Título en inglés', escapar(anime.tituloIngles)));
-        if (anime.sinonimos && anime.sinonimos.length) filas.push(filaDato('Títulos alternativos', escapar(anime.sinonimos.join(' · '))));
         if (anime.fechaEstreno) filas.push(filaDato('Fecha de estreno', escapar(formatearFecha(anime.fechaEstreno))));
         if (anime.fechaFin) filas.push(filaDato('Fecha de finalización', escapar(formatearFecha(anime.fechaFin))));
         if (anime.demografia) filas.push(filaDato('Demografía', escapar(anime.demografia)));

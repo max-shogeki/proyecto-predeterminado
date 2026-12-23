@@ -38,3 +38,6 @@ node_modules/
 ### Base de datos H2 local
 data/
 
+### Reportes generados por Newman
+testing/postman/reports/*.json
+

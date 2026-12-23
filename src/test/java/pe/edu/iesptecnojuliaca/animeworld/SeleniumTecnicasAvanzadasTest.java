@@ -4,6 +4,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
@@ -99,11 +100,15 @@ class SeleniumTecnicasAvanzadasTest {
                 ExpectedConditions.elementToBeClickable(By.id("f-q")));
         busqueda.sendKeys("Frieren");
         WebElement botonBuscar = explicitWait.until(
-                ExpectedConditions.elementToBeClickable(
+                ExpectedConditions.presenceOfElementLocated(
                         By.cssSelector("#form-filtros button[type='submit']")));
-        botonBuscar.click();
+        // El sitio usa scroll suave y el panel de filtros es desplazable: llevamos el botón
+        // al centro de forma instantánea antes de pulsarlo para evitar clics interceptados.
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].scrollIntoView({behavior:'instant', block:'center', inline:'center'});", botonBuscar);
+        explicitWait.until(ExpectedConditions.elementToBeClickable(botonBuscar)).click();
 
-        assertTrue(explicitWait.until(d -> d.getCurrentUrl().contains("q=Frieren")));
+        assertTrue(explicitWait.until(ExpectedConditions.urlContains("q=Frieren")));
     }
 
     @Test

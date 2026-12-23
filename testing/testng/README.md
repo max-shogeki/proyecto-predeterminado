@@ -1,6 +1,6 @@
 # Suite TestNG con DataProvider
 
-Esta suite es independiente de la suite JUnit 5 de Spring Boot para evitar mezclar proveedores de pruebas y alterar las 49 pruebas existentes.
+Esta suite es independiente de la suite JUnit 5 de Spring Boot para evitar mezclar proveedores de pruebas y alterar las 55 pruebas existentes.
 
 ## Requisitos
 

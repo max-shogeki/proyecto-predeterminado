@@ -1,4 +1,4 @@
-/* AnimeWorld — portada principal: carrusel hero, secciones dinámicas y géneros */
+/* AnimeWorld — portada principal: carrusel editorial, secciones, directorio de géneros y CTA */
 (function () {
     'use strict';
     const AW = window.AnimeWorld;
@@ -10,6 +10,13 @@
         temporizador: null,
         pausado: false
     };
+
+    const ICONO_ANTERIOR = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const ICONO_SIGUIENTE = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+    function dosDigitos(numero) {
+        return String(numero).padStart(2, '0');
+    }
 
     function fondoHero(url) {
         const fondo = document.getElementById('hero-fondo');
@@ -25,28 +32,40 @@
             .map(g => `<span class="chip-genero-mini">${escapar(g)}</span>`).join('');
         const favorito = Boolean(anime.favorito);
         const puntaje = Number(anime.puntuacion || 0).toFixed(1);
+        const total = hero.slides.length;
+        const actual = hero.indice + 1;
+        const episodios = anime.tipo === 'PELICULA'
+            ? `${anime.episodios || 1} película`
+            : `${anime.episodios || '—'} episodios`;
+        const meta = [
+            `<span class="hero-nota">★ ${puntaje}</span>`,
+            anime.anio ? `<span>${escapar(anime.anio)}</span>` : '',
+            `<span>${escapar(etiquetaTipo(anime.tipo))}</span>`,
+            `<span>${escapar(episodios)}</span>`,
+            `<span>${escapar(etiquetaEstadoAnime(anime.estado))}</span>`,
+            anime.estudio ? `<span>${escapar(anime.estudio)}</span>` : ''
+        ].filter(Boolean).join('');
+
         return `
             <div class="hero-texto">
-                <span class="hero-etiqueta">★ Destacado AnimeWorld</span>
-                <h1 class="hero-titulo">${escapar(anime.titulo)}</h1>
-                <div class="hero-meta">
-                    <span class="puntaje-grande">★ ${puntaje}</span>
-                    <span>${escapar(anime.anio)}</span>
-                    <span>${escapar(etiquetaTipo(anime.tipo))}</span>
-                    <span>${escapar(anime.episodios)} ${anime.tipo === 'PELICULA' ? 'película' : 'episodios'}</span>
-                    <span>${escapar(etiquetaEstadoAnime(anime.estado))}</span>
-                    ${anime.estudio ? `<span>${escapar(anime.estudio)}</span>` : ''}
+                <div class="hero-superior">
+                    <span class="hero-etiqueta">Destacado AnimeWorld</span>
+                    <span class="hero-indice" aria-hidden="true">${dosDigitos(actual)} <i>/</i> ${dosDigitos(total)}</span>
                 </div>
-                <div class="hero-generos">${generos}</div>
+                <h1 class="hero-titulo">${escapar(anime.titulo)}</h1>
+                <div class="hero-meta">${meta}</div>
                 <p class="hero-sinopsis">${escapar(anime.sinopsis || '')}</p>
+                <div class="hero-generos">${generos}</div>
                 <div class="hero-acciones">
-                    <a class="boton primario" href="/anime.html?id=${anime.id}">Ver ficha completa</a>
-                    <a class="boton secundario" href="/explorar.html">Explorar catálogo</a>
+                    <a class="boton primario" href="/anime.html?id=${anime.id}">
+                        Ver ficha completa <span class="boton-flecha" aria-hidden="true">→</span>
+                    </a>
                     <button class="boton secundario" type="button" data-favorito-id="${anime.id}"
                             aria-pressed="${favorito}" aria-label="${favorito ? 'Quitar de favoritos' : 'Agregar a favoritos'}">
                         <span class="icono-favorito" aria-hidden="true">♥</span>
                         <span class="texto-favorito">${favorito ? 'En favoritos' : 'Agregar a favoritos'}</span>
                     </button>
+                    <a class="hero-enlace" href="/explorar.html">Explorar catálogo</a>
                 </div>
             </div>
             <a class="hero-portada" href="/anime.html?id=${anime.id}" aria-label="Ver ficha de ${escapar(anime.titulo)}">
@@ -68,9 +87,9 @@
                     data-hero-ir="${i}" aria-label="Mostrar destacado ${i + 1}: ${escapar(s.titulo)}"
                     aria-current="${i === hero.indice ? 'true' : 'false'}"></button>`).join('');
         controles.innerHTML = `
-            <button type="button" class="hero-flecha" data-hero-mover="-1" aria-label="Destacado anterior">‹</button>
+            <button type="button" class="hero-flecha" data-hero-mover="-1" aria-label="Destacado anterior">${ICONO_ANTERIOR}</button>
             <div class="hero-puntos" role="tablist" aria-label="Destacados">${puntos}</div>
-            <button type="button" class="hero-flecha" data-hero-mover="1" aria-label="Siguiente destacado">›</button>`;
+            <button type="button" class="hero-flecha" data-hero-mover="1" aria-label="Siguiente destacado">${ICONO_SIGUIENTE}</button>`;
     }
 
     function mostrarSlide(indice, animar) {
@@ -149,6 +168,13 @@
                     mostrarSlide(Number(ir.dataset.heroIr), true);
                 }
             });
+            seccionHero.addEventListener('keydown', evento => {
+                if (evento.key === 'ArrowLeft') {
+                    mostrarSlide(hero.indice - 1, true);
+                } else if (evento.key === 'ArrowRight') {
+                    mostrarSlide(hero.indice + 1, true);
+                }
+            });
             let toqueX = null;
             seccionHero.addEventListener('touchstart', evento => {
                 toqueX = evento.touches[0] ? evento.touches[0].clientX : null;
@@ -173,31 +199,43 @@
 
     function crearEstadisticas(estadisticas) {
         const contenedor = document.getElementById('estadisticas-inicio');
+        if (!contenedor) {
+            return;
+        }
         const numero = valor => Number(valor || 0).toLocaleString('es-PE');
-        contenedor.innerHTML = `
-            <div class="stat" data-revelar><span class="stat-icono">🎬</span><span class="stat-numero">${numero(estadisticas.totalAnimes)}</span><span class="stat-etiqueta">Animes en catálogo</span></div>
-            <div class="stat" data-revelar><span class="stat-icono">📡</span><span class="stat-numero">${numero(estadisticas.animesEnEmision)}</span><span class="stat-etiqueta">En emisión</span></div>
-            <div class="stat" data-revelar><span class="stat-icono">📺</span><span class="stat-numero">${numero(estadisticas.totalEpisodios)}</span><span class="stat-etiqueta">Episodios listados</span></div>
-            <div class="stat" data-revelar><span class="stat-icono">💬</span><span class="stat-numero">${numero(estadisticas.totalResenas)}</span><span class="stat-etiqueta">Reseñas de la comunidad</span></div>
-            <div class="stat" data-revelar><span class="stat-icono">👥</span><span class="stat-numero">${numero(estadisticas.totalUsuarios)}</span><span class="stat-etiqueta">Usuarios registrados</span></div>`;
+        const cifras = [
+            ['Animes en catálogo', estadisticas.totalAnimes],
+            ['En emisión', estadisticas.animesEnEmision],
+            ['Episodios listados', estadisticas.totalEpisodios],
+            ['Reseñas de la comunidad', estadisticas.totalResenas],
+            ['Usuarios registrados', estadisticas.totalUsuarios]
+        ];
+        contenedor.innerHTML = cifras.map(([etiqueta, valor]) => `
+            <div class="stat" data-revelar>
+                <span class="stat-numero">${numero(valor)}</span>
+                <span class="stat-etiqueta">${escapar(etiqueta)}</span>
+            </div>`).join('');
         revelarAlScroll(contenedor);
     }
 
     function crearGeneros(generos) {
         const contenedor = document.getElementById('grid-generos');
+        if (!contenedor) {
+            return;
+        }
         if (!generos || generos.length === 0) {
             contenedor.innerHTML = `<p class="subtitulo-seccion">Aún no hay géneros registrados.</p>`;
             return;
         }
-        contenedor.innerHTML = generos.map(g => `
+        contenedor.innerHTML = generos.map((g, i) => `
             <a class="chip-genero" href="/explorar.html?genero=${g.id}"
-               data-revelar style="border-left:3px solid ${escapar(g.color)}">
-                <span class="icono-genero" style="background:${escapar(g.color)}22;color:${escapar(g.color)}">${escapar(g.icono)}</span>
+               data-revelar style="--color-genero:${escapar(g.color || '#8b5cf6')}">
+                <span class="chip-genero-num" aria-hidden="true">${dosDigitos(i + 1)}</span>
                 <span class="chip-genero-texto">
                     <strong>${escapar(g.nombre)}</strong>
-                    <small>${escapar(AW.recortar(g.descripcion || '', 58))}</small>
+                    <small>${escapar(AW.recortar(g.descripcion || '', 62))}</small>
                 </span>
-                <span class="total-genero">${g.totalAnimes}</span>
+                <span class="total-genero" title="${escapar(g.totalAnimes)} títulos en el catálogo">${escapar(g.totalAnimes)}</span>
             </a>`).join('');
         revelarAlScroll(contenedor);
     }
@@ -218,7 +256,7 @@
                 return '';
             }
             const tarjetas = animes.map(anime => `
-                <a class="mini-anime" href="/anime.html?id=${anime.id}" data-revelar>
+                <a class="mini-anime" href="/anime.html?id=${anime.id}">
                     <span class="mini-anime-portada">
                         <img src="${escapar(anime.imagenUrl || '/img/portadas/default.svg')}"
                              alt="Portada de ${escapar(anime.titulo)}" loading="lazy" decoding="async">
@@ -230,13 +268,15 @@
             return `
                 <article class="genero-bloque" style="--color-genero:${escapar(g.color || '#8b5cf6')}" data-revelar>
                     <header class="genero-bloque-cabecera">
-                        <div>
-                            <h3>
-                                <span class="icono-genero" style="background:${escapar(g.color || '#8b5cf6')}22;color:${escapar(g.color || '#8b5cf6')}">${escapar(g.icono || '🎞️')}</span>
-                                ${escapar(g.nombre || 'Género')}
-                                <span class="total-genero">${g.totalAnimes != null ? g.totalAnimes : animes.length}</span>
-                            </h3>
-                            <p>${escapar(g.descripcion || '')}</p>
+                        <div class="genero-bloque-titulo">
+                            <span class="genero-bloque-num" aria-hidden="true">${dosDigitos(indice + 1)}</span>
+                            <div>
+                                <h3>
+                                    ${escapar(g.nombre || 'Género')}
+                                    <span class="total-genero">${g.totalAnimes != null ? escapar(g.totalAnimes) : animes.length}</span>
+                                </h3>
+                                <p>${escapar(g.descripcion || '')}</p>
+                            </div>
                         </div>
                         <a class="enlace-ver-todo" href="/explorar.html?genero=${g.id}">Ver todos</a>
                     </header>
@@ -257,7 +297,7 @@
                 titulo.textContent = `Hola, ${usuario.nombre}. ¿Qué verás hoy?`;
             }
             acciones.innerHTML = `
-                <a class="boton primario" href="/mi-lista.html">Ir a mi lista</a>
+                <a class="boton primario" href="/mi-lista.html">Ir a mi lista <span class="boton-flecha" aria-hidden="true">→</span></a>
                 <a class="boton secundario" href="/perfil.html">Ver mi perfil</a>`;
         }
     }

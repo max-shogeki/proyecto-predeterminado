@@ -2,7 +2,7 @@
 
 ## Estrategia
 
-La suite automatizada de AnimeWorld está organizada en niveles unitarios, integración API, seguridad, persistencia y funcionales de navegador. El inventario incluye 53 métodos JUnit 5; los 49 resultados citados más abajo corresponden a la ejecución registrada antes de añadir `SeleniumTecnicasAvanzadasTest`, por lo que no prueban todavía los tres casos nuevos.
+La suite automatizada de AnimeWorld está organizada en niveles unitarios, integración API, seguridad, persistencia y funcionales de navegador. El inventario actual incluye 55 métodos JUnit 5 en 9 clases, ejecutados completos el 22/12/2026 con 0 fallos, 0 errores y 0 omitidos.
 
 | Nivel | Herramientas | Clases | Pruebas |
 |---|---|---|---:|
@@ -13,7 +13,8 @@ La suite automatizada de AnimeWorld está organizada en niveles unitarios, integ
 | Interfaz (funcional E2E) | Selenium WebDriver + Chrome headless | `AnimeWorldUiSeleniumTest` | 4 |
 | Interfaz con patrón POM | Selenium WebDriver + Page Object Model | `AnimeWorldPageObjectSeleniumTest` | 1 |
 | Técnicas avanzadas Selenium | RelativeLocator, Select, FluentWait, WebDriverWait y excepciones | `SeleniumTecnicasAvanzadasTest` | 3 |
-| **Total JUnit 5 (inventario de código)** | | **8 clases** | **53** |
+| Navegadores (cross browser) | Selenium WebDriver + Chrome y Edge headless | `NavegadoresSeleniumTest` | 2 |
+| **Total JUnit 5** | | **9 clases** | **55** |
 
 Las pruebas del módulo principal usan JUnit 5 (Jupiter). Se añadió una prueba E2E que demuestra el patrón Page Object Model; `BasePage`, `LoginPage` y `HomePage` encapsulan localizadores, esperas e interacciones. La suite TestNG se mantiene en un módulo Maven independiente para no mezclar motores con JUnit. El soporte común está en `src/test/java/pe/edu/iesptecnojuliaca/animeworld/support/PruebasApi.java`: inicia sesión como `demo` o `admin` mediante peticiones reales y genera el token CSRF con `csrfCookie()`.
 
@@ -57,7 +58,7 @@ $env:JAVA_HOME='C:\Program Files\Java\jdk-21.0.12.1'
 .\mvnw.cmd test "-Dtest=AnimeWorldUiSeleniumTest#portadaMuestraHeroeTendenciasYExplorarFiltraPorBusqueda"
 ```
 
-Requisitos para Selenium: Google Chrome instalado. En el entorno de desarrollo se ejecutó con Chrome 159 y Selenium 4.37 (Selenium Manager resolvió el controlador; en el equipo ya estaba en la caché de Selenium). Las pruebas de interfaz usan `--headless=new`, `--window-size=1440,1000`, `--no-sandbox` y `--disable-dev-shm-usage`.
+Requisitos para Selenium: Google Chrome instalado; Microsoft Edge es opcional para el caso cross browser (si no está, la prueba se omite con una suposición de JUnit). En el entorno de desarrollo se ejecutó con Chrome 159 y Selenium 4.37 (Selenium Manager resolvió el controlador; en el equipo ya estaba en la caché de Selenium). Las pruebas de interfaz usan `--headless=new`, `--window-size=1440,1000`, `--no-sandbox` y `--disable-dev-shm-usage`.
 
 > No redirigir la salida de Maven a un archivo dentro de `target\` cuando se ejecute `clean test`: Maven intenta borrar `target` y el archivo en uso provoca un fallo. Usar un archivo temporal fuera del proyecto (por ejemplo `$env:TEMP\salida-pruebas.log`).
 
@@ -81,24 +82,42 @@ El proyecto importable `testing/selenium-ide/AnimeWorld.side` contiene un escena
 
 ## Resultado real de la última ejecución
 
-Comando ejecutado el **21/12/2026**:
+Comando ejecutado el **22/12/2026**:
 
 ```powershell
 .\mvnw.cmd clean test
 ```
 
-Salida real de Surefire:
+Salida real de Surefire (resumen por clase):
 
 ```text
 [INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0 -- in pe.edu.iesptecnojuliaca.animeworld.AnimeWorldApiIntegrationTest
+[INFO] Tests run: 1,  Failures: 0, Errors: 0, Skipped: 0 -- in pe.edu.iesptecnojuliaca.animeworld.AnimeWorldPageObjectSeleniumTest
 [INFO] Tests run: 4,  Failures: 0, Errors: 0, Skipped: 0 -- in pe.edu.iesptecnojuliaca.animeworld.AnimeWorldUiSeleniumTest
 [INFO] Tests run: 8,  Failures: 0, Errors: 0, Skipped: 0 -- in pe.edu.iesptecnojuliaca.animeworld.BaseDatosIntegrationTest
+[INFO] Tests run: 2,  Failures: 0, Errors: 0, Skipped: 0 -- in pe.edu.iesptecnojuliaca.animeworld.NavegadoresSeleniumTest
 [INFO] Tests run: 7,  Failures: 0, Errors: 0, Skipped: 0 -- in pe.edu.iesptecnojuliaca.animeworld.SeguridadIntegrationTest
+[INFO] Tests run: 3,  Failures: 0, Errors: 0, Skipped: 0 -- in pe.edu.iesptecnojuliaca.animeworld.SeleniumTecnicasAvanzadasTest
 [INFO] Tests run: 5,  Failures: 0, Errors: 0, Skipped: 0 -- in pe.edu.iesptecnojuliaca.animeworld.service.JikanServiceTest
 [INFO] Tests run: 8,  Failures: 0, Errors: 0, Skipped: 0 -- in pe.edu.iesptecnojuliaca.animeworld.service.ListaServiceTest
-[INFO] Tests run: 49, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 55, Failures: 0, Errors: 0, Skipped: 0
 [INFO] BUILD SUCCESS
 ```
+
+`NavegadoresSeleniumTest` abre la portada editorial en Chrome y en Edge headless (2 casos parametrizados) y verifica el título del hero, los 18 chips de género, la zona de usuario con «Iniciar sesión» y el enlace `Admin` oculto para invitados.
+
+### Suites externas ejecutadas el 22/12/2026
+
+Con el JAR empaquetado (`.\mvnw.cmd -q -DskipTests package`) levantado en `http://localhost:8080`:
+
+| Suite | Comando | Resultado real |
+|---|---|---|
+| Postman / Newman | `npm run test:api` dentro de `testing/postman` | 6 solicitudes ejecutadas, 6 scripts de prueba y 6 aserciones aprobadas, 0 fallos (`exit=0`) |
+| TestNG con DataProvider | `.\mvnw.cmd -f testing\testng\pom.xml test` | 7 pruebas ejecutadas (6 rutas del `DataProvider` + búsqueda «Frieren»), 0 fallos, `BUILD SUCCESS` |
+
+Newman necesitó corregir los scripts de prueba de la colección: la variable local `const data` chocaba con la variable reservada `data` de Newman y se reemplazó por `const resp`; la colección resultante guarda `csrfToken`, inicia sesión como `demo`, conserva la cookie de sesión y valida el `403` del panel administrativo.
+
+Pendiente de ejecución manual: el escenario `testing/selenium-ide/AnimeWorld.side` (importable en Selenium IDE; el archivo no es evidencia de una ejecución ya realizada) y el pipeline `.github/workflows/syllabus-tests.yml` en GitHub Actions.
 
 Reportes generados:
 

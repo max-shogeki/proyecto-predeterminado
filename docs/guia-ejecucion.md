@@ -73,7 +73,7 @@ El JAR ejecutable queda en `target/animeworld-1.0.0.jar`. El directorio de traba
 ## 5. Ejecutar las pruebas
 
 ```powershell
-# Suite completa (45 pruebas)
+# Suite completa (55 pruebas)
 .\mvnw.cmd test
 
 # Limpieza y suite completa
@@ -89,7 +89,30 @@ El JAR ejecutable queda en `target/animeworld-1.0.0.jar`. El directorio de traba
 - Las pruebas usan `src/test/resources/application.properties` (H2 en memoria, Jikan contra `http://localhost:9`); no modifican `data/animeworld.mv.db`.
 - Si se redirige la salida a un archivo, hacerlo fuera de `target\` (por ejemplo `$env:TEMP\pruebas.log`) porque `clean` intenta borrar `target`.
 - Reportes: `target/surefire-reports/` y cobertura `target/site/jacoco/index.html`.
-- Resultado esperado de la suite completa: **45 pruebas, 0 fallos, 0 errores**. Ver [pruebas.md](pruebas.md).
+- Resultado esperado de la suite completa: **55 pruebas, 0 fallos, 0 errores**. Ver [pruebas.md](pruebas.md).
+
+### Suites externas del sílabo
+
+Estas suites necesitan la aplicación empaquetada y levantada en `http://localhost:8080`. Los detalles de cada herramienta están en `testing/postman/README.md`, `testing/testng/README.md` y `testing/selenium-ide/AnimeWorld.side`.
+
+```powershell
+# Postman y Newman (requiere Node.js; instala newman la primera vez)
+cd testing\postman
+npm install
+npm run test:api
+
+# TestNG independiente con DataProvider
+cd ..\..
+.\mvnw.cmd -f testing\testng\pom.xml test
+
+# Selenium IDE: importar testing\selenium-ide\AnimeWorld.side en el IDE
+# y ejecutar el escenario de inicio de sesión demo contra http://localhost:8080
+```
+
+- Newman genera `testing/postman/reports/newman-report.json`.
+- TestNG deja sus reportes en `testing/testng/target/surefire-reports/`.
+- El escenario de Selenium IDE es un proyecto importable; su ejecución manual debe guardarse como captura para la entrega.
+- El flujo de integración continua equivalente está en `.github/workflows/syllabus-tests.yml`.
 
 ## 6. Consola H2
 

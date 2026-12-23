@@ -2,7 +2,7 @@
 
 ## Identidad visual
 
-La interfaz usa un tema oscuro propio definido en `src/main/resources/static/css/styles.css` mediante variables CSS:
+La interfaz usa un tema oscuro propio definido en `src/main/resources/static/css/styles.css` mediante variables CSS. La portada editorial añade `src/main/resources/static/css/inicio.css`, cargado solo en `index.html` después de `styles.css`, con reglas limitadas a `.pagina-inicio` para refinar tipografía, ritmo, tarjetas y espaciado sin alterar el resto de páginas ni los selectores usados por las pruebas.
 
 | Token | Valor | Uso |
 |---|---|---|
@@ -16,23 +16,23 @@ La interfaz usa un tema oscuro propio definido en `src/main/resources/static/css
 | `--gradiente` | `135deg, #8b5cf6 → #6366f1 → #22d3ee` | Títulos con degradado y botones primarios |
 | `--radio` / `--sombra` | `18px` / `0 18px 45px rgba(0,0,0,.45)` | Bordes redondeados y profundidad |
 
-El fondo combina degradados radiales violeta/cian sobre negro azulado, una rejilla sutil y un canvas de partículas discretas (`#aw-particulas`). No se usan fuentes, iconos ni imágenes externas en tiempo de ejecución: la tipografía es la pila del sistema (`Segoe UI`, `system-ui`, etc.), el logo y el avatar son SVG locales, las 125 portadas y 125 banners son JPG locales en `static/img/portadas/` y `static/img/banners/`, y la ampliación añade 1,000 retratos de personajes (`img/personajes/`), 657 ilustraciones de galería (`img/galeria/`) y 753 miniaturas de episodios (`img/episodios/`), todas descargadas y optimizadas localmente.
+En el resto de páginas el fondo combina degradados radiales violeta/cian sobre negro azulado, una rejilla sutil y un canvas de partículas discretas (`#aw-particulas`). La portada (`body.pagina-inicio`) adopta un acabado editorial más sobrio: oculta `#aw-particulas` y `body::before`, reduce neones y brillos, usa tarjetas con radio de `6px`, líneas finas de separación y una tipografía display local para los titulares. No se usan fuentes, iconos ni imágenes externas en tiempo de ejecución: la tipografía es la pila del sistema (`Segoe UI`, `system-ui`, etc.) con recursos locales para display, el logo y el avatar son SVG locales, las 125 portadas y 125 banners son JPG locales en `static/img/portadas/` y `static/img/banners/`, y la ampliación añade 1,000 retratos de personajes (`img/personajes/`), 657 ilustraciones de galería (`img/galeria/`) y 753 miniaturas de episodios (`img/episodios/`), todas descargadas y optimizadas localmente.
 
 ## Animaciones y efectos
 
-- **Carrusel hero** automático y manual (flechas, puntos, gesto táctil, pausa al pasar el cursor o enfocar), con zoom progresivo del fondo y entrada escalonada del texto.
-- **Scroll reveal** mediante `IntersectionObserver` (`[data-revelar]` → `.revelado`), partículas sutiles en canvas y glassmorphism en paneles y estadísticas.
-- **Botones con brillo**, hover con elevación/zoom en tarjetas, galería, personajes, relaciones y miniaturas de géneros.
+- **Carrusel hero** automático y manual (flechas, puntos, gesto táctil, pausa al pasar el cursor o enfocar), con fondo cinematográfico y portada enmarcada en la portada editorial.
+- **Scroll reveal** mediante `IntersectionObserver` (`[data-revelar]` → `.revelado`), partículas sutiles en canvas fuera de la portada y paneles con profundidad controlada.
+- **Tarjetas y secciones editoriales**: numeración de secciones (`01`…`08`), titulares display, directorio de 18 géneros en mosaico, cifras con líneas finas y llamada a la acción sobria; sin exceso de neón ni glow en la portada.
 - **Transiciones** en pestañas, filtros activos, carga progresiva y visor ampliado de galería (lightbox con navegación y teclado).
-- **Accesibilidad**: `@media (prefers-reduced-motion: reduce)` desactiva animaciones, partículas y suavizado de scroll, y `comun.js` expone `preferenciaMovimientoReducido` para no animar el carrusel cuando el usuario lo solicita.
+- **Accesibilidad**: `@media (prefers-reduced-motion: reduce)` desactiva animaciones, partículas y suavizado de scroll, y `comun.js` expone `preferenciaMovimientoReducido` para no animar el carrusel cuando el usuario lo solicita. La portada mantiene foco visible, contraste alto, `aria-live` en el hero y diseño responsive verificado desde 390 px hasta 1440 px.
 
 ## Páginas
 
 | Archivo | Ruta | Acceso | Contenido principal |
 |---|---|---|---|
-| `index.html` | `/` | Público | Carrusel hero, estadísticas, 18 géneros con animes representativos, tendencias, mejor valorados, temporada actual, recientes, próximos estrenos, recomendados, populares históricos y llamada a la acción personalizada |
+| `index.html` | `/` | Público | Portada editorial: carrusel hero cinematográfico con portada enmarcada, cifras del catálogo, secciones numeradas (tendencias, mejor valorados, temporada actual, directorio de 18 géneros con destacados, próximos estrenos, recientes, recomendados, populares históricos) y llamada a la acción personalizada |
 | `explorar.html` | `/explorar.html` | Público | Filtros combinables (búsqueda en tiempo real con debounce, género, año, temporada, estado, tipo, estudio, puntuación mínima, popularidad mínima), chips de filtros activos, orden, grilla y paginación; URL sincronizada |
-| `anime.html` | `/anime.html?id=...` | Público | Ficha completa: banner, portada, datos extra, ficha técnica, galería con lightbox, personajes, temporadas y relaciones, episodios con miniaturas y carga progresiva, curiosidades, premios, reseñas, recomendaciones, similares, favorito y seguimiento |
+| `anime.html` | `/anime.html?id=...` | Público | Ficha completa en español: banner, portada, título japonés y original cuando difiere (sin campos en inglés ni títulos alternativos), datos extra, ficha técnica, galería con lightbox, personajes, temporadas y relaciones, episodios con miniaturas y carga progresiva, curiosidades, premios, reseñas, recomendaciones, similares, favorito y seguimiento |
 | `comunidad.html` | `/comunidad.html` | Público | Hero comunitario, estadísticas, últimas reseñas de la comunidad (`/api/resenas/recientes`) y animes mejor valorados |
 | `login.html` | `/login.html` | Público | Formulario de inicio de sesión, botones para rellenar credenciales `demo` y `admin`, enlace a registro |
 | `registro.html` | `/registro.html` | Público | Formulario de creación de cuenta con confirmación de contraseña |
@@ -44,7 +44,7 @@ El fondo combina degradados radiales violeta/cian sobre negro azulado, una rejil
 
 Todas las páginas comparten:
 
-- Cabecera fija con logo, menú (`Inicio`, `Explorar`, `Mi lista`, `Favoritos`, `Comunidad`, `Perfil`, `Ayuda`), enlace `Admin` visible solo para administradores (`[hidden] { display: none !important; }`) y zona de usuario (`Ingresar`/`Crear cuenta` o nombre + `Salir`).
+- Cabecera con logo, menú (`Inicio`, `Explorar`, `Mi lista`, `Favoritos`, `Comunidad`, `Perfil`, `Admin` visible solo para administradores con `[hidden] { display: none !important; }`; `Ayuda` queda en el pie de la portada editorial) y zona de usuario (`Iniciar sesión`/`Crear cuenta` o nombre + `Salir`).
 - Enlace "Saltar al contenido principal" y `<main id="contenido-principal" tabindex="-1">`.
 - Pie de página con enlaces y nota del proyecto.
 - Carga de `/js/comun.js` y del módulo específico de la página.

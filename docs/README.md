@@ -11,6 +11,7 @@ Esta carpeta concentra la documentación técnica y funcional de AnimeWorld. Tod
 | [jikan.md](jikan.md) | Integración con Jikan: configuración, caché, timeout, respaldo local y pruebas |
 | [interfaz.md](interfaz.md) | Sistema visual oscuro, páginas HTML, módulos JavaScript y accesibilidad |
 | [pruebas.md](pruebas.md) | Estrategia de pruebas, matriz de escenarios, resultados reales y reportes |
+| [cumplimiento-silabo.md](cumplimiento-silabo.md) | Matriz de cumplimiento del sílabo: 16 sesiones, indicadores de logro, instrumentos, evidencias en ramas y en `main`, pruebas reales y brechas |
 | [guia-ejecucion.md](guia-ejecucion.md) | Cómo ejecutar, empaquetar, probar, abrir la consola H2 y resolver problemas comunes |
 
 ## Resumen en una página
@@ -21,4 +22,4 @@ Esta carpeta concentra la documentación técnica y funcional de AnimeWorld. Tod
 - **API**: todas las rutas bajo `/api/**`; las operaciones de escritura requieren sesión iniciada y token CSRF (`X-XSRF-TOKEN`).
 - **Interfaz**: archivos estáticos en `src/main/resources/static/` con CSS y JS propios, sin dependencias externas ni CDN.
 - **Jikan**: `GET /api/jikan/buscar?q=...&limite=...`; si la API externa falla o tarda más que `app.jikan.timeout-seconds`, responde con `fuente: "local"` usando el catálogo H2.
-- **Pruebas**: `.\mvnw.cmd test`; la última ejecución completa reportó **45 pruebas, 0 fallos, 0 errores**.
+- **Pruebas**: `.\mvnw.cmd test`; la última ejecución completa (22/12/2026) reportó **55 pruebas, 0 fallos, 0 errores**. Las suites externas Newman (6/6 solicitudes, 0 fallos) y TestNG (7/7 pruebas, 0 fallos) también se ejecutaron contra el JAR.
