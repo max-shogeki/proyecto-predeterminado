@@ -38,6 +38,7 @@ node_modules/
 ### Base de datos H2 local
 data/
 
-### Reportes generados por Newman
+### Reportes generados por Newman y selenium-side-runner
 testing/postman/reports/*.json
+testing/selenium-ide/reports/*
 

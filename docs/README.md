@@ -11,8 +11,10 @@ Esta carpeta concentra la documentación técnica y funcional de AnimeWorld. Tod
 | [jikan.md](jikan.md) | Integración con Jikan: configuración, caché, timeout, respaldo local y pruebas |
 | [interfaz.md](interfaz.md) | Sistema visual oscuro, páginas HTML, módulos JavaScript y accesibilidad |
 | [pruebas.md](pruebas.md) | Estrategia de pruebas, matriz de escenarios, resultados reales y reportes |
-| [cumplimiento-silabo.md](cumplimiento-silabo.md) | Matriz de cumplimiento del sílabo: 16 sesiones, indicadores de logro, instrumentos, evidencias en ramas y en `main`, pruebas reales y brechas |
+| [cumplimiento-silabo.md](cumplimiento-silabo.md) | Matriz de cumplimiento del sílabo: 18 sesiones, indicadores de logro, instrumentos, evidencias en ramas y en `main`, pruebas reales y brechas |
+| [sustentacion.md](sustentacion.md) | Guía de sustentación: guion, demostración en vivo, resultados reales y preguntas frecuentes |
 | [guia-ejecucion.md](guia-ejecucion.md) | Cómo ejecutar, empaquetar, probar, abrir la consola H2 y resolver problemas comunes |
+| [semana-01](semana-01/README.md) … [semana-17](semana-17/README.md) | Portafolio semanal adaptado a AnimeWorld: guía, matriz e instrumento de evaluación |
 
 ## Resumen en una página
 

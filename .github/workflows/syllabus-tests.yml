@@ -60,6 +60,12 @@ jobs:
           npm install
           npm run test:api
 
+      - name: Ejecutar Selenium IDE con selenium-side-runner
+        working-directory: testing/selenium-ide
+        run: |
+          npm install
+          npm run test:ide
+
       - name: Guardar reportes de pruebas
         if: always()
         uses: actions/upload-artifact@v4
@@ -70,4 +76,5 @@ jobs:
             target/site/jacoco/
             testing/testng/target/surefire-reports/
             testing/postman/reports/
+            testing/selenium-ide/reports/
           if-no-files-found: warn

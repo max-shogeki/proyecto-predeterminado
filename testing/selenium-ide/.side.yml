@@ -1,0 +1,8 @@
+capabilities:
+  browserName: chrome
+  chromeOptions:
+    args:
+      - --headless=new
+      - --no-sandbox
+      - --disable-dev-shm-usage
+      - --window-size=1440,1000

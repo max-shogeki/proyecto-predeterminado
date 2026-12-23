@@ -78,7 +78,7 @@ La colección `testing/postman/AnimeWorld.postman_collection.json` cubre CSRF, l
 
 ### Selenium IDE
 
-El proyecto importable `testing/selenium-ide/AnimeWorld.side` contiene un escenario editable de inicio de sesión demo. Impórtalo en Selenium IDE y ejecútalo contra `http://localhost:8080`. El archivo no representa evidencia de una grabación ya ejecutada; guarda una captura del resultado real para la entrega.
+El proyecto importable `testing/selenium-ide/AnimeWorld.side` contiene la suite «Flujos básicos de autenticación» con el caso «Inicio de sesión demo» (8 comandos). Se puede importar en Selenium IDE o ejecutar con `selenium-side-runner` mediante `testing/selenium-ide/package.json`, `.side.yml` y `README.md`. Evidencia real del 22/12/2026 en `testing/selenium-ide/evidencias/`: un caso aprobado, 0 fallos. El escenario usa `assertTitle` y `assertText` sobre el nombre del usuario para ser compatible con Selenium IDE y con el runner.
 
 ## Resultado real de la última ejecución
 
@@ -114,10 +114,13 @@ Con el JAR empaquetado (`.\mvnw.cmd -q -DskipTests package`) levantado en `http:
 |---|---|---|
 | Postman / Newman | `npm run test:api` dentro de `testing/postman` | 6 solicitudes ejecutadas, 6 scripts de prueba y 6 aserciones aprobadas, 0 fallos (`exit=0`) |
 | TestNG con DataProvider | `.\mvnw.cmd -f testing\testng\pom.xml test` | 7 pruebas ejecutadas (6 rutas del `DataProvider` + búsqueda «Frieren»), 0 fallos, `BUILD SUCCESS` |
+| Selenium IDE | `npm run test:ide` dentro de `testing/selenium-ide` | 1 suite y 1 prueba aprobadas (`Inicio de sesión demo`), 0 fallos (`exit=0`); evidencias en `testing/selenium-ide/evidencias/` |
 
 Newman necesitó corregir los scripts de prueba de la colección: la variable local `const data` chocaba con la variable reservada `data` de Newman y se reemplazó por `const resp`; la colección resultante guarda `csrfToken`, inicia sesión como `demo`, conserva la cookie de sesión y valida el `403` del panel administrativo.
 
-Pendiente de ejecución manual: el escenario `testing/selenium-ide/AnimeWorld.side` (importable en Selenium IDE; el archivo no es evidencia de una ejecución ya realizada) y el pipeline `.github/workflows/syllabus-tests.yml` en GitHub Actions.
+### Integración continua
+
+El pipeline `.github/workflows/syllabus-tests.yml` se ejecutó sobre `main` (commit `7e83060`, run `51240106209`) y finalizó con éxito en GitHub Actions: JUnit, empaquetado, arranque del JAR, TestNG, Newman y publicación de reportes. Las ejecuciones antiguas de la rama `testing-syllabus` fallaban en JUnit y quedaron superadas por las correcciones integradas en `main`.
 
 Reportes generados:
 

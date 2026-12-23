@@ -46,15 +46,15 @@
           "value": ""
         },
         {
-          "id": "assert-home-url",
-          "command": "assertLocation",
-          "target": "http://localhost:8080/index.html",
+          "id": "assert-home-title",
+          "command": "assertTitle",
+          "target": "AnimeWorld — Descubre tu próximo anime favorito",
           "value": ""
         },
         {
           "id": "assert-user",
           "command": "assertText",
-          "target": "id=zona-usuario",
+          "target": "css=#zona-usuario a.usuario-chip span:nth-of-type(2)",
           "value": "Demo Otaku"
         }
       ]

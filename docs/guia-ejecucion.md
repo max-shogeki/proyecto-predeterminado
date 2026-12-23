@@ -105,14 +105,19 @@ npm run test:api
 cd ..\..
 .\mvnw.cmd -f testing\testng\pom.xml test
 
-# Selenium IDE: importar testing\selenium-ide\AnimeWorld.side en el IDE
-# y ejecutar el escenario de inicio de sesión demo contra http://localhost:8080
+# Selenium IDE con selenium-side-runner (Chrome headless)
+cd testing\selenium-ide
+npm install
+npm run test:ide
+
+# También se puede importar testing\selenium-ide\AnimeWorld.side en Selenium IDE
+# y ejecutar la suite «Flujos básicos de autenticación» contra http://localhost:8080
 ```
 
 - Newman genera `testing/postman/reports/newman-report.json`.
 - TestNG deja sus reportes en `testing/testng/target/surefire-reports/`.
-- El escenario de Selenium IDE es un proyecto importable; su ejecución manual debe guardarse como captura para la entrega.
-- El flujo de integración continua equivalente está en `.github/workflows/syllabus-tests.yml`.
+- `selenium-side-runner` escribe el resultado en `testing/selenium-ide/reports/`; la evidencia real ya ejecutada está en `testing/selenium-ide/evidencias/`.
+- El flujo de integración continua equivalente está en `.github/workflows/syllabus-tests.yml` y se ejecutó con éxito en GitHub Actions (run `51240106209`).
 
 ## 6. Consola H2
 

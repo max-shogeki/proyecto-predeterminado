@@ -1,0 +1,12 @@
+{
+  "name": "animeworld-selenium-ide-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ejecución del escenario Selenium IDE de AnimeWorld con selenium-side-runner.",
+  "scripts": {
+    "test:ide": "node run-side.cjs --base-url http://localhost:8080 --output-directory reports AnimeWorld.side"
+  },
+  "devDependencies": {
+    "selenium-side-runner": "4.0.13"
+  }
+}

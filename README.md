@@ -97,7 +97,9 @@ Suites externas ejecutadas el 22/12/2026 contra el JAR levantado en `http://loca
 - **Newman** (`testing/postman`, `npm run test:api`): 6 solicitudes, 6 scripts de prueba y 6 aserciones aprobadas, 0 fallos.
 - **TestNG** (`.\mvnw.cmd -f testing\testng\pom.xml test`): 7 pruebas aprobadas (6 rutas del `DataProvider` y una búsqueda real), 0 fallos.
 
-El detalle de escenarios y cómo interpretar los reportes está en [docs/pruebas.md](docs/pruebas.md); la verificación frente al sílabo (indicadores, instrumentos, ramas y brechas) está en [docs/cumplimiento-silabo.md](docs/cumplimiento-silabo.md). Queda pendiente la ejecución manual del escenario `testing/selenium-ide/AnimeWorld.side` y la primera ejecución real del pipeline `.github/workflows/syllabus-tests.yml` en GitHub Actions.
+El detalle de escenarios y cómo interpretar los reportes está en [docs/pruebas.md](docs/pruebas.md); la verificación frente al sílabo (indicadores, instrumentos, ramas y brechas) está en [docs/cumplimiento-silabo.md](docs/cumplimiento-silabo.md). El portafolio semanal adaptado a AnimeWorld está en `docs/semana-01` a `docs/semana-17` y la guía de sustentación en [docs/sustentacion.md](docs/sustentacion.md).
+
+El escenario `testing/selenium-ide/AnimeWorld.side` se ejecutó con `selenium-side-runner` (1 suite y 1 prueba aprobadas, evidencias en `testing/selenium-ide/evidencias/`) y el pipeline `.github/workflows/syllabus-tests.yml` finalizó con éxito en GitHub Actions (run `51240106209`, rama `main`).
 
 ## Estructura del proyecto
 
@@ -137,9 +139,11 @@ src/test/java/pe/edu/iesptecnojuliaca/animeworld/
 testing/
 ├── postman/          Colección Postman y configuración Newman
 ├── testng/           Suite Maven independiente con TestNG y DataProvider
-└── selenium-ide/     Proyecto importable de Selenium IDE
+└── selenium-ide/     Proyecto Selenium IDE, configuración y evidencias de ejecución
 
-.github/workflows/syllabus-tests.yml   Pipeline CI de JUnit, Newman y TestNG
+docs/semana-01/ … docs/semana-17/   Portafolio semanal con guía, matriz e instrumento
+
+.github/workflows/syllabus-tests.yml   Pipeline CI de JUnit, Newman, TestNG y Selenium IDE
 ```
 
 ## Documentación
@@ -154,7 +158,9 @@ testing/
 | [docs/jikan.md](docs/jikan.md) | Integración externa, timeout, caché y respaldo local |
 | [docs/interfaz.md](docs/interfaz.md) | Identidad visual, páginas, módulos JS y accesibilidad |
 | [docs/pruebas.md](docs/pruebas.md) | Estrategia y matriz de pruebas, resultados reales y reportes |
-| [docs/cumplimiento-silabo.md](docs/cumplimiento-silabo.md) | Matriz de cumplimiento del sílabo: 16 sesiones, indicadores, instrumentos, evidencias y brechas |
+| [docs/cumplimiento-silabo.md](docs/cumplimiento-silabo.md) | Matriz de cumplimiento del sílabo: 18 sesiones, indicadores, instrumentos, evidencias y brechas |
+| [docs/sustentacion.md](docs/sustentacion.md) | Guía de sustentación: guion de 15 minutos, demostración en vivo, resultados y preguntas frecuentes |
+| [docs/semana-01](docs/semana-01/README.md) … [docs/semana-17](docs/semana-17/README.md) | Portafolio semanal adaptado a AnimeWorld con guía, matriz e instrumento de evaluación |
 | [docs/guia-ejecucion.md](docs/guia-ejecucion.md) | Ejecución, configuración, consola H2 y solución de problemas |
 
 ## Propósito académico

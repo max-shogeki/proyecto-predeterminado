@@ -1,0 +1,16 @@
+﻿> animeworld-selenium-ide-tests@1.0.0 test:ide
+> node run-side.cjs --base-url http://localhost:8080 --output-directory reports AnimeWorld.side
+
+Running project AnimeWorld - Selenium IDE
+  Running suite Flujos básicos de autenticación
+    √ Running test Inicio de sesión demo
+
+info: Running test Inicio de sesión demo
+info: Finished test Inicio de sesión demo Success
+PASS node_modules/selenium-side-runner/dist/main.test.js (8.101 s)
+
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+Snapshots:   0 total
+Time:        8.194 s
+Test results written to: reports\results-2026-12-23T04-07-43.961Z.json
