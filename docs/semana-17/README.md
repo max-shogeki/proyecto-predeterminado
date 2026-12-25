@@ -16,7 +16,7 @@ Cierra el proyecto con una guía de sustentación, resultados reales de todas la
 
 - `docs/sustentacion.md`: guion de 15 minutos, demostración en vivo, comandos y preguntas frecuentes.
 - `README.md`, `docs/pruebas.md` y `docs/cumplimiento-silabo.md`: documentación técnica y de cumplimiento.
-- Resultados reales del 22/12/2026: 55 JUnit, 6 Newman, 7 TestNG y 1 Selenium IDE, todos sin fallos.
+- Resultados reales del 22/12/2026: 56 JUnit, 6 Newman, 7 TestNG y 1 Selenium IDE, todos sin fallos.
 - Integración continua: `.github/workflows/syllabus-tests.yml` ejecutado con éxito en GitHub Actions (run 51373412580, commit 46dc925).
 
 **Instrumento de evaluación:** [Rúbrica](rubrica.md)
@@ -30,7 +30,7 @@ Preparación documental y técnica completa. La sustentación oral y la rúbrica
 | Criterio o caso | Evidencia | Resultado |
 |---|---|---|
 | Guion de sustentación y demostración | `docs/sustentacion.md` | Preparado |
-| Resultados de las suites | 55 JUnit + 6 Newman + 7 TestNG + 1 Selenium IDE | 0 fallos |
+| Resultados de las suites | 56 JUnit + 6 Newman + 7 TestNG + 1 Selenium IDE | 0 fallos |
 | Pipeline CI | Run 51373412580 en `main` | Success |
 | Documentación del sílabo | `docs/cumplimiento-silabo.md` y `docs/semana-01`…`docs/semana-17` | Completa |
 

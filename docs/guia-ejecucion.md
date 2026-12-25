@@ -73,7 +73,7 @@ El JAR ejecutable queda en `target/animeworld-1.0.0.jar`. El directorio de traba
 ## 5. Ejecutar las pruebas
 
 ```powershell
-# Suite completa (55 pruebas)
+# Suite completa (56 pruebas)
 .\mvnw.cmd test
 
 # Limpieza y suite completa
@@ -89,7 +89,7 @@ El JAR ejecutable queda en `target/animeworld-1.0.0.jar`. El directorio de traba
 - Las pruebas usan `src/test/resources/application.properties` (H2 en memoria, Jikan contra `http://localhost:9`); no modifican `data/animeworld.mv.db`.
 - Si se redirige la salida a un archivo, hacerlo fuera de `target\` (por ejemplo `$env:TEMP\pruebas.log`) porque `clean` intenta borrar `target`.
 - Reportes: `target/surefire-reports/` y cobertura `target/site/jacoco/index.html`.
-- Resultado esperado de la suite completa: **55 pruebas, 0 fallos, 0 errores**. Ver [pruebas.md](pruebas.md).
+- Resultado esperado de la suite completa: **56 pruebas, 0 fallos, 0 errores**. Ver [pruebas.md](pruebas.md).
 
 ### Suites externas del sílabo
 

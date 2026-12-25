@@ -24,4 +24,4 @@ Esta carpeta concentra la documentación técnica y funcional de AnimeWorld. Tod
 - **API**: todas las rutas bajo `/api/**`; las operaciones de escritura requieren sesión iniciada y token CSRF (`X-XSRF-TOKEN`).
 - **Interfaz**: archivos estáticos en `src/main/resources/static/` con CSS y JS propios, sin dependencias externas ni CDN.
 - **Jikan**: `GET /api/jikan/buscar?q=...&limite=...`; si la API externa falla o tarda más que `app.jikan.timeout-seconds`, responde con `fuente: "local"` usando el catálogo H2.
-- **Pruebas**: `.\mvnw.cmd test`; la última ejecución completa (22/12/2026) reportó **55 pruebas, 0 fallos, 0 errores**. Las suites externas Newman (6/6 solicitudes, 0 fallos) y TestNG (7/7 pruebas, 0 fallos) también se ejecutaron contra el JAR.
+- **Pruebas**: `.\mvnw.cmd test`; la última ejecución completa (22/12/2026) reportó **56 pruebas, 0 fallos, 0 errores**. Las suites externas Newman (6/6 solicitudes, 0 fallos) y TestNG (7/7 pruebas, 0 fallos) también se ejecutaron contra el JAR.

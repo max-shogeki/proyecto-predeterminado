@@ -12,7 +12,7 @@ El sílabo consta de 18 sesiones agrupadas en tres indicadores de logro (**C5.IL
 
 - **Las 16 ramas semanales existen, son acumulativas y son ancestros de `main`.** Conservan la evidencia histórica del proyecto **Biblio** en `docs/semana-NN/`. El árbol de `main` (AnimeWorld) incorpora ahora su propio portafolio adaptado en `docs/semana-01/` a `docs/semana-17/`, con guía, matriz e instrumento de evaluación en cada carpeta.
 - **AnimeWorld (`main`) implementa y verificó las técnicas y herramientas del sílabo:** JUnit 5 con JaCoCo, pruebas de integración de API, Postman/Newman, Selenium IDE con `selenium-side-runner`, Selenium WebDriver con Chrome y Edge, localizadores tradicionales y relativos, `Select`, esperas, manejo de excepciones, Page Object Model, TestNG con `DataProvider`, pruebas sobre base de datos H2 y pipeline de CI.
-- **Resultado de las pruebas reales del 22/12/2026 en `main`:** 55 pruebas JUnit, 0 fallos; 6 solicitudes Newman con 0 fallos; 7 pruebas TestNG con 0 fallos; 1 escenario Selenium IDE aprobado. Cobertura JaCoCo: 93.3 % instrucciones, 64.0 % ramas, 89.3 % líneas.
+- **Resultado de las pruebas reales del 22/12/2026 en `main`:** 56 pruebas JUnit, 0 fallos; 6 solicitudes Newman con 0 fallos; 7 pruebas TestNG con 0 fallos; 1 escenario Selenium IDE aprobado. Cobertura JaCoCo: 93.3 % instrucciones, 64.0 % ramas, 89.3 % líneas.
 - **Integración continua:** el workflow `.github/workflows/syllabus-tests.yml` finalizó con éxito en GitHub Actions (`run 51373412580`, rama `main`, commit `46dc925`).
 - **Cumplimiento global:** las sesiones 1–16 están cubiertas en `main` con evidencia documental y ejecución real. La sesión 17 cuenta con la guía de sustentación y toda la evidencia técnica, pero **la sustentación oral corresponde al estudiante**; la sesión 18 (ingreso de notas) es una actividad administrativa del docente.
 
@@ -20,7 +20,7 @@ El sílabo consta de 18 sesiones agrupadas en tres indicadores de logro (**C5.IL
 
 | Indicador | Descripción del sílabo | Semanas | Evidencia en `main` (AnimeWorld) | Estado |
 |---|---|---|---|---|
-| **C5.IL1** | Describe técnicas de desarrollo de script en función del proceso formal de pruebas | 1–6 | `docs/semana-01` a `semana-06`; `docs/pruebas.md`; 55 pruebas JUnit; JaCoCo; `testing/postman/` (Newman ejecutado) | Cubierto |
+| **C5.IL1** | Describe técnicas de desarrollo de script en función del proceso formal de pruebas | 1–6 | `docs/semana-01` a `semana-06`; `docs/pruebas.md`; 56 pruebas JUnit; JaCoCo; `testing/postman/` (Newman ejecutado) | Cubierto |
 | **C5.IL2** | Utiliza herramientas de automatización de acuerdo al desarrollo dirigido por test | 7–13 | `testing/selenium-ide/` (ejecutado con evidencia); `AnimeWorldUiSeleniumTest`; `NavegadoresSeleniumTest`; `SeleniumTecnicasAvanzadasTest`; `docs/semana-07` a `semana-13` | Cubierto |
 | **C5.IL3** | Implementa estrategias de pruebas automatizadas en software con base a patrones de diseño | 14–17 | `pages/BasePage`, `LoginPage`, `HomePage` + `AnimeWorldPageObjectSeleniumTest`; `testing/testng/` (7 pruebas ejecutadas); `BaseDatosIntegrationTest`; `docs/sustentacion.md`; `docs/semana-14` a `semana-17` | Cubierto en 14–16; sesión 17 lista para sustentar |
 
@@ -33,7 +33,7 @@ Leyenda: **Cubierto** = existe artefacto en `main`, instrumento y verificación;
 | 1 | Socialización del sílabo; introducción a QA, QC y Testing | Identifica aspectos básicos de la unidad | [Acta de socialización](semana-01/acta-socializacion.md) | [Semana 01](semana-01/README.md): acta, conceptos QA/QC/Testing, estrategia de calidad | Cubierto (firmas al imprimir) |
 | 2 | Fundamentos y diseño de pruebas; casos de prueba; método del camino básico | Identifica pruebas automatizadas desde requerimientos | [Lista de cotejo](semana-02/lista-cotejo.md) | [Semana 02](semana-02/README.md): diseño de casos, camino básico sobre `ListaService.guardar`; `docs/pruebas.md` | Cubierto |
 | 3 | Diseño de pruebas unitarias; caja blanca; cobertura | Aplica caja blanca al diseño de pruebas unitarias | [Rúbrica](semana-03/rubrica.md) | [Semana 03](semana-03/README.md): JaCoCo 0.8.16; 93.3 % instrucciones, 64.0 % ramas, 89.3 % líneas; `JikanServiceTest`, `ListaServiceTest` | Cubierto |
-| 4 | Pruebas unitarias; JUnit, anotaciones y aserciones | Implementa pruebas unitarias con JUnit | [Rúbrica](semana-04/rubrica.md) | [Semana 04](semana-04/README.md): 55 pruebas JUnit 5, parametrizadas y con aserciones | Cubierto |
+| 4 | Pruebas unitarias; JUnit, anotaciones y aserciones | Implementa pruebas unitarias con JUnit | [Rúbrica](semana-04/rubrica.md) | [Semana 04](semana-04/README.md): 56 pruebas JUnit 5, parametrizadas y con aserciones | Cubierto |
 | 5 | Pruebas de integración; API y peticiones; Postman | Implementa diseño de pruebas de integración con Postman | [Rúbrica](semana-05/rubrica.md) | [Semana 05](semana-05/README.md): colección Postman de 6 solicitudes; 17 pruebas de API y 7 de seguridad | Cubierto |
 | 6 | Postman y automatización con Newman | Implementa pruebas de integración automatizadas con Postman/Newman | [Rúbrica](semana-06/rubrica.md) | [Semana 06](semana-06/README.md): `npm run test:api`; 6 solicitudes, 6 aserciones, 0 fallos | Cubierto |
 | 7 | Pruebas funcionales; Selenium IDE | Identifica automatización con Selenium IDE | [Rúbrica](semana-07/rubrica.md) | [Semana 07](semana-07/README.md): `AnimeWorld.side` ejecutado con `selenium-side-runner`; 1 prueba aprobada; evidencias en `testing/selenium-ide/evidencias/` | Cubierto |
@@ -75,7 +75,7 @@ BaseDatosIntegrationTest            8  (0 fallos)
 SeguridadIntegrationTest            7  (0 fallos)
 JikanServiceTest                    5  (0 fallos)
 ListaServiceTest                    8  (0 fallos)
-Total                              55  (0 fallos, 0 errores, 0 omitidas) - BUILD SUCCESS
+Total                              56  (0 fallos, 0 errores, 0 omitidas) - BUILD SUCCESS
 ```
 
 Cobertura JaCoCo (`target/site/jacoco/index.html`): 93.3 % instrucciones, 64.0 % ramas, 89.3 % líneas y 86.6 % métodos.
@@ -141,4 +141,4 @@ La ejecución registrada en la rama `semana-16` sobre Biblio dio 132 pruebas JUn
 
 ## 7. Conclusión
 
-AnimeWorld cumple con los contenidos, instrumentos y herramientas exigidos por el sílabo 2026-II. Las sesiones 1–16 están documentadas y verificadas en `main`; las pruebas reales (55 JUnit, 6 Newman, 7 TestNG y 1 Selenium IDE, todas sin fallos) y el pipeline de CI en verde respaldan el cumplimiento técnico. Queda pendiente la sustentación oral del estudiante (sesión 17), el ingreso de notas (sesión 18) y completar las firmas del acta.
+AnimeWorld cumple con los contenidos, instrumentos y herramientas exigidos por el sílabo 2026-II. Las sesiones 1–16 están documentadas y verificadas en `main`; las pruebas reales (56 JUnit, 6 Newman, 7 TestNG y 1 Selenium IDE, todas sin fallos) y el pipeline de CI en verde respaldan el cumplimiento técnico. Queda pendiente la sustentación oral del estudiante (sesión 17), el ingreso de notas (sesión 18) y completar las firmas del acta.

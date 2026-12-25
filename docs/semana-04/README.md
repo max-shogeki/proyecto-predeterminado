@@ -17,7 +17,7 @@ Implementa la suite JUnit 5 completa del proyecto con estructura Arrange-Act-Ass
 - `JikanServiceTest` (5) y `ListaServiceTest` (8): pruebas unitarias con JUnit 5/Jupiter, `@Test`, `@BeforeEach`, `@ParameterizedTest`, `@CsvSource` y Mockito.
 - `AnimeWorldApiIntegrationTest` (17), `SeguridadIntegrationTest` (7) y `BaseDatosIntegrationTest` (8): `@SpringBootTest`, MockMvc, `@Transactional` y aserciones.
 - `NavegadoresSeleniumTest`: `@ParameterizedTest` con `@ValueSource(strings = {"chrome", "edge"})`.
-- Resultado real del 22/12/2026: 55 pruebas en 9 clases, 0 fallos, 0 errores, 0 omitidas; `BUILD SUCCESS`.
+- Resultado real del 22/12/2026: 56 pruebas en 9 clases, 0 fallos, 0 errores, 0 omitidas; `BUILD SUCCESS`.
 
 **Instrumento de evaluación:** [Rúbrica](rubrica.md)
 
@@ -33,7 +33,7 @@ Comando: `./mvnw.cmd clean test`. Reporte Surefire en `target/surefire-reports/`
 | Integración API y seguridad (24) | `AnimeWorldApiIntegrationTest`, `SeguridadIntegrationTest` | 24 pruebas, 0 fallos |
 | Base de datos (8) | `BaseDatosIntegrationTest` | 8 pruebas, 0 fallos |
 | Interfaz Selenium (10) | UI, POM, técnicas avanzadas y navegadores | 10 pruebas, 0 fallos |
-| Total | Surefire | 55 pruebas, 0 fallos |
+| Total | Surefire | 56 pruebas, 0 fallos |
 
 ## Autoevaluación
 

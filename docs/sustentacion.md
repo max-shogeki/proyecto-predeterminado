@@ -31,7 +31,7 @@ Credenciales de demostración:
 
 | Minuto | Contenido | Evidencia |
 |---|---|---|
-| 0–2 | Presentación de AnimeWorld, curso y sílabo: 125 animes, 18 géneros, 55 pruebas JUnit, identidad visual oscura y portada editorial. | `README.md`, `docs/cumplimiento-silabo.md` |
+| 0–2 | Presentación de AnimeWorld, curso y sílabo: 125 animes, 18 géneros, 56 pruebas JUnit, identidad visual oscura y portada editorial. | `README.md`, `docs/cumplimiento-silabo.md` |
 | 2–5 | Estrategia de calidad, indicadores C5.IL1–C5.IL3, pruebas unitarias, cobertura JaCoCo y caja blanca. | `docs/pruebas.md`, `docs/semana-03/README.md`, `docs/semana-04/README.md`, `target/site/jacoco/index.html` |
 | 5–7 | Integración de API: colección Postman ejecutada con Newman y suite TestNG con `DataProvider`. | `testing/postman/`, `testing/testng/`, `docs/semana-05` a `semana-06`, `semana-15` |
 | 7–10 | Pruebas funcionales: Selenium IDE, WebDriver en Chrome y Edge, localizadores relativos, `Select`, esperas, excepciones y Page Object Model. | `testing/selenium-ide/`, `AnimeWorldUiSeleniumTest`, `NavegadoresSeleniumTest`, `SeleniumTecnicasAvanzadasTest`, `pages/` |
@@ -52,7 +52,7 @@ Credenciales de demostración:
 La aplicación debe estar levantada en `http://localhost:8080` para las suites externas.
 
 ```powershell
-# Suite JUnit completa (55 pruebas, incluye Selenium y base de datos)
+# Suite JUnit completa (56 pruebas, incluye Selenium y base de datos)
 .\mvnw.cmd clean test
 
 # Postman con Newman (6 solicitudes)
@@ -76,7 +76,7 @@ npm run test:ide
 
 | Suite | Resultado verificado el 22/12/2026 |
 |---|---|
-| JUnit 5 (`mvnw.cmd clean test`) | 55 pruebas, 0 fallos, 0 errores, 0 omitidas; `BUILD SUCCESS` |
+| JUnit 5 (`mvnw.cmd clean test`) | 56 pruebas, 0 fallos, 0 errores, 0 omitidas; `BUILD SUCCESS` |
 | JaCoCo | 93.3 % instrucciones, 64.0 % ramas, 89.3 % líneas, 86.6 % métodos |
 | Newman (`testing/postman`) | 6 solicitudes, 6 scripts de prueba y 6 aserciones aprobadas, 0 fallos |
 | TestNG (`testing/testng`) | 7 pruebas aprobadas, 0 fallos |

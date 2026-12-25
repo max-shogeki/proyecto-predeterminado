@@ -18,6 +18,7 @@ Localiza elementos reales de AnimeWorld por ID y CSS y verifica su presencia, vi
 - `pages/HomePage.java`: `By.cssSelector("#hero-contenido .hero-titulo")`, `By.id("zona-usuario")`, `By.id("nav-admin")`.
 - `AnimeWorldUiSeleniumTest`: `By.id("f-q")`, `#form-filtros button[type='submit']`, `#resumen-resultados`, tarjetas de resultados y enlaces a la ficha.
 - `SeleniumTecnicasAvanzadasTest`: localizadores por ID y CSS dentro de `#form-filtros`.
+- `SeleniumLocalizadoresTradicionalesTest`: proyecto de 20 elementos con los ocho localizadores tradicionales usados exactamente dos veces cada uno. Ver [localizadores-tradicionales.md](localizadores-tradicionales.md).
 
 **Instrumento de evaluación:** [Rúbrica](rubrica.md)
 

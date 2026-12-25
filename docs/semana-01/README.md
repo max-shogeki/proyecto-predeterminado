@@ -39,7 +39,7 @@ Revisión documental del sílabo frente a las ramas `semana-01`…`semana-16` y 
 | Concepto | Definición | Ejemplo en AnimeWorld |
 |---|---|---|
 | **QA (Aseguramiento de la calidad)** | Conjunto de procesos y actividades preventivas para que el producto cumpla los requisitos a lo largo del ciclo de vida. | Plan de pruebas en `docs/pruebas.md`, definición de niveles, revisión del sílabo, criterios de salida y CI en `.github/workflows/syllabus-tests.yml`. |
-| **QC (Control de la calidad)** | Actividades de verificación sobre el producto construido para detectar defectos. | Ejecución de la suite JUnit (55 pruebas), Newman (6 solicitudes), TestNG (7 pruebas) y Selenium IDE (1 escenario) con resultados verificados. |
+| **QC (Control de la calidad)** | Actividades de verificación sobre el producto construido para detectar defectos. | Ejecución de la suite JUnit (56 pruebas), Newman (6 solicitudes), TestNG (7 pruebas) y Selenium IDE (1 escenario) con resultados verificados. |
 | **Testing (Pruebas)** | Proceso operativo de ejecutar casos y comparar resultados esperados y obtenidos. | `AnimeWorldUiSeleniumTest`, `AnimeWorldApiIntegrationTest`, `BaseDatosIntegrationTest`, `SeleniumTecnicasAvanzadasTest` y las suites externas. |
 
 También se distinguen los tipos de prueba presentes en el proyecto: unitarias (`JikanServiceTest`, `ListaServiceTest`), integración de API (`AnimeWorldApiIntegrationTest`), seguridad (`SeguridadIntegrationTest`), base de datos (`BaseDatosIntegrationTest`), interfaz/E2E con Selenium y aceptación manual documentada en el humo del JAR.

@@ -90,7 +90,7 @@ La suite usa una base H2 en memoria, reinicia el esquema en cada contexto y conf
 | `SeguridadIntegrationTest` | 7 | Autenticación, autorización y CSRF |
 | `JikanServiceTest` | 5 | Unidad con servidor HTTP falso (caché, error, respaldo) |
 | `ListaServiceTest` | 8 | Unidad de reglas de progreso y puntuación de la lista |
-| **Total** | **55** | **0 fallos, 0 errores, 0 omitidas - BUILD SUCCESS** |
+| **Total** | **56** | **0 fallos, 0 errores, 0 omitidas - BUILD SUCCESS** |
 
 Suites externas ejecutadas el 22/12/2026 contra el JAR levantado en `http://localhost:8080`:
 

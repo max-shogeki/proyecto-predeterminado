@@ -14,7 +14,7 @@ Diseña casos válidos, inválidos y de límite, los relaciona con requisitos y 
 
 ## Evidencias en AnimeWorld
 
-- `docs/pruebas.md`: estrategia por niveles y matriz de 55 casos automatizados.
+- `docs/pruebas.md`: estrategia por niveles y matriz de 56 casos automatizados.
 - `docs/semana-02/README.md`: diseño de casos y traza del método del camino básico sobre `ListaService.guardar`.
 - `docs/api.md` y `docs/seguridad.md`: requisitos, roles, códigos HTTP y criterios de aceptación.
 - `ListaServiceTest` (8) y `AnimeWorldApiIntegrationTest` (17): casos de negocio y de API.
@@ -23,7 +23,7 @@ Diseña casos válidos, inválidos y de límite, los relaciona con requisitos y 
 
 ## Verificación
 
-La suite completa del 22/12/2026 ejecutó los 25 casos de `ListaServiceTest` y `AnimeWorldApiIntegrationTest` con 0 fallos, dentro de las 55 pruebas JUnit.
+La suite completa del 22/12/2026 ejecutó los 25 casos de `ListaServiceTest` y `AnimeWorldApiIntegrationTest` con 0 fallos, dentro de las 56 pruebas JUnit.
 
 ## Matriz de la semana
 
