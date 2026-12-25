@@ -24,7 +24,7 @@ Localiza elementos reales de AnimeWorld por ID y CSS y verifica su presencia, vi
 
 ## Verificación
 
-Suite completa del 22/12/2026: 10 pruebas Selenium, 0 fallos. Los localizadores están centralizados en las páginas y en las clases de prueba.
+Suite completa del 25/12/2026: 11 pruebas Selenium, 0 fallos. Los localizadores están centralizados en las páginas y en las clases de prueba.
 
 ## Matriz de la semana
 
@@ -32,6 +32,7 @@ Suite completa del 22/12/2026: 10 pruebas Selenium, 0 fallos. Los localizadores 
 |---|---|---|
 | Selector por ID | `login-usuario`, `btn-demo`, `zona-usuario` | Verificado |
 | Selector por CSS | `#hero-contenido .hero-titulo`, `#form-filtros button[type='submit']` | Verificado |
+| Ocho localizadores tradicionales | `SeleniumLocalizadoresTradicionalesTest`: 20 elementos, 2 usos por localizador (`id`, `name`, `className`, `tagName`, `linkText`, `partialLinkText`, `cssSelector`, `xpath`) | Verificado |
 | Manejo de listas de elementos | Búsqueda de «Frieren» y lectura de tarjetas de resultados | Verificado |
 | Elementos ocultos/visibilidad | Enlace `Admin` oculto para invitados con `hidden` | Verificado |
 

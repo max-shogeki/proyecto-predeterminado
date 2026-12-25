@@ -17,7 +17,7 @@ Implementa la suite JUnit 5 completa del proyecto con estructura Arrange-Act-Ass
 - `JikanServiceTest` (5) y `ListaServiceTest` (8): pruebas unitarias con JUnit 5/Jupiter, `@Test`, `@BeforeEach`, `@ParameterizedTest`, `@CsvSource` y Mockito.
 - `AnimeWorldApiIntegrationTest` (17), `SeguridadIntegrationTest` (7) y `BaseDatosIntegrationTest` (8): `@SpringBootTest`, MockMvc, `@Transactional` y aserciones.
 - `NavegadoresSeleniumTest`: `@ParameterizedTest` con `@ValueSource(strings = {"chrome", "edge"})`.
-- Resultado real del 22/12/2026: 56 pruebas en 9 clases, 0 fallos, 0 errores, 0 omitidas; `BUILD SUCCESS`.
+- Resultado real del 22/12/2026: 56 pruebas en 10 clases, 0 fallos, 0 errores, 0 omitidas; `BUILD SUCCESS`.
 
 **Instrumento de evaluación:** [Rúbrica](rubrica.md)
 

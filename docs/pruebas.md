@@ -2,7 +2,7 @@
 
 ## Estrategia
 
-La suite automatizada de AnimeWorld está organizada en niveles unitarios, integración API, seguridad, persistencia y funcionales de navegador. El inventario actual incluye 56 métodos JUnit 5 en 9 clases, ejecutados completos el 22/12/2026 con 0 fallos, 0 errores y 0 omitidos.
+La suite automatizada de AnimeWorld está organizada en niveles unitarios, integración API, seguridad, persistencia y funcionales de navegador. El inventario actual incluye 56 métodos JUnit 5 en 10 clases, ejecutados completos el 22/12/2026 con 0 fallos, 0 errores y 0 omitidos.
 
 | Nivel | Herramientas | Clases | Pruebas |
 |---|---|---|---:|
@@ -14,7 +14,7 @@ La suite automatizada de AnimeWorld está organizada en niveles unitarios, integ
 | Interfaz con patrón POM | Selenium WebDriver + Page Object Model | `AnimeWorldPageObjectSeleniumTest` | 1 |
 | Técnicas avanzadas Selenium | RelativeLocator, Select, FluentWait, WebDriverWait y excepciones | `SeleniumTecnicasAvanzadasTest` | 3 |
 | Navegadores (cross browser) | Selenium WebDriver + Chrome y Edge headless | `NavegadoresSeleniumTest` | 2 |
-| **Total JUnit 5** | | **9 clases** | **56** |
+| **Total JUnit 5** | | **10 clases** | **56** |
 
 Las pruebas del módulo principal usan JUnit 5 (Jupiter). Se añadió una prueba E2E que demuestra el patrón Page Object Model; `BasePage`, `LoginPage` y `HomePage` encapsulan localizadores, esperas e interacciones. La suite TestNG se mantiene en un módulo Maven independiente para no mezclar motores con JUnit. El soporte común está en `src/test/java/pe/edu/iesptecnojuliaca/animeworld/support/PruebasApi.java`: inicia sesión como `demo` o `admin` mediante peticiones reales y genera el token CSRF con `csrfCookie()`.
 
