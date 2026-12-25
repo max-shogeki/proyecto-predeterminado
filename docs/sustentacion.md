@@ -81,7 +81,7 @@ npm run test:ide
 | Newman (`testing/postman`) | 6 solicitudes, 6 scripts de prueba y 6 aserciones aprobadas, 0 fallos |
 | TestNG (`testing/testng`) | 7 pruebas aprobadas, 0 fallos |
 | Selenium IDE (`testing/selenium-ide`) | 1 suite y 1 prueba aprobadas, 0 fallos |
-| Integración continua | Workflow «Validación del sílabo - AnimeWorld» exitoso en GitHub Actions, run `51373412580` sobre `main` |
+| Integración continua | Workflow «Validación del sílabo - AnimeWorld» exitoso en GitHub Actions, run `51823141016` sobre `main` |
 | Verificación del JAR y base persistente | 125 fichas, 3,110 episodios, 1,000 personajes, 1,284 elementos de galería, 615 relaciones, 175 premios y 2,660 imágenes locales con 0 fallos |
 
 ## 5. Preguntas frecuentes del jurado

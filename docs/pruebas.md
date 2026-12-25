@@ -120,7 +120,7 @@ Newman necesitó corregir los scripts de prueba de la colección: la variable lo
 
 ### Integración continua
 
-El pipeline `.github/workflows/syllabus-tests.yml` se ejecutó sobre `main` (commit `46dc925`, run `51373412580`) y finalizó con éxito en GitHub Actions: JUnit, empaquetado, arranque del JAR, TestNG, Newman, Selenium IDE y publicación de reportes. El flujo usa versiones vigentes de las acciones de GitHub (`checkout@v7`, `setup-java@v6`, `setup-node@v7`, `setup-chrome@v2`, `upload-artifact@v7`), `npm ci` con los lockfiles de Postman y Selenium IDE y Node.js 22. Las ejecuciones antiguas de la rama `testing-syllabus` fallaban en JUnit y quedaron superadas por las correcciones integradas en `main`.
+El pipeline `.github/workflows/syllabus-tests.yml` se ejecutó sobre `main` (commit `e2f7786`, run `51823141016`) y finalizó con éxito en GitHub Actions: JUnit, empaquetado, arranque del JAR, TestNG, Newman, Selenium IDE y publicación de reportes. El flujo usa versiones vigentes de las acciones de GitHub (`checkout@v7`, `setup-java@v6`, `setup-node@v7`, `setup-chrome@v2`, `upload-artifact@v7`), `npm ci` con los lockfiles de Postman y Selenium IDE y Node.js 22. Las ejecuciones antiguas de la rama `testing-syllabus` fallaban en JUnit y quedaron superadas por las correcciones integradas en `main`.
 
 Reportes generados:
 
